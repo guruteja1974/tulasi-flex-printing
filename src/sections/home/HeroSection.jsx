@@ -41,8 +41,7 @@ export default function HeroSection() {
             <WhatsAppLink />
           </div>
           <p className="home-hero__contact-note">
-            WhatsApp enquiry activates after the verified business number is
-            configured.
+            Review your enquiry in WhatsApp before you send it.
           </p>
           <a className="home-hero__scroll" href="#home-heritage">
             Explore the story

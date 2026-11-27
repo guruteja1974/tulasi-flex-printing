@@ -31,7 +31,7 @@ export default function WhatsAppLink({
     <a
       className={classes}
       href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`}
-      rel="noreferrer"
+      rel="noopener noreferrer"
       target="_blank"
     >
       <MessageCircle aria-hidden="true" size={18} />
