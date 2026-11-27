@@ -39,9 +39,6 @@ export default function PortfolioSection() {
                 <span className="home-project-card__category">
                   {project.category}
                 </span>
-                <span className="home-project-card__reference">
-                  Design reference
-                </span>
               </div>
               <div className="home-project-card__body">
                 <span className="home-project-card__index">

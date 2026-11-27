@@ -81,8 +81,7 @@
   transform: scale(1.04);
 }
 
-.home-project-card__category,
-.home-project-card__reference {
+.home-project-card__category {
   position: absolute;
   z-index: 1;
   top: var(--space-3);
@@ -98,10 +97,6 @@
 
 .home-project-card__category {
   left: var(--space-3);
-}
-
-.home-project-card__reference {
-  right: var(--space-3);
 }
 
 .home-project-card__body {
@@ -207,15 +202,6 @@
   .home-project-card__body {
     align-content: center;
     padding: var(--space-4);
-  }
-
-  .home-project-card__reference {
-    top: auto;
-    right: var(--space-2);
-    bottom: var(--space-2);
-    left: var(--space-2);
-    width: fit-content;
-    font-size: 0.5rem;
   }
 
   .home-project-card__category {

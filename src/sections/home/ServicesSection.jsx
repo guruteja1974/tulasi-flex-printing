@@ -30,9 +30,6 @@ export default function ServicesSection() {
             <article className="home-service-card" key={title}>
               <div className="home-service-card__image">
                 <img alt={imageAlt} loading="lazy" src={image} />
-                <span className="home-service-card__reference">
-                  Reference visual
-                </span>
               </div>
               <div className="home-service-card__body">
                 <div className="home-service-card__title-row">

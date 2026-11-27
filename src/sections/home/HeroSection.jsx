@@ -54,9 +54,6 @@ export default function HeroSection() {
           className="home-hero__visual"
           role="group"
         >
-          <p className="home-hero__visual-note">
-            Designer reference imagery · company photography pending
-          </p>
           {heroImages.map((item, index) => (
             <figure
               className={`home-hero__image home-hero__image--${index + 1}`}
