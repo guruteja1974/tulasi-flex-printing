@@ -1,9 +1,7 @@
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHero from '../../components/common/PageHero.jsx';
-import WhatsAppLink from '../../components/common/WhatsAppLink.jsx';
 import { servicesData } from '../../data/servicesData.js';
-import { WHATSAPP_MESSAGES } from '../../utils/whatsapp.js';
 import '../contentPages.css';
 import './Services.css';
 
@@ -15,10 +13,9 @@ export default function Services() {
         eyebrow="Services · Print, display & fabrication"
         title="A considered approach to every format"
       >
-        <WhatsAppLink
-          label="Discuss your project"
-          message={WHATSAPP_MESSAGES.services}
-        />
+        <Link className="button button--secondary" to="/contact">
+          Discuss your project <ArrowRight aria-hidden="true" size={16} />
+        </Link>
         <a className="button button--outline" href="#service-catalog">
           Browse services <ArrowDown aria-hidden="true" size={16} />
         </a>
@@ -72,16 +69,9 @@ export default function Services() {
                         <li key={option}>{option}</li>
                       ))}
                     </ul>
-                    <WhatsAppLink
-                      label="Enquire about this category"
-                      message={WHATSAPP_MESSAGES.services}
-                      variant="outline"
-                    />
-                    <Link
-                      className="button button--outline services-page__detail-link"
-                      to={service.detailRoute}
-                    >
-                      Explore service details
+                    <Link className="button button--outline" to="/contact">
+                      Enquire about this category
+                      <ArrowRight aria-hidden="true" size={15} />
                     </Link>
                   </div>
                 </article>
@@ -101,10 +91,9 @@ export default function Services() {
               timing. We can then confirm what is suitable and available.
             </p>
           </div>
-          <WhatsAppLink
-            label="Request a Quote"
-            message={WHATSAPP_MESSAGES.services}
-          />
+          <Link className="button button--secondary" to="/contact">
+            Request an enquiry <ArrowRight aria-hidden="true" size={16} />
+          </Link>
         </div>
       </section>
     </div>

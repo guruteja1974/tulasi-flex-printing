@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHero from '../../components/common/PageHero.jsx';
-import WhatsAppLink from '../../components/common/WhatsAppLink.jsx';
 import { portfolioCategories, portfolioData } from '../../data/portfolioData.js';
-import { WHATSAPP_MESSAGES } from '../../utils/whatsapp.js';
 import '../contentPages.css';
 import './Portfolio.css';
 
@@ -25,10 +23,9 @@ export default function Portfolio() {
         eyebrow="Portfolio · Visual references"
         title="Print and display, seen through the design lens"
       >
-        <WhatsAppLink
-          label="Request a consultation"
-          message={WHATSAPP_MESSAGES.portfolio}
-        />
+        <Link className="button button--secondary" to="/contact">
+          Discuss a project <ArrowRight aria-hidden="true" size={16} />
+        </Link>
       </PageHero>
 
       <section className="content-section">
@@ -73,22 +70,10 @@ export default function Portfolio() {
                     Illustrative category image. Client attribution and
                     project details are not supplied.
                   </p>
-                  <div className="portfolio-page__card-actions">
-                    <Link
-                      className="button button--outline portfolio-page__detail-link"
-                      to={project.detailRoute}
-                    >
-                      Explore service details
-                      <ArrowUpRight aria-hidden="true" size={14} />
-                    </Link>
-                    <WhatsAppLink
-                      className="button button--outline portfolio-page__card-enquiry"
-                      icon={ArrowUpRight}
-                      label="Discuss a similar brief"
-                      message={WHATSAPP_MESSAGES.portfolio}
-                      variant=""
-                    />
-                  </div>
+                  <Link to="/contact">
+                    Discuss a similar brief
+                    <ArrowUpRight aria-hidden="true" size={15} />
+                  </Link>
                 </div>
               </article>
             ))}
@@ -102,10 +87,9 @@ export default function Portfolio() {
             <p className="page-hero__eyebrow">Have a brief in mind?</p>
             <h2>Let’s talk about your next print or display project.</h2>
           </div>
-          <WhatsAppLink
-            label="Start an enquiry"
-            message={WHATSAPP_MESSAGES.portfolio}
-          />
+          <Link className="button button--secondary" to="/contact">
+            Start an enquiry <ArrowRight aria-hidden="true" size={16} />
+          </Link>
         </div>
       </section>
     </div>

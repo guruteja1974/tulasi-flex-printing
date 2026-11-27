@@ -2,7 +2,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { homeServices } from '../../data/homeData.js';
-import { HomeIllustration } from './HomeArtwork.jsx';
 import './ServicesSection.css';
 
 export default function ServicesSection() {
@@ -17,37 +16,40 @@ export default function ServicesSection() {
           align="center"
           className="home-services__heading"
           id="home-services-title"
-          description="Six print, display, and fabrication categories. Choose one to start an enquiry."
+          description="Explore the print, display, and fabrication categories in the approved business brief."
           eyebrow="Production capabilities"
           title="Specialized Printing & Fabrication"
         />
         <p className="home-services__image-note">
-          Illustrative category artwork · actual company photography is pending
+          Reference imagery supplied in the design code · not verified photographs
+          of Tulasi facilities or client work
         </p>
 
         <div className="home-services__grid">
-          {homeServices.map(({ title, description, route, illustration, speech }) => (
-            <Link className="home-service-card" key={title} to={route}>
+          {homeServices.map(({ title, description, icon: Icon, image, imageAlt }) => (
+            <article className="home-service-card" key={title}>
               <div className="home-service-card__image">
-                <HomeIllustration
-                  className="home-service-card__art"
-                  label={`Illustration for ${title.toLowerCase()}`}
-                  name={illustration}
-                />
+                <img alt={imageAlt} loading="lazy" src={image} />
                 <span className="home-service-card__reference">
-                  Illustration
+                  Reference visual
                 </span>
               </div>
               <div className="home-service-card__body">
-                <span className="home-service-card__speech">{speech}</span>
-                <h3>{title}</h3>
+                <div className="home-service-card__title-row">
+                  <Icon aria-hidden="true" size={16} />
+                  <h3>{title}</h3>
+                </div>
                 <p>{description}</p>
-                <span className="home-service-card__link">
+                <Link
+                  aria-label={`Learn about ${title}`}
+                  className="home-service-card__link"
+                  to="/services"
+                >
                   Explore service
                   <ArrowUpRight aria-hidden="true" size={15} />
-                </span>
+                </Link>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </div>

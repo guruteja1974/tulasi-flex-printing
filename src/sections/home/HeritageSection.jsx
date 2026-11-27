@@ -1,77 +1,71 @@
-import { ArrowRight, ClipboardCheck, FileImage, Ruler } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight, Landmark } from 'lucide-react';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
+import { heritageMilestones } from '../../data/homeData.js';
 import './HeritageSection.css';
 
 export default function HeritageSection() {
-  const principles = [
-    {
-      title: 'Clear specifications',
-      description:
-        'Share size, quantity, artwork, and finish details before a quote is prepared.',
-      icon: Ruler,
-    },
-    {
-      title: 'Artwork coordination',
-      description:
-        'Confirm file readiness and design support requirements during enquiry.',
-      icon: FileImage,
-    },
-    {
-      title: 'Scope before commitment',
-      description:
-        'Confirm timing, delivery, installation, and final cost for each request.',
-      icon: ClipboardCheck,
-    },
-  ];
-
   return (
     <section
-      aria-labelledby="home-about-title"
+      aria-labelledby="home-heritage-title"
       className="home-heritage section"
-      id="home-about"
+      id="home-heritage"
     >
       <div className="container--wide">
         <div className="home-heritage__intro">
           <SectionHeading
             className="home-heritage__heading"
-            id="home-about-title"
-            eyebrow="About Us"
-            title="A local print and arts business since 1994"
+            id="home-heritage-title"
+            eyebrow="A history in print"
+            title="From Artisanal Foundations to Andhra’s High-Tech Print Atelier"
           />
           <div className="home-heritage__summary">
             <p>
-              TULASI FLEX PRINTING &amp; ARTS was established in 1994. Its
+              Tulasi Flex Printing &amp; Arts was established in 1994. Its
               Jaggayyapeta address places the business in the NTR District of
-              Andhra Pradesh, serving businesses and individuals with print,
-              display, and fabrication enquiries.
+              Andhra Pradesh.
             </p>
-            <p>
-              Service scope and availability are confirmed individually. More
-              about the business and its history is available on the About page.
+            <p className="home-heritage__pending">
+              Historical chapter details beyond the founding year are pending
+              business confirmation.
             </p>
-            <Link className="home-heritage__about-link" to="/about">
-              Read about Tulasi <ArrowRight aria-hidden="true" size={15} />
-            </Link>
           </div>
         </div>
 
-        <div aria-label="Enquiry principles" className="home-heritage__timeline">
-          {principles.map(({ title, description, icon: Icon }, index) => (
+        <div aria-label="Heritage timeline" className="home-heritage__timeline">
+          {heritageMilestones.map((milestone, index) => (
             <article
-              className="home-heritage__milestone"
-              key={title}
+              className={`home-heritage__milestone${milestone.confirmed ? ' is-confirmed' : ''}`}
+              key={milestone.year}
             >
-              <span className="home-heritage__chapter">PRINCIPLE {String(index + 1).padStart(2, '0')}</span>
+              <span className="home-heritage__chapter">
+                Chapter {String(index + 1).padStart(2, '0')}
+              </span>
               <div aria-hidden="true" className="home-heritage__marker">
-                <Icon size={16} />
+                {milestone.confirmed ? (
+                  <Landmark size={15} />
+                ) : (
+                  <ArrowUpRight size={14} />
+                )}
               </div>
-              <h3>{title}</h3>
+              <p className="home-heritage__year">{milestone.year}</p>
+              <h3>{milestone.title}</h3>
               <p className="home-heritage__detail">
-                {description}
+                {milestone.detail || 'Historical details pending confirmation.'}
               </p>
             </article>
           ))}
+        </div>
+
+        <div className="home-heritage__note">
+          <Landmark aria-hidden="true" size={17} />
+          <p>
+            Founded in <strong>1994</strong>
+            <span aria-hidden="true"> · </span>
+            Jaggayyapeta, Andhra Pradesh
+          </p>
+          <span className="home-heritage__note-tag">
+            Further milestones pending
+          </span>
         </div>
       </div>
     </section>
