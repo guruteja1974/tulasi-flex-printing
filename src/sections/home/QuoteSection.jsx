@@ -8,13 +8,11 @@ import {
 } from 'lucide-react';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { quoteEnquiryOptions } from '../../data/homeData.js';
+import { businessMapUrl } from '../../utils/businessLocation.js';
 import './QuoteSection.css';
 
 const address =
   'Main Road, Near Old Bus Stand / Clock Tower Junction, Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.';
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  'Main Road, Near Old Bus Stand, Jaggayyapeta, NTR District, Andhra Pradesh 521175, India',
-)}`;
 
 export default function QuoteSection() {
   const [previewShown, setPreviewShown] = useState(false);
@@ -59,7 +57,7 @@ export default function QuoteSection() {
 
             <a
               className="home-quote__map-link"
-              href={mapUrl}
+              href={businessMapUrl}
               rel="noreferrer"
               target="_blank"
             >

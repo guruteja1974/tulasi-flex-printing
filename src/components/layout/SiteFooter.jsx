@@ -1,6 +1,7 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo.jsx';
+import { businessMapUrl } from '../../utils/businessLocation.js';
 import './SiteFooter.css';
 
 const navigationLinks = [
@@ -48,7 +49,7 @@ export default function SiteFooter() {
             </span>
           </p>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Main+Road+Jaggayyapeta+Andhra+Pradesh+521175"
+            href={businessMapUrl}
             rel="noreferrer"
             target="_blank"
           >
