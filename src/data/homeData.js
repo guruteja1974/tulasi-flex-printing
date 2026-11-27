@@ -16,6 +16,7 @@ import {
   Workflow,
   Wrench,
 } from 'lucide-react';
+import { businessAddress } from '../utils/businessLocation.js';
 import invitationReference from '../assets/images/reference/services/reference-01.jpg';
 import commercialReference from '../assets/images/reference/services/reference-02.jpg';
 import flexReference from '../assets/images/reference/services/reference-03.jpg';
@@ -262,8 +263,7 @@ export const quoteContactDetails = [
   },
   {
     label: 'Address',
-    value:
-      'Main Road, Near Old Bus Stand / Clock Tower Junction, Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.',
+    value: businessAddress,
     icon: MapPinned,
   },
   {

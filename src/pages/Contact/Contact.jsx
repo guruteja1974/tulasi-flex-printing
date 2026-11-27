@@ -2,13 +2,13 @@ import { ArrowUpRight, MapPin, MessageCircle, Navigation } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FaqList from '../../components/common/FaqList.jsx';
 import PageHero from '../../components/common/PageHero.jsx';
-import { businessMapUrl } from '../../utils/businessLocation.js';
+import {
+  businessAddress,
+  businessMapUrl,
+} from '../../utils/businessLocation.js';
 import QuoteSection from '../../sections/home/QuoteSection.jsx';
 import '../contentPages.css';
 import './Contact.css';
-
-const address =
-  'Main Road, Near Old Bus Stand / Clock Tower Junction, Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.';
 
 const questions = [
   {
@@ -53,7 +53,7 @@ export default function Contact() {
             <h2>TULASI FLEX PRINTING &amp; ARTS</h2>
             <p className="contact-page__address">
               <MapPin aria-hidden="true" size={19} />
-              <span>{address}</span>
+              <span>{businessAddress}</span>
             </p>
             <a href={businessMapUrl} rel="noreferrer" target="_blank">
               Open in Google Maps

@@ -8,11 +8,11 @@ import {
 } from 'lucide-react';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { quoteEnquiryOptions } from '../../data/homeData.js';
-import { businessMapUrl } from '../../utils/businessLocation.js';
+import {
+  businessAddress,
+  businessMapUrl,
+} from '../../utils/businessLocation.js';
 import './QuoteSection.css';
-
-const address =
-  'Main Road, Near Old Bus Stand / Clock Tower Junction, Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.';
 
 export default function QuoteSection() {
   const [previewShown, setPreviewShown] = useState(false);
@@ -52,7 +52,7 @@ export default function QuoteSection() {
 
             <div className="home-quote__address">
               <MapPin aria-hidden="true" size={18} />
-              <p>{address}</p>
+              <p>{businessAddress}</p>
             </div>
 
             <a

@@ -1,7 +1,7 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo.jsx';
-import { businessMapUrl } from '../../utils/businessLocation.js';
+import { businessAddress, businessMapUrl } from '../../utils/businessLocation.js';
 import './SiteFooter.css';
 
 const navigationLinks = [
@@ -43,10 +43,7 @@ export default function SiteFooter() {
           <h2>Business address</h2>
           <p>
             <MapPin aria-hidden="true" size={15} />
-            <span>
-              Main Road, Near Old Bus Stand / Clock Tower Junction,
-              Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.
-            </span>
+            <span>{businessAddress}</span>
           </p>
           <a
             href={businessMapUrl}

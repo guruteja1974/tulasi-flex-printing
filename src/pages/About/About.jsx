@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import PageHero from '../../components/common/PageHero.jsx';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { heritageMilestones } from '../../data/homeData.js';
+import { businessAddress } from '../../utils/businessLocation.js';
 import '../contentPages.css';
 import './About.css';
 
@@ -32,8 +33,8 @@ export default function About() {
             />
             <p>
               TULASI FLEX PRINTING &amp; ARTS was established in 1994. The
-              business brief identifies its location on Main Road, near Old Bus
-              Stand / Clock Tower Junction in Jaggayyapeta, Andhra Pradesh.
+              business brief identifies its location on Hyderabad Road in
+              Jaggayyapeta, Andhra Pradesh.
             </p>
             <p>
               The services outlined for the business span invitation and
@@ -43,10 +44,7 @@ export default function About() {
             </p>
             <div className="about-page__address">
               <MapPin aria-hidden="true" size={18} />
-              <span>
-                Main Road, Near Old Bus Stand / Clock Tower Junction,
-                Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.
-              </span>
+              <span>{businessAddress}</span>
             </div>
           </div>
         </div>
