@@ -88,7 +88,7 @@
   margin-left: -10px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0 999px 999px 0;
   background: transparent;
   color: #18213a;
   cursor: pointer;
@@ -96,8 +96,19 @@
 
 .primary-navigation__submenu-toggle:hover,
 .primary-navigation__item--has-menu:hover > .primary-navigation__submenu-toggle,
-.primary-navigation__item--has-menu.is-open > .primary-navigation__submenu-toggle {
-  color: #b21684;
+.primary-navigation__item--has-menu:focus-within > .primary-navigation__submenu-toggle,
+.primary-navigation__item--has-menu.is-open > .primary-navigation__submenu-toggle,
+.primary-navigation__link.is-active + .primary-navigation__submenu-toggle {
+  background: #b21684;
+  color: #fff;
+}
+
+.primary-navigation__item--has-menu:hover > .primary-navigation__link,
+.primary-navigation__item--has-menu:focus-within > .primary-navigation__link,
+.primary-navigation__item--has-menu.is-open > .primary-navigation__link,
+.primary-navigation__item--has-menu > .primary-navigation__link.is-active {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .primary-navigation__submenu-toggle span {
