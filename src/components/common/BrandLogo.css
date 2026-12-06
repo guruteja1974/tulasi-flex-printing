@@ -1,11 +1,13 @@
 .brand-logo {
   display: inline-flex;
+  align-items: center;
+  flex-direction: row;
   min-width: 0;
   flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   color: var(--color-text-inverse);
   line-height: 1;
   text-decoration: none;
@@ -15,28 +17,64 @@
   color: var(--color-text-inverse);
 }
 
+.brand-logo__wordmark {
+  display: grid;
+  line-height: 1;
+}
 .brand-logo__name {
-  color: var(--color-secondary);
+  color: #111827;
   font-family: var(--font-family-heading);
-  font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-3xl));
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.025em;
   line-height: var(--line-height-tight);
   transition: color var(--transition-fast);
 }
+.brand-logo__name strong { color: #111827; }
+.brand-logo__name em { color: #d91b92; font-style: normal; }
 
 .brand-logo:hover .brand-logo__name {
   color: var(--color-pure-white);
 }
 
 .brand-logo__descriptor {
-  color: var(--color-pure-white);
+  color: #111827;
   font-family: var(--font-family-base);
   font-size: clamp(0.58rem, 0.9vw, var(--font-size-xs));
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.12em;
   line-height: var(--line-height-base);
   white-space: nowrap;
+}
+
+.brand-logo__mark {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+}
+.brand-logo__mark i {
+  position: absolute;
+  top: 3px;
+  left: 15px;
+  width: 12px;
+  height: 24px;
+  transform-origin: 50% 18px;
+  border-radius: 100% 100% 30% 30%;
+}
+.brand-logo__mark i:nth-child(1) { background: #ed1e79; transform: rotate(0deg) translateY(-2px); }
+.brand-logo__mark i:nth-child(2) { background: #f5a623; transform: rotate(72deg) translateY(-2px); }
+.brand-logo__mark i:nth-child(3) { background: #f8c514; transform: rotate(144deg) translateY(-2px); }
+.brand-logo__mark i:nth-child(4) { background: #43b649; transform: rotate(216deg) translateY(-2px); }
+.brand-logo__mark i:nth-child(5) { background: #7854d6; transform: rotate(288deg) translateY(-2px); }
+.brand-logo__mark b {
+  position: absolute;
+  bottom: 1px;
+  left: 19px;
+  width: 4px;
+  height: 10px;
+  border-radius: 4px;
+  background: #2b9c57;
 }
 
 @media (max-width: 480px) {

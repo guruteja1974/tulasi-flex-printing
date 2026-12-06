@@ -1,6 +1,7 @@
 .site-footer {
-  border-top: 1px solid var(--color-border-muted);
-  background: var(--color-inset-surface);
+  border-top: 0;
+  background:#111c48;
+  color:#fff;
 }
 
 .site-footer__main {
@@ -16,6 +17,10 @@
   justify-items: start;
   gap: var(--space-3);
 }
+.site-footer__brand .brand-logo__name strong { color:#fff; }
+.site-footer__brand .brand-logo__descriptor { color:#fff; }
+.site-footer__tagline, .site-footer__nav h2, .site-footer__address h2 { color:#f4bd16; }
+.site-footer__nav a, .site-footer__address > p, .site-footer__address > a, .site-footer__bottom, .site-footer__bottom > div { color:#d6daea; }
 
 .site-footer__brand {
   align-items: flex-start;

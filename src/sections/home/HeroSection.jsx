@@ -17,17 +17,16 @@ export default function HeroSection() {
         <div className="home-hero__content">
           <p className="home-hero__eyebrow">
             <span aria-hidden="true" className="home-hero__eyebrow-dot" />
-            Established 1994 <span aria-hidden="true">·</span> Printing &amp;
-            Fabrication
+            30+ Years of Industry Experience
           </p>
           <h1 className="home-hero__title" id="home-hero-title">
-            30 Years of
-            <span> Creativity. Quality. Trust.</span>
+            Premium
+            <span> Printing &amp; Branding </span>
+            Solutions
           </h1>
           <p className="home-hero__description">
-            From invitation and commercial print to large-format graphics,
-            signage, and fabrication, tell us what you have in mind and request
-            a project-specific quote.
+            Flex Printing · Digital Printing · Sign Boards · Graphic Designing ·
+            Wedding &amp; Commercial Printing
           </p>
           <p className="home-hero__location">
             <MapPin aria-hidden="true" size={15} />
@@ -35,10 +34,10 @@ export default function HeroSection() {
           </p>
           <div className="home-hero__actions">
             <Link className="button button--secondary" to="/services">
-              Explore Our Services
+              Get a Quote Today
               <ArrowRight aria-hidden="true" size={17} />
             </Link>
-            <WhatsAppLink />
+            <WhatsAppLink label="Order on WhatsApp" />
           </div>
           <p className="home-hero__contact-note">
             Review your enquiry in WhatsApp before you send it.
@@ -50,24 +49,16 @@ export default function HeroSection() {
         </div>
 
         <div
-          aria-label="Illustrative printing and fabrication imagery supplied with the design references, not verified company project photographs"
+          aria-label="Premium printing press and branded display"
           className="home-hero__visual"
-          role="group"
+          role="img"
         >
-          {heroImages.map((item, index) => (
-            <figure
-              className={`home-hero__image home-hero__image--${index + 1}`}
-              key={item.title}
-            >
-              <img
-                alt={item.imageAlt}
-                fetchPriority={index === 0 ? 'high' : undefined}
-                src={item.image}
-              />
-              <figcaption>{item.title}</figcaption>
-            </figure>
-          ))}
-          <span aria-hidden="true" className="home-hero__visual-orbit" />
+          <img
+            alt="Colorful large-format print emerging from a professional printing press"
+            fetchPriority="high"
+            src={heroImages[0].image}
+          />
+          <span className="home-hero__visual-label">Vibrant · Precise · Premium</span>
         </div>
       </div>
 

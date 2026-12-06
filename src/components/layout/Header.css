@@ -2,17 +2,39 @@
   position: sticky;
   z-index: 1000;
   top: 0;
-  border-bottom: var(--border-width) solid var(--color-border-muted);
-  background: rgb(11 11 13 / 95%);
+  border-bottom: 1px solid rgb(17 28 72 / 8%);
+  background: rgb(255 255 255 / 97%);
   box-shadow: var(--shadow-md);
   color: var(--color-text-inverse);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+.site-header__topbar {
+  background: #111c48;
+  color: #fff;
+  font-size: 12px;
+}
+.site-header__topbar-inner,
+.site-header__topbar-actions,
+.site-header__topbar-actions a,
+.site-header__topbar-inner > span {
+  display:flex;
+  align-items:center;
+}
+.site-header__topbar-inner {
+  justify-content:space-between;
+  min-height:38px;
+  gap:16px;
+}
+.site-header__topbar-inner > span { gap:7px; }
+.site-header__topbar-actions { gap:20px; }
+.site-header__topbar-actions a { gap:7px; color:#fff; text-decoration:none; }
+.site-header__social { display:flex; align-items:center; gap:10px; padding-left:14px; border-left:1px solid rgb(255 255 255 / 18%); }
+.site-header__social a { font-size:11px; font-weight:800; }
 
 .site-header__inner {
   display: flex;
-  min-height: 76px;
+  min-height: 82px;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
@@ -42,7 +64,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: rgb(255 255 255 / 84%);
+  color: #18213a;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
@@ -64,12 +86,23 @@
 
 .primary-navigation__link:hover,
 .primary-navigation__link.is-active {
-  color: var(--color-secondary);
+  color: #fff;
+  background: #b21684;
+  border-radius: 999px;
+  padding-inline: 14px;
 }
 
 .primary-navigation__link:hover::after,
 .primary-navigation__link.is-active::after {
-  transform: scaleX(1);
+  transform: scaleX(0);
+}
+
+.site-header__whatsapp {
+  border: 0;
+  border-radius: 999px;
+  background: #159447 !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px rgb(21 148 71 / 18%);
 }
 
 .site-header__whatsapp {
@@ -105,6 +138,15 @@
 }
 
 @media (max-width: 1023px) {
+  .site-header__topbar-inner > span,
+  .site-header__topbar-actions a:nth-last-of-type(n),
+  .site-header__topbar-actions a {
+    display:none;
+  }
+  .site-header__topbar-inner { justify-content:flex-end; }
+  .site-header__topbar-actions { gap:8px; }
+  .site-header__social { border-left:0; padding-left:0; }
+  .site-header__social a { display:flex; }
   .site-header__inner {
     min-height: 76px;
     flex-wrap: wrap;

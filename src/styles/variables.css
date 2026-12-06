@@ -1,25 +1,25 @@
 @theme {
-  --color-obsidian: #0b0b0d;
-  --color-dark-surface: #131315;
-  --color-card-surface: #1c1b1d;
-  --color-inset-surface: #0e0e10;
-  --color-hover-surface: #262528;
-  --color-raised-surface: #39393b;
-  --color-royal-gold: #d4af37;
-  --color-light-gold: #f3e5ab;
-  --color-metallic-gold: #e5c158;
-  --color-bronze: #8c7322;
-  --color-deep-navy: #101b35;
+  --color-obsidian: #f7f8fc;
+  --color-dark-surface: #ffffff;
+  --color-card-surface: #ffffff;
+  --color-inset-surface: #f2f4fa;
+  --color-hover-surface: #eef0f7;
+  --color-raised-surface: #dde2ef;
+  --color-royal-gold: #f4bd16;
+  --color-light-gold: #fff0a8;
+  --color-metallic-gold: #ffcf25;
+  --color-bronze: #d98d00;
+  --color-deep-navy: #111c48;
   --color-pure-white: #ffffff;
-  --color-muted-text: #9ca3af;
-  --color-muted-text-alt: #a1a1aa;
-  --color-border-muted: rgb(255 255 255 / 8%);
-  --color-border-gold-muted: rgb(212 175 55 / 25%);
+  --color-muted-text: #667085;
+  --color-muted-text-alt: #7b8495;
+  --color-border-muted: rgb(17 28 72 / 10%);
+  --color-border-gold-muted: rgb(244 189 22 / 35%);
 
   --font-display:
-    "Playfair Display", Georgia, "Times New Roman", serif;
+    "Poppins", "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
   --font-sans:
-    "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system,
+    "Poppins", "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono:
     "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
@@ -38,18 +38,18 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --color-premium-black: var(--color-obsidian);
+  --color-premium-black: #111827;
   --color-deep-navy-blue: var(--color-deep-navy);
   --color-light-grey: var(--color-card-surface);
 
-  --color-primary: var(--color-premium-black);
-  --color-secondary: var(--color-royal-gold);
-  --color-background: var(--color-premium-black);
+  --color-primary: #111c48;
+  --color-secondary: #f4bd16;
+  --color-background: #ffffff;
   --color-surface: var(--color-card-surface);
-  --color-text: var(--color-pure-white);
-  --color-text-inverse: var(--color-pure-white);
+  --color-text: #111827;
+  --color-text-inverse: #ffffff;
   --color-text-muted: var(--color-muted-text);
   --color-accent: var(--color-deep-navy-blue);
 

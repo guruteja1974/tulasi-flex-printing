@@ -1,90 +1,25 @@
-.contact-page__overview {
-  display: grid;
-  gap: var(--space-5);
-  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.7fr);
-}
-
-.contact-page__location,
-.contact-page__travel {
-  padding: clamp(var(--space-5), 4vw, var(--space-8));
-  border: 1px solid var(--color-border-muted);
-  border-radius: var(--radius-md);
-  background: var(--color-card-surface);
-}
-
-.contact-page__location h2 {
-  margin-block: var(--space-3);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.contact-page__address {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  margin-block: var(--space-5);
-}
-
-.contact-page__address svg {
-  flex: 0 0 auto;
-  margin-top: 0.2rem;
-  color: var(--color-royal-gold);
-}
-
-.contact-page__location > a,
-.contact-page__travel a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-light-gold);
-  font-weight: var(--font-weight-semibold);
-}
-
-.contact-page__pending {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border-gold-muted);
-  border-radius: var(--radius-sm);
-  background: rgb(212 175 55 / 5%);
-}
-
-.contact-page__pending svg,
-.contact-page__travel > svg {
-  flex: 0 0 auto;
-  color: var(--color-royal-gold);
-}
-
-.contact-page__pending p {
-  margin: 0;
-  font-size: var(--font-size-xs);
-}
-
-.contact-page__travel h3 {
-  margin-block: var(--space-4) var(--space-3);
-  font-size: var(--font-size-xl);
-}
-
-.contact-page__travel p {
-  font-size: var(--font-size-sm);
-}
-
-.contact-page__faq {
-  display: grid;
-  align-items: start;
-  gap: var(--space-10);
-  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-}
-
-.contact-page__faq-heading h2 {
-  margin-block: var(--space-3);
-}
-
-@media (max-width: 760px) {
-  .contact-page__overview,
-  .contact-page__faq {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+.contact-page__section { padding:36px 0 54px; background:#fff; }
+.contact-page__grid { display:grid; gap:20px; grid-template-columns:240px minmax(0,1fr) 280px; }
+.contact-page__details h2, .contact-page__form h2, .contact-page__location h2 { color:#111c48; font-size:22px; }
+.contact-page__details > p { margin:14px 0 18px; color:#667085; font-size:12px; }
+.contact-page__details > a { display:flex; align-items:center; gap:10px; margin:12px 0; text-decoration:none; }
+.contact-page__details > a > span { display:grid; width:38px; height:38px; flex:none; place-items:center; border-radius:9px; background:#b21684; color:#fff; }
+.contact-page__details > a:nth-of-type(2) > span { background:#159447; }
+.contact-page__details > a div { display:grid; }
+.contact-page__details strong { color:#111827; font-size:12px; }
+.contact-page__details b { color:#667085; font-size:11px; }
+.contact-page__form { min-width:0; padding:24px; border:1px solid #e6e8ef; border-radius:14px; box-shadow:0 10px 28px rgb(17 28 72 / 7%); }
+.contact-page__form h2, .contact-page__location h2 { display:flex; align-items:center; gap:8px; }
+.contact-page__form h2 svg, .contact-page__location h2 svg { color:#b21684; }
+.contact-page__fields { display:grid; gap:12px; margin-top:18px; grid-template-columns:repeat(2,1fr); }
+.contact-page__fields label { display:grid; gap:6px; color:#111827; font-size:11px; font-weight:700; }
+.contact-page__fields input, .contact-page__fields select, .contact-page__fields textarea { width:100%; min-height:42px; border:1px solid #dde2ec; border-radius:8px; padding:9px 10px; background:#fff; }
+.contact-page__fields textarea { min-height:82px; resize:vertical; }
+.contact-page__message { grid-column:1/-1; }
+.contact-page__submit { display:flex; width:100%; min-height:46px; align-items:center; justify-content:center; gap:8px; margin-top:14px; border:0; border-radius:999px; background:linear-gradient(100deg,#d91a92,#64217c); color:#fff; font-weight:800; cursor:pointer; }
+.contact-page__status { margin-top:8px; font-size:11px; text-align:center; }
+.contact-page__location a { display:grid; overflow:hidden; border:1px solid #e3e6ed; border-radius:12px; text-decoration:none; }
+.contact-page__location img { width:100%; height:180px; object-fit:cover; background:#eef1f5; }
+.contact-page__location a span { padding:12px; color:#667085; font-size:11px; }
+@media(max-width:1050px){ .contact-page__grid{grid-template-columns:220px 1fr} .contact-page__location{grid-column:1/-1} }
+@media(max-width:720px){ .contact-page__grid{grid-template-columns:1fr} .contact-page__fields{grid-template-columns:1fr} .contact-page__message{grid-column:auto} }

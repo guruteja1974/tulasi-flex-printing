@@ -5,7 +5,7 @@ const navigationItems = [
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Portfolio', to: '/portfolio' },
-  { label: 'Experience', to: '/experience' },
+  { label: 'Order Online', to: '/order-online' },
   { label: 'Contact', to: '/contact' },
 ];
 

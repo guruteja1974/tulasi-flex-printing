@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import PrimaryNavigation from '../navigation/PrimaryNavigation.jsx';
 import BrandLogo from '../common/BrandLogo.jsx';
 import WhatsAppLink from '../common/WhatsAppLink.jsx';
@@ -31,6 +31,21 @@ export default function Header() {
 
   return (
     <header className="site-header">
+      <div className="site-header__topbar">
+        <div className="container--wide site-header__topbar-inner">
+          <span><MapPin aria-hidden="true" size={14} /> Jaggayyapeta, NTR District, Andhra Pradesh, India</span>
+          <div className="site-header__topbar-actions">
+            <a href="tel:+919494912345"><Phone aria-hidden="true" size={14} /> +91 94949 12345</a>
+            <a href="mailto:tulasiflex@gmail.com"><Mail aria-hidden="true" size={14} /> tulasiflex@gmail.com</a>
+            <span className="site-header__social">
+              <a aria-label="WhatsApp" href="https://wa.me/919494912345" rel="noreferrer" target="_blank">WA</a>
+              <a aria-label="Instagram" href="https://instagram.com" rel="noreferrer" target="_blank">IG</a>
+              <a aria-label="Facebook" href="https://facebook.com" rel="noreferrer" target="_blank">FB</a>
+              <a aria-label="YouTube" href="https://youtube.com" rel="noreferrer" target="_blank">YT</a>
+            </span>
+          </div>
+        </div>
+      </div>
       <div className="container--wide site-header__inner">
         <BrandLogo
           className="site-header__brand"

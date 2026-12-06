@@ -9,8 +9,13 @@ export default function BrandLogo({ onClick, className = '' }) {
       onClick={onClick}
       to="/"
     >
-      <span className="brand-logo__name">TULASI</span>
-      <span className="brand-logo__descriptor">FLEX PRINTING &amp; ARTS</span>
+      <span aria-hidden="true" className="brand-logo__mark">
+        <i /><i /><i /><i /><i /><b />
+      </span>
+      <span className="brand-logo__wordmark">
+        <span className="brand-logo__name"><strong>TULASI</strong> <em>FLEX</em></span>
+        <span className="brand-logo__descriptor">PRINTING &amp; ARTS</span>
+      </span>
     </Link>
   );
 }

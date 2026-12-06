@@ -6,6 +6,7 @@ import Experience from '../pages/Experience/Experience.jsx';
 import Home from '../pages/Home/Home.jsx';
 import Portfolio from '../pages/Portfolio/Portfolio.jsx';
 import Services from '../pages/Services/Services.jsx';
+import OrderOnline from '../pages/OrderOnline/OrderOnline.jsx';
 
 const routes = [
   {
@@ -16,6 +17,7 @@ const routes = [
       { path: '/services', element: <Services /> },
       { path: '/portfolio', element: <Portfolio /> },
       { path: '/experience', element: <Experience /> },
+      { path: '/order-online', element: <OrderOnline /> },
       { path: '/contact', element: <Contact /> },
     ],
   },
