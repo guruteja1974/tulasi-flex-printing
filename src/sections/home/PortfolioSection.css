@@ -1,20 +1,136 @@
-.home-portfolio { background:#fff; padding-top:20px; }
-.home-portfolio__intro { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
-.home-portfolio__heading .section-heading__eyebrow { color:#b21684; }
-.home-portfolio__heading .section-heading__title { color:#111c48; }
-.home-portfolio__aside { max-width:430px; }
-.home-portfolio__aside p { display:none; }
-.home-portfolio__all-link { display:none; }
-.home-portfolio__grid { display:grid; gap:14px; margin-top:26px; grid-template-columns:repeat(5,minmax(0,1fr)); }
-.home-project-card { overflow:hidden; border:1px solid #edf0f5; border-radius:12px; background:#fff; box-shadow:0 8px 22px rgb(17 28 72 / 7%); }
-.home-project-card__image { position:relative; aspect-ratio:1.35/1; overflow:hidden; }
-.home-project-card__image img { width:100%; height:100%; object-fit:cover; transition:.35s ease; }
-.home-project-card:hover img { transform:scale(1.04); }
-.home-project-card__category { position:absolute; left:8px; bottom:8px; padding:5px 8px; border-radius:999px; background:rgb(17 28 72 / 88%); color:#fff; font-size:9px; }
-.home-project-card__body { display:grid; padding:12px; }
-.home-project-card__index, .home-project-card__body p { display:none; }
-.home-project-card__body h3 { color:#111827; font-family:var(--font-sans); font-size:12px; }
-.home-project-card__link { display:none; }
-.home-portfolio__footer { display:none; }
-@media(max-width:900px){ .home-portfolio__grid{grid-template-columns:repeat(3,1fr)} }
-@media(max-width:620px){ .home-portfolio__grid{grid-template-columns:repeat(2,1fr); gap:10px} }
+.home-portfolio {
+  padding-block: 12px 36px;
+  background: #fff;
+}
+
+.home-portfolio__layout {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  grid-template-columns: 196px minmax(0, 1fr);
+}
+
+.home-portfolio__intro {
+  padding-left: 12px;
+  border-left: 2px solid #f4bd16;
+}
+
+.home-portfolio__heading {
+  gap: 3px;
+}
+
+.home-portfolio__heading .section-heading__eyebrow {
+  color: #141a32;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.home-portfolio__heading .section-heading__title {
+  color: #141a32;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.home-portfolio__heading .section-heading__description {
+  margin-top: 5px;
+  color: #4c5262;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.home-portfolio__aside {
+  display: none;
+}
+
+.home-portfolio__grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.home-project-card {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 12px;
+  background: #f1f2f6;
+  box-shadow: 0 2px 6px rgb(22 28 56 / 8%);
+}
+
+.home-project-card__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.35 / 1;
+}
+
+.home-project-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.home-project-card:hover .home-project-card__image img {
+  transform: scale(1.04);
+}
+
+.home-project-card__category {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 7px 9px;
+  background: linear-gradient(transparent, rgb(9 17 42 / 88%));
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.home-project-card__view {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #151c3a;
+}
+
+.home-project-card__body {
+  display: none;
+}
+
+.home-project-card__body h3,
+.home-project-card__index,
+.home-project-card__body p,
+.home-project-card__link {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .home-portfolio__layout {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .home-portfolio__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .home-portfolio__layout {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-portfolio__grid {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

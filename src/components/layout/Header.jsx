@@ -53,6 +53,11 @@ export default function Header() {
           onClick={closeMenu}
         />
 
+        <p className="site-header__tagline">
+          Your Vision, Our Creativity –<br />
+          Bringing Ideas to Life.
+        </p>
+
         <div className="site-header__desktop">
           <PrimaryNavigation />
           <WhatsAppLink className="site-header__whatsapp" />
