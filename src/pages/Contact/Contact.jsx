@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import PageHero from '../../components/common/PageHero.jsx';
 import { businessAddress, businessMapUrl } from '../../utils/businessLocation.js';
+import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
 import '../contentPages.css';
 import './Contact.css';
 
@@ -21,8 +22,8 @@ export default function Contact() {
           <aside className="contact-page__details">
             <h2>Get in Touch</h2>
             <p>Have a question, need a quote or want to discuss a custom printing project? We’d love to hear from you!</p>
-            <a href="tel:+919494912345"><span><Phone size={18} /></span><div><strong>Call Us</strong><b>+91 94949 12345</b></div></a>
-            <a href="https://wa.me/919494912345" rel="noreferrer" target="_blank"><span><MessageCircle size={18} /></span><div><strong>WhatsApp</strong><b>+91 94949 12345</b></div></a>
+            <a href={`tel:+${WHATSAPP_PHONE_NUMBER}`}><span><Phone size={18} /></span><div><strong>Call Us</strong><b>+91 90145 53365</b></div></a>
+            <a href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}`} rel="noreferrer" target="_blank"><span><MessageCircle size={18} /></span><div><strong>WhatsApp</strong><b>+91 90145 53365</b></div></a>
             <a href="mailto:tulasiflex@gmail.com"><span><Mail size={18} /></span><div><strong>Email Us</strong><b>tulasiflex@gmail.com</b></div></a>
             <a href={businessMapUrl} rel="noreferrer" target="_blank"><span><MapPin size={18} /></span><div><strong>Visit Our Shop</strong><b>Jaggayyapeta, Andhra Pradesh</b></div></a>
           </aside>

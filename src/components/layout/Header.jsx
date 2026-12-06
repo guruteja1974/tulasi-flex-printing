@@ -3,6 +3,7 @@ import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import PrimaryNavigation from '../navigation/PrimaryNavigation.jsx';
 import BrandLogo from '../common/BrandLogo.jsx';
 import WhatsAppLink from '../common/WhatsAppLink.jsx';
+import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
 import './Header.css';
 
 export default function Header() {
@@ -35,10 +36,10 @@ export default function Header() {
         <div className="container--wide site-header__topbar-inner">
           <span><MapPin aria-hidden="true" size={14} /> Jaggayyapeta, NTR District, Andhra Pradesh, India</span>
           <div className="site-header__topbar-actions">
-            <a href="tel:+919494912345"><Phone aria-hidden="true" size={14} /> +91 94949 12345</a>
+            <a href={`tel:+${WHATSAPP_PHONE_NUMBER}`}><Phone aria-hidden="true" size={14} /> +91 90145 53365</a>
             <a href="mailto:tulasiflex@gmail.com"><Mail aria-hidden="true" size={14} /> tulasiflex@gmail.com</a>
             <span className="site-header__social">
-              <a aria-label="WhatsApp" href="https://wa.me/919494912345" rel="noreferrer" target="_blank">WA</a>
+              <a aria-label="WhatsApp" href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}`} rel="noreferrer" target="_blank">WA</a>
               <a aria-label="Instagram" href="https://instagram.com" rel="noreferrer" target="_blank">IG</a>
               <a aria-label="Facebook" href="https://facebook.com" rel="noreferrer" target="_blank">FB</a>
               <a aria-label="YouTube" href="https://youtube.com" rel="noreferrer" target="_blank">YT</a>

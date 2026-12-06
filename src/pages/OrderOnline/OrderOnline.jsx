@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Upload, MessageCircle } from 'lucide-react';
 import PageHero from '../../components/common/PageHero.jsx';
 import { quoteEnquiryOptions } from '../../data/homeData.js';
+import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
 import './OrderOnline.css';
 
 export default function OrderOnline() {
@@ -52,7 +53,7 @@ export default function OrderOnline() {
             </label>
             <div className="order-page__actions">
               <button className="button order-page__submit" type="submit">Submit Order Request <ArrowRight size={16} /></button>
-              <a className="button order-page__whatsapp" href="https://wa.me/919494912345" rel="noreferrer" target="_blank"><MessageCircle size={18} /> Send on WhatsApp</a>
+              <a className="button order-page__whatsapp" href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}`} rel="noreferrer" target="_blank"><MessageCircle size={18} /> Send on WhatsApp</a>
             </div>
             {submitted && <p className="order-page__status" role="status">Thank you. This preview has recorded your request locally; no file or data has been sent.</p>}
           </form>
