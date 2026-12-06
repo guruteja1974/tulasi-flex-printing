@@ -112,6 +112,8 @@
 }
 
 .primary-navigation__submenu-toggle span {
+  position: relative;
+  left: -8px;
   font-size: 19px;
   line-height: 1;
   transition: transform 160ms ease;
