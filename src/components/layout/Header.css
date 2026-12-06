@@ -63,6 +63,7 @@
   position: relative;
   display: inline-flex;
   min-height: 44px;
+  flex: 0 0 auto;
   align-items: center;
   padding-inline: 14px;
   border-radius: 999px;
@@ -70,9 +71,8 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast);
+  white-space: nowrap;
+  transition: none;
 }
 
 .primary-navigation__link::after {
