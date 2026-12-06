@@ -74,6 +74,42 @@
   position: relative;
 }
 
+.primary-navigation__item--has-menu {
+  display: flex;
+  align-items: center;
+}
+
+.primary-navigation__submenu-toggle {
+  display: grid;
+  width: 26px;
+  height: 44px;
+  flex: 0 0 26px;
+  place-items: center;
+  margin-left: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #18213a;
+  cursor: pointer;
+}
+
+.primary-navigation__submenu-toggle:hover,
+.primary-navigation__item--has-menu:hover > .primary-navigation__submenu-toggle,
+.primary-navigation__item--has-menu.is-open > .primary-navigation__submenu-toggle {
+  color: #b21684;
+}
+
+.primary-navigation__submenu-toggle span {
+  font-size: 19px;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.primary-navigation__item--has-menu.is-open > .primary-navigation__submenu-toggle span {
+  transform: rotate(180deg);
+}
+
 .primary-navigation__submenu {
   position: absolute;
   z-index: 20;
@@ -91,7 +127,8 @@
 }
 
 .primary-navigation__item--has-menu:hover .primary-navigation__submenu,
-.primary-navigation__item--has-menu:focus-within .primary-navigation__submenu {
+.primary-navigation__item--has-menu:focus-within .primary-navigation__submenu,
+.primary-navigation__item--has-menu.is-open .primary-navigation__submenu {
   display: block;
 }
 
@@ -263,19 +300,36 @@
   }
 
   .primary-navigation--mobile .primary-navigation__link {
+    width: 100%;
     min-height: 48px;
     font-size: var(--font-size-base);
   }
 
+  .primary-navigation--mobile .primary-navigation__item--has-menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+
+  .primary-navigation--mobile .primary-navigation__submenu-toggle {
+    width: 44px;
+    height: 48px;
+    margin-left: 0;
+  }
+
   .primary-navigation--mobile .primary-navigation__submenu {
     position: static;
-    display: block;
+    display: none;
     width: 100%;
     padding: 0 0 8px 12px;
     border: 0;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+    grid-column: 1 / -1;
+  }
+
+  .primary-navigation--mobile .primary-navigation__item--has-menu.is-open .primary-navigation__submenu {
+    display: block;
   }
 
   .primary-navigation--mobile .primary-navigation__submenu a {

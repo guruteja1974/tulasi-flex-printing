@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { useId, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
 const navigationItems = [
@@ -22,6 +22,9 @@ const navigationItems = [
 ];
 
 export default function PrimaryNavigation({ onNavigate, className = '' }) {
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const servicesMenuId = `services-submenu-${useId()}`;
+
   return (
     <nav
       aria-label="Primary navigation"
@@ -30,8 +33,16 @@ export default function PrimaryNavigation({ onNavigate, className = '' }) {
       <ul className="primary-navigation__list">
         {navigationItems.map(({ label, to, end, children }) => (
           <li
-            className={`primary-navigation__item${children ? ' primary-navigation__item--has-menu' : ''}`}
+            className={`primary-navigation__item${children ? ` primary-navigation__item--has-menu${isServicesOpen ? ' is-open' : ''}` : ''}`}
             key={to}
+            onBlur={children ? (event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setIsServicesOpen(false);
+              }
+            } : undefined}
+            onFocus={children ? () => setIsServicesOpen(true) : undefined}
+            onMouseEnter={children ? () => setIsServicesOpen(true) : undefined}
+            onMouseLeave={children ? () => setIsServicesOpen(false) : undefined}
           >
             <NavLink
               className={({ isActive }) =>
@@ -42,13 +53,34 @@ export default function PrimaryNavigation({ onNavigate, className = '' }) {
               to={to}
             >
               {label}
-              {children && <ChevronDown aria-hidden="true" size={14} />}
             </NavLink>
             {children && (
-              <ul aria-label="Services" className="primary-navigation__submenu">
+              <button
+                aria-controls={servicesMenuId}
+                aria-expanded={isServicesOpen}
+                aria-label={`${isServicesOpen ? 'Close' : 'Open'} Services menu`}
+                className="primary-navigation__submenu-toggle"
+                onClick={() => setIsServicesOpen((isOpen) => !isOpen)}
+                type="button"
+              >
+                <span aria-hidden="true">⌄</span>
+              </button>
+            )}
+            {children && (
+              <ul
+                aria-label="Services"
+                className="primary-navigation__submenu"
+                id={servicesMenuId}
+              >
                 {children.map((child) => (
                   <li key={child.to}>
-                    <Link onClick={onNavigate} to={child.to}>
+                    <Link
+                      onClick={() => {
+                        setIsServicesOpen(false);
+                        onNavigate?.();
+                      }}
+                      to={child.to}
+                    >
                       {child.label}
                       <span aria-hidden="true">›</span>
                     </Link>
