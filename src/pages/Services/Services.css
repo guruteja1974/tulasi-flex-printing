@@ -199,6 +199,7 @@
 .services-showcase__card {
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 140px;
   border: 1px solid #e5e8f0;
   border-radius: 12px;
   background: #fff;
