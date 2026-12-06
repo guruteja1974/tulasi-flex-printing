@@ -7,7 +7,30 @@ import '../contentPages.css';
 import './Contact.css';
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const message = [
+      'Hello Tulasi Flex Printing & Arts, I would like to send an enquiry.',
+      `Name: ${formData.get('name')}`,
+      `Mobile: ${formData.get('phone')}`,
+      `Email: ${formData.get('email') || 'Not provided'}`,
+      `Subject: ${formData.get('subject')}`,
+      `Message: ${formData.get('message')}`,
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
+
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      setStatus('Your enquiry is ready in WhatsApp. Review it there and tap Send.');
+      return;
+    }
+
+    setStatus('WhatsApp could not be opened. Please allow pop-ups and try again.');
+  }
 
   return (
     <div className="content-page contact-page">
@@ -28,17 +51,17 @@ export default function Contact() {
             <a href={businessMapUrl} rel="noreferrer" target="_blank"><span><MapPin size={18} /></span><div><strong>Visit Our Shop</strong><b>Jaggayyapeta, Andhra Pradesh</b></div></a>
           </aside>
 
-          <form className="contact-page__form" onSubmit={(event) => { event.preventDefault(); setSent(true); }}>
+          <form className="contact-page__form" onSubmit={handleSubmit}>
             <h2><Send size={20} /> Send Us a Message</h2>
             <div className="contact-page__fields">
               <label>Full Name *<input required name="name" placeholder="Enter your name" /></label>
               <label>Mobile Number *<input required name="phone" inputMode="tel" placeholder="Enter mobile number" /></label>
               <label>Email (Optional)<input name="email" type="email" placeholder="Enter your email" /></label>
-              <label>Subject *<select required defaultValue=""><option value="" disabled>Select a subject</option><option>Quote Request</option><option>Custom Printing</option><option>Bulk Order</option><option>Other</option></select></label>
+              <label>Subject *<select name="subject" required defaultValue=""><option value="" disabled>Select a subject</option><option>Quote Request</option><option>Custom Printing</option><option>Bulk Order</option><option>Other</option></select></label>
               <label className="contact-page__message">Your Message *<textarea required name="message" placeholder="Tell us about your requirement..." /></label>
             </div>
             <button className="contact-page__submit" type="submit"><Send size={16} /> Send Message</button>
-            {sent && <p className="contact-page__status" role="status">Thank you. This is a website preview; no message has been sent.</p>}
+            {status && <p className="contact-page__status" role="status">{status}</p>}
           </form>
 
           <aside className="contact-page__location">
