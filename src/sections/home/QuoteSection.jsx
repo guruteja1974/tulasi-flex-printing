@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Building2,
@@ -10,20 +10,53 @@ import {
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { BUSINESS_CONFIG } from '../../constants/appConstants.js';
 import { quoteEnquiryOptions } from '../../data/homeData.js';
+import { submitQuoteRequest } from '../../services/api/quotes.js';
 import { createWhatsAppUrl } from '../../utils/whatsapp.js';
 import './QuoteSection.css';
 
 export default function QuoteSection() {
-  const [previewShown, setPreviewShown] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState('');
+  const [submissionSuccess, setSubmissionSuccess] = useState('');
   const [whatsAppMessage, setWhatsAppMessage] = useState('');
+  const submissionLock = useRef(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    setWhatsAppMessage(
-      `Hello Tulasi Flex Printing & Arts,\n\nProject enquiry: ${formData.get('production_domain')}\nName: ${formData.get('entity_name')}\nContact: ${formData.get('contact_number') || 'Not provided'}\nEmail: ${formData.get('contact_email') || 'Not provided'}\nRequirements: ${formData.get('project_notes') || 'To be discussed'}`,
-    );
-    setPreviewShown(true);
+    if (submissionLock.current) {
+      return;
+    }
+
+    submissionLock.current = true;
+    setIsSubmitting(true);
+    setSubmissionError('');
+    setSubmissionSuccess('');
+
+    try {
+      const formData = new FormData(event.currentTarget);
+      const customer = {
+        name: String(formData.get('entity_name') || '').trim(),
+        phone: String(formData.get('contact_number') || '').trim(),
+        email: String(formData.get('contact_email') || '').trim(),
+      };
+      const category = String(formData.get('production_domain') || '').trim();
+      const notes = String(formData.get('project_notes') || '').trim();
+      setWhatsAppMessage(
+        `Hello Tulasi Flex Printing & Arts,\n\nProject enquiry: ${category}\nName: ${customer.name}\nContact: ${customer.phone || 'Not provided'}\nEmail: ${customer.email || 'Not provided'}\nRequirements: ${notes || 'To be discussed'}`,
+      );
+
+      await submitQuoteRequest({ customer, category, notes });
+      setSubmissionSuccess('Your quote request was submitted successfully. We will follow up using your contact details.');
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error
+          ? error.message
+          : 'The quote request could not be submitted. Please try again.',
+      );
+    } finally {
+      submissionLock.current = false;
+      setIsSubmitting(false);
+    }
   }
 
   const enquiryWhatsAppUrl = createWhatsAppUrl(whatsAppMessage);
@@ -39,7 +72,7 @@ export default function QuoteSection() {
           align="center"
           className="home-quote__heading"
           id="home-quote-section-title"
-          description="Tell us what you’re planning and prepare a project enquiry."
+          description="Tell us what you’re planning and request a quote."
           eyebrow="Start a conversation"
           title="Need a Custom Print? Get a Quote"
         />
@@ -74,7 +107,11 @@ export default function QuoteSection() {
             <p className="home-quote__reference-note">Address supplied in the business brief.</p>
           </aside>
 
-          <form className="home-quote__form" onSubmit={handleSubmit}>
+          <form
+            aria-busy={isSubmitting}
+            className="home-quote__form"
+            onSubmit={handleSubmit}
+          >
             <div className="home-quote__form-heading">
               <div>
                 <p>Project enquiry</p>
@@ -142,17 +179,24 @@ export default function QuoteSection() {
             </div>
 
             <p className="home-quote__privacy-note">
-              Preview only. This form does not transmit or store your information.
+              Submission requires a configured online quote service.
             </p>
-            <button className="button button--secondary home-quote__submit" type="submit">
-              Preview enquiry request
+            <button
+              className="button button--secondary home-quote__submit"
+              disabled={isSubmitting}
+              type="submit"
+            >
+              {isSubmitting ? 'Sending...' : 'Send Quote Request'}
               <ArrowUpRight aria-hidden="true" size={16} />
             </button>
             <p aria-live="polite" className="home-quote__status" role="status">
-              {previewShown
-                ? 'Preview prepared only. Nothing has been sent or saved.'
-                : ''}
+              {submissionSuccess}
             </p>
+            {submissionError && (
+              <p aria-live="assertive" className="home-quote__error" role="alert">
+                {submissionError}
+              </p>
+            )}
             <div className="home-quote__contact-links">
               {BUSINESS_CONFIG.phone && (
                 <a href={BUSINESS_CONFIG.phoneHref}><Phone aria-hidden="true" size={15} />{BUSINESS_CONFIG.phone}</a>
@@ -160,10 +204,10 @@ export default function QuoteSection() {
               {BUSINESS_CONFIG.email && (
                 <a href={`mailto:${BUSINESS_CONFIG.email}`}><Mail aria-hidden="true" size={15} />{BUSINESS_CONFIG.email}</a>
               )}
-              {enquiryWhatsAppUrl && (
+              {submissionError && enquiryWhatsAppUrl && (
                 <a href={enquiryWhatsAppUrl} rel="noopener noreferrer" target="_blank">
                   <MessageCircle aria-hidden="true" size={15} />
-                  {previewShown ? 'Open WhatsApp to send enquiry' : 'WhatsApp'}
+                  Send enquiry manually on WhatsApp
                 </a>
               )}
             </div>

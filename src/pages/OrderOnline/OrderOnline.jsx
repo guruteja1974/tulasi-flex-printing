@@ -24,6 +24,7 @@ import {
 import { Link, useSearchParams } from 'react-router-dom';
 import WhatsAppLink from '../../components/common/WhatsAppLink.jsx';
 import { BUSINESS_CONFIG } from '../../constants/appConstants.js';
+import { submitQuoteRequest } from '../../services/api/quotes.js';
 import advertisingImage from '../../assets/images/reference/services/showcase/advertising-solutions.jpg';
 import digitalImage from '../../assets/images/reference/services/showcase/digital-printing.jpg';
 import flexImage from '../../assets/images/reference/services/showcase/flex-printing.jpg';
@@ -508,9 +509,12 @@ export default function OrderOnline() {
   const [orderPrepared, setOrderPrepared] = useState(false);
   const [isQuoteDialogOpen, setIsQuoteDialogOpen] = useState(false);
   const [quoteCustomer, setQuoteCustomer] = useState({ name: '', phone: '', email: '', notes: '' });
-  const [quotePrepared, setQuotePrepared] = useState(false);
+  const [isQuoteSubmitting, setIsQuoteSubmitting] = useState(false);
+  const [quoteSubmissionError, setQuoteSubmissionError] = useState('');
+  const [quoteSubmissionSuccess, setQuoteSubmissionSuccess] = useState('');
   const fileInputRef = useRef(null);
   const quoteDialogRef = useRef(null);
+  const quoteSubmissionLock = useRef(false);
   const hasMountedRef = useRef(false);
 
   const selectedService = serviceById.get(draft.serviceId);
@@ -708,7 +712,8 @@ export default function OrderOnline() {
       ...current,
       [event.target.name]: event.target.value,
     }));
-    setQuotePrepared(false);
+    setQuoteSubmissionError('');
+    setQuoteSubmissionSuccess('');
   }
 
   function handleReviewSubmit(event) {
@@ -718,9 +723,54 @@ export default function OrderOnline() {
     scrollToCustomizer();
   }
 
-  function handleQuoteSubmit(event) {
+  async function handleQuoteSubmit(event) {
     event.preventDefault();
-    setQuotePrepared(true);
+    if (quoteSubmissionLock.current) {
+      return;
+    }
+
+    quoteSubmissionLock.current = true;
+    setIsQuoteSubmitting(true);
+    setQuoteSubmissionError('');
+    setQuoteSubmissionSuccess('');
+
+    try {
+      const items = quoteItems.map((item) => {
+        const service = serviceById.get(item.serviceId);
+        return {
+          serviceId: item.serviceId,
+          serviceName: service.title,
+          size: getSizeLabel(item),
+          width: item.width,
+          height: item.height,
+          unit: item.unit,
+          material: item.material,
+          finishing: item.finishing,
+          quantity: item.quantity,
+          artworkFileName: item.fileName || '',
+        };
+      });
+
+      await submitQuoteRequest({
+        customer: {
+          name: quoteCustomer.name.trim(),
+          phone: quoteCustomer.phone.trim(),
+          email: quoteCustomer.email.trim(),
+        },
+        items,
+        notes: quoteCustomer.notes.trim(),
+      });
+      setQuoteSubmissionSuccess('Your quote request was submitted successfully. We will follow up using your contact details.');
+    } catch (error) {
+      setQuoteSubmissionError(
+        error instanceof Error
+          ? error.message
+          : 'The quote request could not be submitted. Please try again.',
+      );
+    } finally {
+      quoteSubmissionLock.current = false;
+      setIsQuoteSubmitting(false);
+    }
   }
 
   const draftRequestItem = {
@@ -1039,7 +1089,8 @@ export default function OrderOnline() {
             <button
               className="order-page__quote-button"
               onClick={() => {
-                setQuotePrepared(false);
+                setQuoteSubmissionError('');
+                setQuoteSubmissionSuccess('');
                 setIsQuoteDialogOpen(true);
               }}
               type="button"
@@ -1092,7 +1143,11 @@ export default function OrderOnline() {
             <X aria-hidden="true" size={21} />
           </button>
         </header>
-        <form className="order-page__quote-form" onSubmit={handleQuoteSubmit}>
+        <form
+          aria-busy={isQuoteSubmitting}
+          className="order-page__quote-form"
+          onSubmit={handleQuoteSubmit}
+        >
           <p className="order-page__quote-context">Selected service and customization details:</p>
           <ul className="order-page__review-items">{quoteItemDescription}</ul>
           <ContactFields onChange={changeQuoteCustomer} values={quoteCustomer} />
@@ -1106,16 +1161,26 @@ export default function OrderOnline() {
               value={quoteCustomer.notes}
             />
           </label>
-          {quotePrepared && (
+          {quoteSubmissionSuccess && (
+            <p className="order-page__form-status" role="status">
+              {quoteSubmissionSuccess}
+            </p>
+          )}
+          {quoteSubmissionError && (
             <>
-              <p className="order-page__form-status" role="status">
-                Quote request preview prepared in this browser only. No details were sent.
+              <p className="order-page__form-error" role="alert">
+                {quoteSubmissionError}
               </p>
-              <WhatsAppLink label="Send enquiry on WhatsApp" message={quoteWhatsAppMessage} />
+              <WhatsAppLink label="Send enquiry manually on WhatsApp" message={quoteWhatsAppMessage} />
             </>
           )}
-          <button className="order-page__primary-button" type="submit">
-            Prepare Quote Request <ArrowRight aria-hidden="true" size={17} />
+          <button
+            className="order-page__primary-button"
+            disabled={isQuoteSubmitting}
+            type="submit"
+          >
+            {isQuoteSubmitting ? 'Sending Quote Request...' : 'Send Quote Request'}
+            <ArrowRight aria-hidden="true" size={17} />
           </button>
         </form>
       </dialog>

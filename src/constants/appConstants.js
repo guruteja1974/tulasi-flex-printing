@@ -46,7 +46,7 @@ function getMapPreviewTileUrl(value) {
 }
 
 const businessPhone = (import.meta.env.VITE_BUSINESS_PHONE || '').trim();
-const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+const whatsappNumber = (import.meta.env.VITE_WHATSAPP_PHONE_NUMBER || '').replace(/\D/g, '');
 const businessEmail = (import.meta.env.VITE_BUSINESS_EMAIL || '').trim();
 const businessMapUrl =
   readPublicUrl(import.meta.env.VITE_BUSINESS_MAP_URL)

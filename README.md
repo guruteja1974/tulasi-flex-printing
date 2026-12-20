@@ -19,22 +19,30 @@ npm run dev
 
 Vite prints the local development URL after the server starts.
 
-Copy `.env.example` to `.env` and provide the business contact settings. WhatsApp
-numbers must include the country code and digits only. The contact values in the
-local `.env` were supplied by the business owner and have not been independently
-verified. Official social profile URLs should remain blank until provided.
+Copy `.env.example` to `.env` and provide the business contact settings.
+`VITE_WHATSAPP_PHONE_NUMBER` must contain 8-15 digits, including the country
+code. Production builds require this value. GitHub Actions reads it from the
+repository Actions variable with the same name. Official social profile URLs
+should remain blank until provided.
 
 The six service detail routes are available under `/services/`. Printing rates
 and GST are intentionally unconfigured; quote totals remain unavailable until
 the business confirms unit rates, material multipliers, finishing charges and
 the applicable tax rate.
 
-Quote, order and design-upload API adapters are prepared, but no backend endpoint
-is present or configured. To activate them, provide `VITE_API_BASE_URL` and the
-corresponding `VITE_QUOTE_API_PATH`, `VITE_ORDER_API_PATH`, and
-`VITE_UPLOAD_API_PATH` values, plus backend authentication, CORS, validation,
-file storage/retention, and response-contract details. The current forms and
-uploads remain local previews and do not submit customer data.
+Quote, order and design-upload API adapters are present, but no backend endpoint
+is configured. The Home and custom quote forms now call the quote adapter and
+show an error rather than a false confirmation until a real service is
+configured. Quote submissions use `VITE_API_BASE_URL` and
+`VITE_QUOTE_API_PATH`. The Home form sends `customer`, `category`, and `notes`;
+the custom quote form sends `customer`, `items`, and `notes`. The checkout
+summary and design selection remain local; design files are not uploaded.
+
+To activate server submissions, provide a real quote API URL and endpoint path,
+then agree on authentication, CORS, validation, data retention, and a response
+contract. Order checkout and design upload additionally require
+`VITE_ORDER_API_PATH` and `VITE_UPLOAD_API_PATH`, plus backend endpoints and an
+approved file-storage/retention policy.
 
 ## Available scripts
 
@@ -89,8 +97,9 @@ approved regional map. Place approved static assets in the corresponding
 The Services page presents six enquiry categories with dedicated detail pages;
 Portfolio includes client-side category filtering; Experience and About identify
 historical and team information that still needs confirmation; Contact includes
-an accessible FAQ and a preview-only enquiry form. No form currently transmits
-or stores submitted information.
+an accessible FAQ and a preview-only enquiry form. Until a real quote backend is
+configured, quote submissions fail visibly and no customer information is saved
+on a server.
 
 Replace designer-reference imagery with approved company photography and
 confirm historical milestones, team details, facility capabilities, project

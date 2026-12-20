@@ -24,10 +24,16 @@ export async function postJson(endpointType, payload) {
   });
   const result = await parseResponse(response);
 
-  if (!response.ok) {
+  const explicitlyRejected = result
+    && typeof result === 'object'
+    && result.success === false;
+
+  if (!response.ok || explicitlyRejected) {
     const message = result && typeof result.message === 'string'
       ? result.message
-      : `Backend request failed with status ${response.status}.`;
+      : response.ok
+        ? 'Backend rejected the request.'
+        : `Backend request failed with status ${response.status}.`;
     throw new Error(message);
   }
 

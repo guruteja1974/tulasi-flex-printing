@@ -33,7 +33,7 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           VITE_APP_NAME: ${{ vars.VITE_APP_NAME }}
-          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
+          VITE_WHATSAPP_PHONE_NUMBER: ${{ vars.VITE_WHATSAPP_PHONE_NUMBER }}
           VITE_BUSINESS_PHONE: ${{ vars.VITE_BUSINESS_PHONE }}
           VITE_BUSINESS_EMAIL: ${{ vars.VITE_BUSINESS_EMAIL }}
           VITE_BUSINESS_ADDRESS: ${{ vars.VITE_BUSINESS_ADDRESS }}

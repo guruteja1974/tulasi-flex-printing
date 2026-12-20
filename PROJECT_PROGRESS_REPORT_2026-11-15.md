@@ -119,7 +119,7 @@ All six existing routes remain in the router. The service catalog links to the s
 
 - Business number supplied by the owner: **+91 90145 53365**; it has not been independently verified.
 - URL number format: `919014553365`.
-- Application links use the shared `VITE_WHATSAPP_NUMBER` configuration and `src/utils/whatsapp.js`.
+- Application links use the shared `VITE_WHATSAPP_PHONE_NUMBER` configuration and `src/utils/whatsapp.js`.
 - GitHub Actions receives the repository variable during the production build.
 - Enquiry messages are URL-encoded and links use safe new-tab attributes.
 - The root `.env` is ignored by Git and is not committed.
