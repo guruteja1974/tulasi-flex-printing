@@ -1,194 +1,217 @@
 import {
   ArrowRight,
   Award,
+  FileImage,
   Layers3,
+  Mail,
+  Megaphone,
+  MessageCircle,
+  Printer,
   Ruler,
+  Phone,
+  ShoppingCart,
+  Sparkles,
+  Store,
   Truck,
-  UsersRound,
+  Workflow,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import WhatsAppLink from '../../components/common/WhatsAppLink.jsx';
-import { servicesData } from '../../data/servicesData.js';
+import { BUSINESS_CONFIG } from '../../constants/appConstants.js';
+import advertisingImage from '../../assets/images/reference/services/showcase/advertising-solutions.jpg';
+import digitalImage from '../../assets/images/reference/services/showcase/digital-printing.jpg';
+import flexImage from '../../assets/images/reference/services/showcase/flex-printing.jpg';
+import heroImage from '../../assets/images/reference/services/showcase/hero-art.jpg';
+import otherPrintingImage from '../../assets/images/reference/services/showcase/other-printing.jpg';
+import signBoardsImage from '../../assets/images/reference/services/showcase/sign-boards.jpg';
+import weddingImage from '../../assets/images/reference/services/showcase/wedding-printing.jpg';
 import '../contentPages.css';
 import './Services.css';
 
 const serviceCards = [
   {
-    service: servicesData[2],
     title: 'Flex Printing',
     description:
-      'High-quality, weatherproof flex prints for banners, hoardings and shop displays.',
+      'Large-format flex prints for events, promotions and brand displays.',
+    to: '/services/flex-printing',
+    image: flexImage,
+    imageAlt: 'Flex printing billboard displaying a colourful promotional design.',
+    icon: Printer,
+    color: '#65138b',
+    tint: '#f5effa',
   },
   {
-    service: servicesData[3],
-    title: 'Sign Boards & Fabrication',
-    description:
-      'LED, acrylic, metal and custom signage with fabrication and installation.',
-  },
-  {
-    service: servicesData[1],
     title: 'Digital Printing',
     description:
-      'Vibrant, high-resolution prints with sharp details and quick turnaround.',
+      'Vibrant and sharp prints for brochures, banners, posters and marketing material.',
+    to: '/services/digital-printing',
+    image: digitalImage,
+    imageAlt: 'Printed company brochures and marketing materials.',
+    icon: FileImage,
+    color: '#eb7614',
+    tint: '#fff5e9',
   },
   {
-    service: servicesData[0],
+    title: 'Banners & Hoardings',
+    description:
+      'Outdoor and indoor advertising options discussed for each project.',
+    to: '/services/advertising-solutions',
+    image: advertisingImage,
+    imageAlt: 'Outdoor advertising billboard at sunset.',
+    icon: Megaphone,
+    color: '#dc167e',
+    tint: '#fff0f6',
+  },
+  {
+    title: 'Sign Boards & Fabrication',
+    description:
+      'LED, acrylic, metal and custom sign-board enquiries.',
+    to: '/services/sign-boards',
+    image: signBoardsImage,
+    imageAlt: 'Illuminated sign board on a business storefront.',
+    icon: Store,
+    color: '#32963f',
+    tint: '#eff9f0',
+  },
+  {
     title: 'Wedding & Invitation Printing',
     description:
-      'Premium wedding cards, invitation cards and custom designs for all occasions.',
+      'Invitations, cards, stationery and print options for events.',
+    to: '/services/wedding-printing',
+    image: weddingImage,
+    imageAlt: 'Floral wedding invitation design.',
+    icon: Sparkles,
+    color: '#6c167f',
+    tint: '#f8f0fb',
   },
   {
-    service: servicesData[4],
-    title: 'Graphic Designing',
+    title: 'Other Printing Services',
     description:
-      'Creative designs for print, digital and branding, from concept to final print.',
-  },
-  {
-    service: servicesData[5],
-    title: 'Advertising Solutions',
-    description:
-      'Banners, standees, posters, vinyl and complete branding solutions.',
+      'Stickers, vinyl prints, standees, backdrops, labels and more.',
+    to: '/services/other-printing',
+    image: otherPrintingImage,
+    imageAlt: 'Colourful rolls of printing vinyl and material.',
+    icon: Layers3,
+    color: '#1768c3',
+    tint: '#eef5ff',
   },
 ];
 
-const highlights = [
-  { title: 'Quality', detail: 'Printing', icon: Award },
-  { title: 'Plan Your', detail: 'Turnaround', icon: Truck },
-  { title: 'Custom', detail: 'Sizes & Designs', icon: Ruler },
-  { title: 'Order', detail: 'Coordination', icon: Layers3 },
-  { title: 'Friendly', detail: 'Project Support', icon: UsersRound },
-];
-
-const additionalSolutions = [
-  'Vehicle Graphics',
-  'Glass & Window Graphics',
-  'Indoor & Outdoor Branding',
-  'Stickers & Labels',
-  'Promotional Printing',
-  'Corporate Printing',
+const benefits = [
+  { title: 'Print', detail: 'Specifications', icon: Award },
+  { title: 'Schedule', detail: 'Confirmed Per Project', icon: Workflow },
+  { title: 'Custom', detail: 'Design Support', icon: Ruler },
+  { title: 'Material', detail: 'Options Discussed', icon: Layers3 },
+  { title: 'Delivery', detail: 'Arranged Per Project', icon: Truck },
 ];
 
 export default function Services() {
   return (
     <div className="content-page services-page">
-      <header className="services-showcase__hero">
-        <div className="services-showcase__hero-image">
-          <img
-            alt="Large-format printer producing a vibrant flex banner"
-            fetchPriority="high"
-            src={servicesData[2].image}
-          />
-        </div>
-        <div className="container--wide services-showcase__hero-inner">
-          <p className="services-showcase__eyebrow">Our Services</p>
-          <h1>Complete Printing &amp; <span>Branding</span> Solutions</h1>
-          <p>
-            From Flex Printing to Wedding Cards, explore printing, branding and
-            advertising options for your next project.
-          </p>
-          <div className="services-showcase__actions">
-            <Link className="button services-showcase__quote" to="/contact">
-              Get a Quote <ArrowRight aria-hidden="true" size={16} />
-            </Link>
-            <WhatsAppLink label="Order on WhatsApp" />
-          </div>
+      <header className="services-page__hero">
+        <img
+          alt="Large-format printer, printed material and a Tulasi-branded billboard."
+          className="services-page__hero-art"
+          fetchPriority="high"
+          src={heroImage}
+        />
+        <div className="services-page__hero-content">
+          <h1>
+            <em>Our</em> <span>Services</span>
+          </h1>
+          <span aria-hidden="true" className="services-page__hero-rule" />
+          <p>Complete Printing &amp; Advertising Solutions Under One Roof</p>
         </div>
       </header>
 
       <section
-        aria-label="Service highlights"
-        className="services-showcase__highlights"
+        aria-label="Printing and advertising services"
+        className="services-page__catalog"
       >
-        <div className="container--wide services-showcase__highlights-inner">
-          {highlights.map(({ title, detail, icon: Icon }) => (
-            <div className="services-showcase__highlight" key={title}>
-              <Icon aria-hidden="true" size={28} strokeWidth={1.8} />
+        <div className="services-page__grid">
+          {serviceCards.map(
+            ({ title, description, to, image, imageAlt, icon: Icon, color, tint }) => (
+              <article
+                className="service-card"
+                key={to}
+                style={{
+                  '--service-color': color,
+                  '--service-tint': tint,
+                }}
+              >
+                <img
+                  alt={imageAlt}
+                  className="service-card__image"
+                  loading="lazy"
+                  src={image}
+                />
+                <div className="service-card__body">
+                  <div className="service-card__heading">
+                    <Icon
+                      aria-hidden="true"
+                      className="service-card__icon"
+                      size={34}
+                      strokeWidth={2}
+                    />
+                    <h2>{title}</h2>
+                  </div>
+                  <p>{description}</p>
+                  <Link className="service-card__link" to={to}>
+                    Learn More <ArrowRight aria-hidden="true" size={17} />
+                  </Link>
+                </div>
+              </article>
+            ),
+          )}
+        </div>
+      </section>
+
+      <section
+        aria-label="Service benefits"
+        className="services-page__benefits"
+      >
+        <div className="services-page__benefits-inner">
+          {benefits.map(({ title, detail, icon: Icon }) => (
+            <div className="service-benefit" key={detail}>
+              <Icon aria-hidden="true" size={42} strokeWidth={2} />
               <span>
                 <strong>{title}</strong>
-                <small>{detail}</small>
+                <strong>{detail}</strong>
               </span>
             </div>
           ))}
         </div>
       </section>
 
-      <section
-        aria-labelledby="services-showcase-title"
-        className="services-showcase__catalog"
-        id="service-catalog"
-      >
-        <div className="container--wide">
-          <header className="services-showcase__section-heading">
-            <h2 id="services-showcase-title">Our Printing Services</h2>
-            <p>
-              Explore our wide range of printing, branding and advertising
-              solutions.
-            </p>
-          </header>
-
-          <div className="services-showcase__grid">
-            {serviceCards.map(({ service, title, description }, index) => {
-              const Icon = service.icon;
-              return (
-                <article
-                  className="services-showcase__card"
-                  id={`service-${service.number}`}
-                  key={title}
-                >
-                  <div className="services-showcase__card-image">
-                    <img alt={service.imageAlt} loading="lazy" src={service.image} />
-                    <span className="services-showcase__card-icon">
-                      <Icon aria-hidden="true" size={19} />
-                    </span>
-                  </div>
-                  <div className="services-showcase__card-body">
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                    <Link to="/contact" aria-label={`Enquire about ${title}`}>
-                      <ArrowRight aria-hidden="true" size={15} />
-                    </Link>
-                  </div>
-                  <span className="services-showcase__card-index">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </article>
-              );
-            })}
+      <section aria-label="Request a custom print quote" className="services-page__cta">
+        <div className="services-page__cta-inner">
+          <div className="services-page__cta-title">
+            <MessageCircle aria-hidden="true" size={46} />
+            <div>
+              <h2>Need a Custom Print?</h2>
+              <p>Request a Quote</p>
+            </div>
           </div>
-          <p className="services-showcase__note">
-            Images are illustrative design references. Confirm service scope,
-            materials and availability when requesting a quote.
+          <p className="services-page__cta-message">
+            Tell us your requirement and we&apos;ll take care of the rest!
+            <span className="services-page__cta-contact">
+              {BUSINESS_CONFIG.phone && (
+                <a href={BUSINESS_CONFIG.phoneHref}><Phone aria-hidden="true" size={14} />{BUSINESS_CONFIG.phone}</a>
+              )}
+              {BUSINESS_CONFIG.email && (
+                <a href={`mailto:${BUSINESS_CONFIG.email}`}><Mail aria-hidden="true" size={14} />{BUSINESS_CONFIG.email}</a>
+              )}
+            </span>
           </p>
-        </div>
-      </section>
-
-      <section
-        aria-label="More printing solutions"
-        className="services-showcase__more"
-      >
-        <div className="container--wide services-showcase__more-inner">
-          <h2>More Printing <span>Solutions</span></h2>
-          <div className="services-showcase__more-list">
-            {additionalSolutions.map((solution) => (
-              <Link key={solution} to="/contact">
-                {solution}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="services-showcase__cta">
-        <div className="container--wide services-showcase__cta-inner">
-          <div>
-            <h2>Need a Custom Printing Solution?</h2>
-            <p>Tell us your requirement and request a project-specific quote.</p>
-          </div>
-          <div className="services-showcase__cta-actions">
-            <Link className="button services-showcase__quote" to="/contact">
-              Get a Quote <ArrowRight aria-hidden="true" size={16} />
+          <div className="services-page__cta-actions">
+            <Link className="services-page__quote-button" to="/order-online">
+              <ShoppingCart aria-hidden="true" size={20} />
+              Get Quote
             </Link>
-            <WhatsAppLink label="Chat on WhatsApp" />
+            <WhatsAppLink
+              className="services-page__whatsapp-button"
+              label="Chat on WhatsApp"
+            />
           </div>
         </div>
       </section>

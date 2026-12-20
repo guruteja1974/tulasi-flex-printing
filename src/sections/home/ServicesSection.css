@@ -1,136 +1,239 @@
 .home-services {
-  padding-block: 14px 28px;
-  background: #fff;
+  padding-block: 51px 54px;
+  background:
+    radial-gradient(ellipse at 2% 12%, rgb(245 231 255 / 54%), transparent 29%),
+    #fff;
 }
 
 .home-services__heading {
   display: grid;
   justify-items: center;
-  gap: 5px;
-  margin-bottom: 18px;
+  gap: 7px;
+  margin-bottom: 27px;
   text-align: center;
+}
+
+.home-services__heading .section-heading__eyebrow {
+  color: #a50c85;
 }
 
 .home-services__heading .section-heading__title {
   display: flex;
   align-items: center;
-  gap: 14px;
-  color: #111a42;
-  font-size: clamp(22px, 2.4vw, 29px);
-  font-weight: 800;
+  gap: 13px;
+  color: #381044;
+  font-size: clamp(26px, 3vw, 35px);
+  font-weight: 850;
 }
 
 .home-services__heading .section-heading__title::before,
 .home-services__heading .section-heading__title::after {
-  width: 52px;
-  height: 2px;
-  background: linear-gradient(90deg, #f8cb25, #f0a900);
+  width: 43px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffae00, #f07900);
   content: "";
 }
 
 .home-services__heading .section-heading__description {
-  color: #1c2234;
-  font-size: 12px;
-}
-
-.home-services__image-note {
-  display: none;
+  max-width: 500px;
+  margin: 0;
+  color: #626071;
+  font-size: 13px;
 }
 
 .home-services__grid {
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 17px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .home-service-card {
+  display: grid;
   overflow: hidden;
   min-width: 0;
-  border: 1px solid #e8eaf1;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 3px 8px rgb(22 28 56 / 7%);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+  border: 1px solid #eee8f5;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff, #fdfaff);
+  box-shadow: 0 7px 20px rgb(52 15 70 / 8%);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  transition: transform 190ms ease, box-shadow 190ms ease;
 }
 
 .home-service-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgb(22 28 56 / 12%);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgb(52 15 70 / 14%);
 }
 
 .home-service-card__image {
+  position: relative;
+  display: block;
   overflow: hidden;
-  aspect-ratio: 1.65 / 1;
-  background: #f0f1f5;
+  min-height: 184px;
+  background: #e9e5ee;
+}
+
+.home-service-card__image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(29 0 43 / 28%));
+  content: "";
 }
 
 .home-service-card__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 250ms ease;
+  transition: transform 280ms ease;
 }
 
 .home-service-card:hover .home-service-card__image img {
-  transform: scale(1.04);
+  transform: scale(1.055);
+}
+
+.home-service-card__number {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 10px;
+  background: rgb(70 8 88 / 77%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
 }
 
 .home-service-card__body {
-  display: grid;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 11px 10px;
-  grid-template-columns: minmax(0, 1fr) 18px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18px 17px;
 }
 
 .home-service-card__body h3 {
-  min-width: 0;
-  overflow: hidden;
-  color: #131a37;
+  margin-bottom: 8px;
+  color: #30103d;
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 750;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 800;
   line-height: 1.25;
-  text-overflow: ellipsis;
+}
+
+.home-service-card__body p {
+  margin: 0 0 14px;
+  color: #555366;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .home-service-card__link {
-  display: flex;
+  display: inline-flex;
+  min-height: 31px;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  grid-column: 2;
-  grid-row: 1;
-  color: #172044;
-  font-size: 10px;
-  font-weight: 700;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #731789;
+  border-radius: 999px;
+  color: #5d1179;
+  font-size: 11px;
+  font-weight: 800;
   text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
 }
 
-.home-service-card__link svg {
-  flex: 0 0 auto;
+.home-service-card__link:hover {
+  background: #68127f;
+  color: #fff;
+}
+
+.home-service-card:nth-child(2) .home-service-card__link,
+.home-service-card:nth-child(5) .home-service-card__link {
+  border-color: #ef8000;
+  color: #c56700;
+}
+
+.home-service-card:nth-child(2) .home-service-card__link:hover,
+.home-service-card:nth-child(5) .home-service-card__link:hover {
+  background: #e87800;
+  color: #fff;
+}
+
+.home-service-card:nth-child(3) .home-service-card__link {
+  border-color: #df188d;
+  color: #c10d7a;
+}
+
+.home-service-card:nth-child(3) .home-service-card__link:hover {
+  background: #d81488;
+  color: #fff;
+}
+
+.home-service-card:nth-child(4) .home-service-card__link {
+  border-color: #199b42;
+  color: #168839;
+}
+
+.home-service-card:nth-child(4) .home-service-card__link:hover {
+  background: #168839;
+  color: #fff;
+}
+
+.home-service-card:nth-child(6) .home-service-card__link {
+  border-color: #1680d1;
+  color: #136cb3;
+}
+
+.home-service-card:nth-child(6) .home-service-card__link:hover {
+  background: #136cb3;
+  color: #fff;
 }
 
 @media (max-width: 1000px) {
   .home-services__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-service-card__image {
+    min-height: 168px;
   }
 }
 
 @media (max-width: 620px) {
   .home-services {
-    padding-block: 26px;
-  }
-
-  .home-services__grid {
-    gap: 10px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 39px;
   }
 
   .home-services__heading .section-heading__title::before,
   .home-services__heading .section-heading__title::after {
-    width: 26px;
+    width: 24px;
+  }
+
+  .home-services__grid {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-service-card__image {
+    min-height: 154px;
+  }
+
+  .home-service-card__body {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-service-card,
+  .home-service-card__image img,
+  .home-service-card__link {
+    transition-duration: 0.01ms;
   }
 }

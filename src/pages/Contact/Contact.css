@@ -2,15 +2,19 @@
 .contact-page__grid { display:grid; gap:20px; grid-template-columns:240px minmax(0,1fr) 280px; }
 .contact-page__details h2, .contact-page__form h2, .contact-page__location h2 { color:#111c48; font-size:22px; }
 .contact-page__details > p { margin:14px 0 18px; color:#667085; font-size:12px; }
-.contact-page__details > a { display:flex; align-items:center; gap:10px; margin:12px 0; text-decoration:none; }
-.contact-page__details > a > span { display:grid; width:38px; height:38px; flex:none; place-items:center; border-radius:9px; background:#b21684; color:#fff; }
-.contact-page__details > a:nth-of-type(2) > span { background:#159447; }
-.contact-page__details > a div { display:grid; }
+.contact-page__details > a, .contact-page__detail { display:flex; align-items:center; gap:10px; margin:12px 0; text-decoration:none; }
+.contact-page__details > a > span, .contact-page__detail > span { display:grid; width:38px; height:38px; flex:none; place-items:center; border-radius:9px; background:#b21684; color:#fff; }
+.contact-page__detail:nth-of-type(2) > span { background:#159447; }
+.contact-page__details > a div, .contact-page__detail div { display:grid; min-width:0; }
 .contact-page__details strong { color:#111827; font-size:12px; }
-.contact-page__details b { color:#667085; font-size:11px; }
+.contact-page__details b, .contact-page__detail a { color:#667085; font-size:11px; }
+.contact-page__detail a { overflow-wrap:anywhere; text-decoration:none; }
+.contact-page__detail a:hover { color:#b21684; }
+.contact-page__verification-note { color:#667085; font-size:10px; line-height:1.5; }
 .contact-page__form { min-width:0; padding:24px; border:1px solid #e6e8ef; border-radius:14px; box-shadow:0 10px 28px rgb(17 28 72 / 7%); }
 .contact-page__form h2, .contact-page__location h2 { display:flex; align-items:center; gap:8px; }
 .contact-page__form h2 svg, .contact-page__location h2 svg { color:#b21684; }
+.contact-page__notice { margin:8px 0 0; color:#667085; font-size:11px; }
 .contact-page__fields { display:grid; gap:12px; margin-top:18px; grid-template-columns:repeat(2,1fr); }
 .contact-page__fields label { display:grid; gap:6px; color:#111827; font-size:11px; font-weight:700; }
 .contact-page__fields input, .contact-page__fields select, .contact-page__fields textarea { width:100%; min-height:42px; border:1px solid #dde2ec; border-radius:8px; padding:9px 10px; background:#fff; }
@@ -18,8 +22,13 @@
 .contact-page__message { grid-column:1/-1; }
 .contact-page__submit { display:flex; width:100%; min-height:46px; align-items:center; justify-content:center; gap:8px; margin-top:14px; border:0; border-radius:999px; background:linear-gradient(100deg,#d91a92,#64217c); color:#fff; font-weight:800; cursor:pointer; }
 .contact-page__status { margin-top:8px; font-size:11px; text-align:center; }
-.contact-page__location a { display:grid; overflow:hidden; border:1px solid #e3e6ed; border-radius:12px; text-decoration:none; }
-.contact-page__location img { width:100%; height:180px; object-fit:cover; background:#eef1f5; }
-.contact-page__location a span { padding:12px; color:#667085; font-size:11px; }
+.contact-page__status p { margin:0 0 6px; }
+.contact-page__status a { color:#7b197e; font-weight:750; }
+.contact-page__location > a { display:grid; overflow:hidden; border:1px solid #e3e6ed; border-radius:12px; text-decoration:none; }
+.contact-page__location > a img { width:100%; height:180px; object-fit:cover; background:#eef1f5; }
+.contact-page__location > a span { padding:12px; color:#667085; font-size:11px; }
+.contact-page__location > a .contact-page__map-unavailable { display:grid; height:180px; place-items:center; background:#eef1f5; text-align:center; }
+.contact-page__map-attribution { margin:5px 0 0; color:#667085; font-size:10px; text-align:right; }
+.contact-page__map-attribution a { color:#667085; text-decoration:underline; }
 @media(max-width:1050px){ .contact-page__grid{grid-template-columns:220px 1fr} .contact-page__location{grid-column:1/-1} }
 @media(max-width:720px){ .contact-page__grid{grid-template-columns:1fr} .contact-page__fields{grid-template-columns:1fr} .contact-page__message{grid-column:auto} }

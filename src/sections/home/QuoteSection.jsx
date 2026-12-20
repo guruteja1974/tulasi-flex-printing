@@ -2,25 +2,31 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   Building2,
+  MessageCircle,
   Mail,
   MapPin,
-  MessageSquareText,
+  Phone,
 } from 'lucide-react';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
+import { BUSINESS_CONFIG } from '../../constants/appConstants.js';
 import { quoteEnquiryOptions } from '../../data/homeData.js';
-import {
-  businessAddress,
-  businessMapUrl,
-} from '../../utils/businessLocation.js';
+import { createWhatsAppUrl } from '../../utils/whatsapp.js';
 import './QuoteSection.css';
 
 export default function QuoteSection() {
   const [previewShown, setPreviewShown] = useState(false);
+  const [whatsAppMessage, setWhatsAppMessage] = useState('');
 
   function handleSubmit(event) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    setWhatsAppMessage(
+      `Hello Tulasi Flex Printing & Arts,\n\nProject enquiry: ${formData.get('production_domain')}\nName: ${formData.get('entity_name')}\nContact: ${formData.get('contact_number') || 'Not provided'}\nEmail: ${formData.get('contact_email') || 'Not provided'}\nRequirements: ${formData.get('project_notes') || 'To be discussed'}`,
+    );
     setPreviewShown(true);
   }
+
+  const enquiryWhatsAppUrl = createWhatsAppUrl(whatsAppMessage);
 
   return (
     <section
@@ -33,9 +39,9 @@ export default function QuoteSection() {
           align="center"
           className="home-quote__heading"
           id="home-quote-section-title"
-          description="Share a few project details to prepare an enquiry. Online submission is not connected yet."
+          description="Tell us what you’re planning and prepare a project enquiry."
           eyebrow="Start a conversation"
-          title="Request a Quote or Plan a Plant Visit"
+          title="Need a Custom Print? Get a Quote"
         />
 
         <div className="home-quote__layout">
@@ -52,12 +58,12 @@ export default function QuoteSection() {
 
             <div className="home-quote__address">
               <MapPin aria-hidden="true" size={18} />
-              <p>{businessAddress}</p>
+              <p>{BUSINESS_CONFIG.address}</p>
             </div>
 
             <a
               className="home-quote__map-link"
-              href={businessMapUrl}
+              href={BUSINESS_CONFIG.mapUrl}
               rel="noreferrer"
               target="_blank"
             >
@@ -65,16 +71,7 @@ export default function QuoteSection() {
               <ArrowUpRight aria-hidden="true" size={15} />
             </a>
 
-            <div className="home-quote__contact-pending">
-              <MessageSquareText aria-hidden="true" size={17} />
-              <p>
-                Verified business phone, WhatsApp, and email details are pending.
-              </p>
-            </div>
-
-            <p className="home-quote__reference-note">
-              Address supplied in the approved business brief.
-            </p>
+            <p className="home-quote__reference-note">Address supplied in the business brief.</p>
           </aside>
 
           <form className="home-quote__form" onSubmit={handleSubmit}>
@@ -114,7 +111,7 @@ export default function QuoteSection() {
                 <input
                   autoComplete="email"
                   name="contact_email"
-                  placeholder="name@example.com"
+                  placeholder="Email address for replies"
                   type="email"
                 />
               </label>
@@ -153,9 +150,24 @@ export default function QuoteSection() {
             </button>
             <p aria-live="polite" className="home-quote__status" role="status">
               {previewShown
-                ? 'This is a form preview only. Nothing has been sent or saved.'
+                ? 'Preview prepared only. Nothing has been sent or saved.'
                 : ''}
             </p>
+            <div className="home-quote__contact-links">
+              {BUSINESS_CONFIG.phone && (
+                <a href={BUSINESS_CONFIG.phoneHref}><Phone aria-hidden="true" size={15} />{BUSINESS_CONFIG.phone}</a>
+              )}
+              {BUSINESS_CONFIG.email && (
+                <a href={`mailto:${BUSINESS_CONFIG.email}`}><Mail aria-hidden="true" size={15} />{BUSINESS_CONFIG.email}</a>
+              )}
+              {enquiryWhatsAppUrl && (
+                <a href={enquiryWhatsAppUrl} rel="noopener noreferrer" target="_blank">
+                  <MessageCircle aria-hidden="true" size={15} />
+                  {previewShown ? 'Open WhatsApp to send enquiry' : 'WhatsApp'}
+                </a>
+              )}
+            </div>
+            <p className="home-quote__verification-note">Contact details were provided by the business owner and have not been independently verified.</p>
           </form>
         </div>
       </div>

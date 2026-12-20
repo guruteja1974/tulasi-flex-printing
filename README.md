@@ -19,8 +19,22 @@ npm run dev
 
 Vite prints the local development URL after the server starts.
 
-Copy `.env.example` to `.env` and replace `VITE_WHATSAPP_PHONE_NUMBER` with the
-business WhatsApp number, including the country code and digits only.
+Copy `.env.example` to `.env` and provide the business contact settings. WhatsApp
+numbers must include the country code and digits only. The contact values in the
+local `.env` were supplied by the business owner and have not been independently
+verified. Official social profile URLs should remain blank until provided.
+
+The six service detail routes are available under `/services/`. Printing rates
+and GST are intentionally unconfigured; quote totals remain unavailable until
+the business confirms unit rates, material multipliers, finishing charges and
+the applicable tax rate.
+
+Quote, order and design-upload API adapters are prepared, but no backend endpoint
+is present or configured. To activate them, provide `VITE_API_BASE_URL` and the
+corresponding `VITE_QUOTE_API_PATH`, `VITE_ORDER_API_PATH`, and
+`VITE_UPLOAD_API_PATH` values, plus backend authentication, CORS, validation,
+file storage/retention, and response-contract details. The current forms and
+uploads remain local previews and do not submit customer data.
 
 ## Available scripts
 
@@ -72,14 +86,14 @@ current facility photography, team portraits, verified portfolio work, and the
 approved regional map. Place approved static assets in the corresponding
 `public/images/` folder, or import app-managed images from `src/assets/images/`.
 
-All six routes are implemented. The Services page presents the six enquiry
-categories; Portfolio includes client-side category filtering; Experience and
-About identify historical and team information that still needs confirmation;
-Contact includes an accessible FAQ and a preview-only enquiry form. No form
-currently transmits or stores submitted information.
+The Services page presents six enquiry categories with dedicated detail pages;
+Portfolio includes client-side category filtering; Experience and About identify
+historical and team information that still needs confirmation; Contact includes
+an accessible FAQ and a preview-only enquiry form. No form currently transmits
+or stores submitted information.
 
 Replace designer-reference imagery with approved company photography and
 confirm historical milestones, team details, facility capabilities, project
-claims, business contact details, and regional travel information before
-publication. Configure the WhatsApp number only after the business provides a
-verified contact. The current WhatsApp CTA stays disabled without that value.
+claims, address/map details, and regional travel information before publication.
+The WhatsApp contact was provided by the owner but has not been independently
+verified. The current WhatsApp CTA stays disabled if its configuration is absent.

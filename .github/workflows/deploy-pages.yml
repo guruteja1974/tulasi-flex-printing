@@ -32,7 +32,15 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
-          VITE_WHATSAPP_PHONE_NUMBER: ${{ vars.VITE_WHATSAPP_PHONE_NUMBER }}
+          VITE_APP_NAME: ${{ vars.VITE_APP_NAME }}
+          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
+          VITE_BUSINESS_PHONE: ${{ vars.VITE_BUSINESS_PHONE }}
+          VITE_BUSINESS_EMAIL: ${{ vars.VITE_BUSINESS_EMAIL }}
+          VITE_BUSINESS_ADDRESS: ${{ vars.VITE_BUSINESS_ADDRESS }}
+          VITE_BUSINESS_MAP_URL: ${{ vars.VITE_BUSINESS_MAP_URL }}
+          VITE_INSTAGRAM_URL: ${{ vars.VITE_INSTAGRAM_URL }}
+          VITE_FACEBOOK_URL: ${{ vars.VITE_FACEBOOK_URL }}
+          VITE_YOUTUBE_URL: ${{ vars.VITE_YOUTUBE_URL }}
       - name: Configure SPA route fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact

@@ -4,28 +4,26 @@ import {
   FileImage,
   Image,
   Layers3,
+  Megaphone,
   MapPinned,
   PackageCheck,
   Printer,
   Ruler,
-  Shirt,
   Sparkles,
   Store,
   Truck,
   UsersRound,
   Workflow,
-  Wrench,
 } from 'lucide-react';
 import { businessAddress } from '../utils/businessLocation.js';
 import invitationReference from '../assets/images/reference/services/reference-01.jpg';
 import commercialReference from '../assets/images/reference/services/reference-02.jpg';
-import flexReference from '../assets/images/reference/services/reference-03.jpg';
+import flexReference from '../assets/images/reference/services/showcase/flex-printing.jpg';
+import otherPrintingReference from '../assets/images/reference/services/showcase/other-printing.jpg';
 import signageReference from '../assets/images/reference/services/reference-04.jpg';
-import merchandiseReference from '../assets/images/reference/services/reference-05.jpg';
-import fabricationReference from '../assets/images/reference/services/reference-06.jpg';
 import portfolioInvitationReference from '../assets/images/reference/portfolio/reference-01.jpg';
 import portfolioSignageReference from '../assets/images/reference/portfolio/reference-02.jpg';
-import portfolioFlexReference from '../assets/images/reference/portfolio/reference-03.jpg';
+import portfolioFlexReference from '../assets/images/reference/services/showcase/advertising-solutions.jpg';
 import portfolioStorefrontReference from '../assets/images/reference/portfolio/reference-04.jpg';
 import portfolioStationeryReference from '../assets/images/reference/portfolio/reference-05.jpg';
 import portfolioMerchandiseReference from '../assets/images/reference/portfolio/reference-06.jpg';
@@ -52,52 +50,52 @@ export const heritageMilestones = [
 
 export const homeServices = [
   {
-    title: 'Wedding & Invitation Printing',
+    title: 'Flex Printing',
     description:
-      'Explore invitation, event stationery, and finishing options for your occasion.',
-    icon: Sparkles,
-    image: invitationReference,
-    imageAlt: 'Illustrative designer reference image of wedding stationery.',
-  },
-  {
-    title: 'Commercial Printing',
-    description:
-      'Discuss business stationery, documents, and printed collateral for your needs.',
-    icon: FileImage,
-    image: commercialReference,
-    imageAlt: 'Illustrative designer reference image of commercial print collateral.',
-  },
-  {
-    title: 'Flex & Large-Format Printing',
-    description:
-      'Plan banners, display graphics, and large-format print requirements.',
+      'Large-format prints for events, promotions, and brand displays.',
     icon: Printer,
     image: flexReference,
     imageAlt: 'Illustrative designer reference image of large-format printing.',
   },
   {
-    title: 'Architectural Signage',
+    title: 'Digital Printing',
     description:
-      'Share your requirements for signs, display lettering, and visual identification.',
+      'Brochures, posters, and marketing prints for your project.',
+    icon: FileImage,
+    image: commercialReference,
+    imageAlt: 'Illustrative designer reference image of commercial print collateral.',
+  },
+  {
+    title: 'Banners & Hoardings',
+    description:
+      'Outdoor banners and display graphics for campaigns.',
+    icon: Megaphone,
+    image: portfolioFlexReference,
+    imageAlt: 'Illustrative designer reference image of a large-format banner.',
+  },
+  {
+    title: 'Sign Boards & Fabrication',
+    description:
+      'Signage and fabrication requirements for business spaces.',
     icon: Store,
     image: signageReference,
     imageAlt: 'Illustrative designer reference image of architectural signage.',
   },
   {
-    title: 'Custom Merchandise',
+    title: 'Wedding & Invitation Printing',
     description:
-      'Explore branded apparel, merchandise, and custom presentation ideas.',
-    icon: Shirt,
-    image: merchandiseReference,
-    imageAlt: 'Illustrative designer reference image of custom merchandise.',
+      'Invitation suites and event stationery options.',
+    icon: Sparkles,
+    image: invitationReference,
+    imageAlt: 'Illustrative designer reference image of wedding stationery.',
   },
   {
-    title: 'Fabrication & Hoarding',
+    title: 'Other Printing Services',
     description:
-      'Describe structural display or hoarding requirements for a project review.',
-    icon: Wrench,
-    image: fabricationReference,
-    imageAlt: 'Illustrative designer reference image of fabrication work.',
+      'Discuss stickers, vinyl, labels, and custom display materials.',
+    icon: Layers3,
+    image: otherPrintingReference,
+    imageAlt: 'Illustrative designer reference image of printing vinyl and materials.',
   },
 ];
 
@@ -246,12 +244,12 @@ export const testimonialPlaceholders = [
 ];
 
 export const quoteEnquiryOptions = [
+  'Flex Printing',
+  'Digital Printing',
+  'Banners & Hoardings',
+  'Sign Boards & Fabrication',
   'Wedding & Invitation Printing',
-  'Commercial Printing',
-  'Flex & Large-Format Printing',
-  'Architectural Signage',
-  'Custom Merchandise',
-  'Fabrication & Hoarding',
+  'Other Printing Services',
   'Not sure yet',
 ];
 

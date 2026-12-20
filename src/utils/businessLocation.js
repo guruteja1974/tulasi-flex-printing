@@ -1,5 +1,4 @@
-export const businessAddress =
-  'Hyderabad Road, Jaggayyapeta, NTR District, Andhra Pradesh – 521175, India.';
+import { BUSINESS_CONFIG } from '../constants/appConstants.js';
 
-export const businessMapUrl =
-  'https://www.google.com/maps/search/?api=1&query=16.8942777%2C80.0980183';
+export const businessAddress = BUSINESS_CONFIG.address;
+export const businessMapUrl = BUSINESS_CONFIG.mapUrl;

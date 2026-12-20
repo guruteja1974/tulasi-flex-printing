@@ -25,9 +25,9 @@ export default function PortfolioSection() {
             <SectionHeading
               className="home-portfolio__heading"
               id="home-portfolio-title"
-              eyebrow="Our Work"
+              eyebrow="Featured Concepts"
               title="Portfolio"
-              description="A glimpse of our recent printing and branding projects."
+              description="Explore sample directions across print, display, and identity."
             />
             <div className="home-portfolio__aside">
               <Link className="home-portfolio__all-link" to="/portfolio">

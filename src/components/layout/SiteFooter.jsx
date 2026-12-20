@@ -1,7 +1,8 @@
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo.jsx';
-import { businessAddress, businessMapUrl } from '../../utils/businessLocation.js';
+import { BUSINESS_CONFIG } from '../../constants/appConstants.js';
+import { createWhatsAppUrl } from '../../utils/whatsapp.js';
 import './SiteFooter.css';
 
 const navigationLinks = [
@@ -14,6 +15,10 @@ const navigationLinks = [
 ];
 
 export default function SiteFooter() {
+  const whatsappUrl = createWhatsAppUrl(
+    'Hello Tulasi Flex Printing & Arts, I would like to enquire about your services.',
+  );
+
   return (
     <footer className="site-footer">
       <div className="container--wide site-footer__main">
@@ -43,16 +48,38 @@ export default function SiteFooter() {
           <h2>Business address</h2>
           <p>
             <MapPin aria-hidden="true" size={15} />
-            <span>{businessAddress}</span>
+            <span>{BUSINESS_CONFIG.address}</span>
           </p>
           <a
-            href={businessMapUrl}
+            href={BUSINESS_CONFIG.mapUrl}
             rel="noreferrer"
             target="_blank"
           >
             View location
             <ArrowUpRight aria-hidden="true" size={14} />
           </a>
+          {BUSINESS_CONFIG.phone && (
+            <a href={BUSINESS_CONFIG.phoneHref}>
+              <Phone aria-hidden="true" size={14} />
+              {BUSINESS_CONFIG.phone}
+            </a>
+          )}
+          {BUSINESS_CONFIG.email && (
+            <a href={`mailto:${BUSINESS_CONFIG.email}`}>
+              <Mail aria-hidden="true" size={14} />
+              {BUSINESS_CONFIG.email}
+            </a>
+          )}
+          {whatsappUrl && (
+            <a href={whatsappUrl} rel="noopener noreferrer" target="_blank">
+              <MessageCircle aria-hidden="true" size={14} />
+              WhatsApp
+            </a>
+          )}
+          <Link to="/contact">
+            Send a project enquiry
+            <ArrowUpRight aria-hidden="true" size={14} />
+          </Link>
         </div>
       </div>
 

@@ -3,17 +3,9 @@ import { Link } from 'react-router-dom';
 import PageHero from '../../components/common/PageHero.jsx';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { heritageMilestones } from '../../data/homeData.js';
+import { serviceNavigationItems } from '../../data/serviceNavigationData.js';
 import '../contentPages.css';
 import './Experience.css';
-
-const productionAreas = [
-  'Wedding and invitation printing',
-  'Commercial printing',
-  'Flex and large-format printing',
-  'Architectural signage',
-  'Custom merchandise',
-  'Fabrication and hoarding',
-];
 
 export default function Experience() {
   return (
@@ -74,7 +66,7 @@ export default function Experience() {
             />
           </div>
           <div className="content-grid experience-page__areas">
-            {productionAreas.map((area, index) => (
+            {serviceNavigationItems.map(({ menuTitle: area }, index) => (
               <article className="content-card" key={area}>
                 <span className="content-card__eyebrow">
                   {String(index + 1).padStart(2, '0')} / SERVICE AREA

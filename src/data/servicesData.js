@@ -3,33 +3,33 @@ import { homeServices } from './homeData.js';
 const serviceDetails = [
   {
     overview:
-      'Explore invitation suites and event stationery, with format, paper, colour, and finishing preferences discussed for each brief.',
-    options: ['Invitations', 'Event stationery', 'Finishing options'],
+      'Plan large-format flex graphics for events, promotions, and brand displays.',
+    options: ['Frontlit and backlit display graphics', 'Event banners', 'Custom dimensions'],
   },
   {
     overview:
-      'Discuss printed materials for business communication, from everyday stationery to multi-page collateral.',
-    options: ['Business stationery', 'Brochures and catalogues', 'Forms and bill books'],
+      'Discuss digital prints such as brochures, posters, and business collateral.',
+    options: ['Brochures and flyers', 'Posters', 'Business print collateral'],
   },
   {
     overview:
-      'Plan banners and large-format graphics with the intended display location, dimensions, and viewing distance in mind.',
-    options: ['Banners', 'Display graphics', 'Window and wall graphics'],
+      'Plan banners and outdoor hoardings around the display location and dimensions.',
+    options: ['Outdoor banners', 'Hoarding graphics', 'Event backdrops'],
   },
   {
     overview:
-      'Share the site, visibility, and installation requirements for a sign or branded space.',
+      'Review signage, lighting, support, and installation requirements for a site.',
     options: ['Storefront signs', 'Dimensional lettering', 'Directional displays'],
   },
   {
     overview:
-      'Explore branded apparel and custom merchandise options, with artwork and quantity confirmed at enquiry.',
-    options: ['Branded apparel', 'Event merchandise', 'Custom presentation'],
+      'Discuss invitation and event-stationery formats, paper, quantity, and finishing.',
+    options: ['Invitations and inserts', 'Event cards', 'Matching stationery'],
   },
   {
     overview:
-      'Discuss fabricated display structures and hoarding requirements, including site and installation considerations.',
-    options: ['Display structures', 'Hoardings', 'Site coordination'],
+      'Share requirements for stickers, labels, vinyl, or other custom print projects.',
+    options: ['Stickers and labels', 'Vinyl graphics', 'Custom display pieces'],
   },
 ];
 

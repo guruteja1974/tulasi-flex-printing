@@ -1,17 +1,18 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
-import { homeServices } from '../../data/homeData.js';
+import { serviceDetails } from '../../data/serviceDetails.js';
 import './ServicesSection.css';
 
-const featuredServices = [
-  { service: homeServices[2], title: 'Flex Printing' },
-  { service: homeServices[1], title: 'Digital Printing' },
-  { service: homeServices[5], title: 'Sign Boards & Fabrication' },
-  { service: homeServices[1], title: 'Graphic Designing' },
-  { service: homeServices[0], title: 'Wedding & Invitation Printing' },
-  { service: homeServices[4], title: 'Advertising Solutions' },
-];
+const featuredServices = serviceDetails.map((service) => ({
+  service: {
+    image: service.images[0].src,
+    imageAlt: service.images[0].alt,
+  },
+  title: service.title,
+  description: service.description,
+  to: `/services/${service.id}`,
+}));
 
 export default function ServicesSection() {
   return (
@@ -25,30 +26,31 @@ export default function ServicesSection() {
           align="center"
           className="home-services__heading"
           id="home-services-title"
-          description="Complete Printing & Branding Solutions Under One Roof"
-          eyebrow=""
+          description="Complete printing and advertising solutions for your next idea."
+          eyebrow="Made for your brief"
           title="Our Services"
         />
-        <p className="home-services__image-note">
-          Reference imagery supplied in the design code · not verified photographs
-          of Tulasi facilities or client work
-        </p>
 
         <div className="home-services__grid">
-          {featuredServices.map(({ service, title }) => {
+          {featuredServices.map(({ service, title, description, to }, index) => {
             const { image, imageAlt } = service;
             return (
               <article className="home-service-card" key={title}>
-                <div className="home-service-card__image">
+                <Link
+                  aria-label={`Learn more about ${title}`}
+                  className="home-service-card__image"
+                  to={to}
+                >
                   <img alt={imageAlt} loading="lazy" src={image} />
-                </div>
+                  <span className="home-service-card__number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </Link>
                 <div className="home-service-card__body">
                   <h3>{title}</h3>
-                  <Link
-                    aria-label={`Explore ${title}`}
-                    className="home-service-card__link"
-                    to="/services"
-                  >
+                  <p>{description}</p>
+                  <Link className="home-service-card__link" to={to}>
+                    Learn More
                     <ArrowRight aria-hidden="true" size={15} />
                   </Link>
                 </div>

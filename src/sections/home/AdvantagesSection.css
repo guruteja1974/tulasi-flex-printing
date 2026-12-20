@@ -1,11 +1,16 @@
-.home-advantages { background:#fff; padding-block:58px 40px; }
+.home-advantages { background:linear-gradient(180deg,#fff,#fbf8ff); padding-block:52px 44px; }
 .home-advantages__intro { text-align:center; }
 .home-advantages__heading { margin-inline:auto; }
 .home-advantages__heading .section-heading__eyebrow { color:#b21684; }
 .home-advantages__heading .section-heading__title { color:#111c48; }
 .home-advantages__heading .section-heading__description { display:none; }
 .home-advantages__disclaimer { display:none; }
-.home-advantages__grid { display:grid; margin-top:28px; border:1px solid #edf0f5; border-radius:12px; overflow:hidden; grid-template-columns:repeat(5,1fr); box-shadow:0 10px 26px rgb(17 28 72 / 7%); }
+.home-advantages__experience { display:flex; width:max-content; max-width:100%; align-items:center; gap:11px; margin:20px auto 0; padding:11px 20px; border:1px solid #f4d28d; border-radius:14px; background:linear-gradient(110deg,#fff9e9,#fff); color:#431252; box-shadow:0 5px 15px rgb(54 14 69 / 8%); }
+.home-advantages__experience > span { display:grid; width:42px; height:42px; place-items:center; border-radius:12px; background:#fff0c8; color:#f08b00; }
+.home-advantages__experience > div { display:grid; gap:2px; text-align:left; }
+.home-advantages__experience strong { font-size:14px; }
+.home-advantages__experience small { color:#656071; font-size:11px; }
+.home-advantages__grid { display:grid; margin-top:24px; border:1px solid #edf0f5; border-radius:12px; overflow:hidden; grid-template-columns:repeat(5,1fr); box-shadow:0 10px 26px rgb(17 28 72 / 7%); }
 .home-advantage-card { position:relative; min-height:150px; padding:20px 16px; border-right:1px solid #edf0f5; background:#fff; }
 .home-advantage-card:nth-child(n+6){display:none}
 .home-advantage-card:last-child { border-right:0; }

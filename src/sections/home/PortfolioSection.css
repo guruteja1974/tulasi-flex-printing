@@ -43,7 +43,22 @@
 }
 
 .home-portfolio__aside {
-  display: none;
+  display: block;
+  margin-top: 12px;
+}
+
+.home-portfolio__all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #65118a;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-portfolio__all-link:hover {
+  color: #ed7800;
 }
 
 .home-portfolio__grid {
@@ -127,6 +142,13 @@
   .home-portfolio__layout {
     align-items: start;
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-portfolio__intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
   }
 
   .home-portfolio__grid {

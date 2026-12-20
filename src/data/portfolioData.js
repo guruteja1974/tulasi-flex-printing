@@ -1,6 +1,6 @@
 import invitationBoxReference from '../assets/images/reference/services/reference-01.jpg';
 import commercialPrintReference from '../assets/images/reference/services/reference-02.jpg';
-import flexProductionReference from '../assets/images/reference/services/reference-03.jpg';
+import flexProductionReference from '../assets/images/reference/services/showcase/flex-printing.jpg';
 import storefrontSignageReference from '../assets/images/reference/services/reference-04.jpg';
 import merchandiseGiftReference from '../assets/images/reference/services/reference-05.jpg';
 import fabricatedSignReference from '../assets/images/reference/services/reference-06.jpg';

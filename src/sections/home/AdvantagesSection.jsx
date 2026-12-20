@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Award } from 'lucide-react';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { homeAdvantages } from '../../data/homeData.js';
 import './AdvantagesSection.css';
@@ -15,14 +15,18 @@ export default function AdvantagesSection() {
           <SectionHeading
             className="home-advantages__heading"
             id="home-advantages-title"
-            description="A clear brief, considered options, and confirmed scope help every enquiry start on solid ground."
-            eyebrow="The Tulasi approach"
-            title="Why Choose Tulasi"
+            description="More than three decades of printing experience, with a personal local point of contact."
+            eyebrow="Experience that shows"
+            title="Why Choose Us?"
           />
-          <p className="home-advantages__disclaimer">
-            Reference section copy; operational claims and measurable
-            capabilities require confirmation before publication.
-          </p>
+        </div>
+
+        <div className="home-advantages__experience">
+          <span><Award aria-hidden="true" size={27} /></span>
+          <div>
+            <strong>30+ Years of Industry Experience</strong>
+            <small>A trusted name in printing and advertising</small>
+          </div>
         </div>
 
         <div className="home-advantages__grid">

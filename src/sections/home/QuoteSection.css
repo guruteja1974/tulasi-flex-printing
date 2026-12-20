@@ -11,7 +11,7 @@
 .home-quote__address { display:flex; gap:8px; margin-top:20px; }
 .home-quote__address p { font-size:12px; }
 .home-quote__map-link { display:inline-flex; align-items:center; gap:6px; color:#b21684; font-size:12px; font-weight:700; text-decoration:none; }
-.home-quote__contact-pending, .home-quote__reference-note { display:none; }
+.home-quote__reference-note { display:none; }
 .home-quote__form { padding:22px; }
 .home-quote__form-heading { display:flex; justify-content:space-between; color:#b21684; }
 .home-quote__form-heading p { margin:0; color:#667085; font-size:11px; }
@@ -23,4 +23,8 @@
 .home-quote__privacy-note { display:none; }
 .home-quote__submit { width:100%; margin-top:14px; border:0; border-radius:999px; background:linear-gradient(100deg,#d91a92,#762185); color:#fff; }
 .home-quote__status { margin-top:8px; font-size:11px; text-align:center; }
+.home-quote__contact-links { display:flex; flex-wrap:wrap; gap:9px 16px; margin-top:12px; }
+.home-quote__contact-links a { display:inline-flex; align-items:center; gap:6px; color:#5f1678; font-size:12px; font-weight:750; text-decoration:none; overflow-wrap:anywhere; }
+.home-quote__contact-links a:hover { color:#e77700; }
+.home-quote__verification-note { margin:8px 0 0; color:#667085; font-size:10px; line-height:1.45; }
 @media(max-width:760px){ .home-quote__layout{grid-template-columns:1fr} .home-quote__fields{grid-template-columns:1fr} .home-quote__location{display:none} }

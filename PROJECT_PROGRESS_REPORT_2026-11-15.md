@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-The first verifiable project activity in the available Git history is 10 November 2026. The repository has 13 commits through 15 November. Work established the React/Vite website, configured GitHub Pages and direct-route handling, connected the official WhatsApp contact, and implemented the Home page, service configurators, and local quotation cart.
+The first verifiable project activity in the available Git history is 10 November 2026. The repository has 13 commits through 15 November. Work established the React/Vite website, configured GitHub Pages and direct-route handling, connected the WhatsApp number supplied by the business owner (not independently verified), and implemented the Home page, service configurators, and local quotation cart.
 
 The latest recorded commit is `3539bd5884bde9686585a3811ac3432cc423d4db` (`feat: add commercial and flex print configurators`) on `main`. It was pushed to the existing `origin` remote. The latest GitHub Pages workflow completed successfully. No source changes are uncommitted; this report is the only untracked file.
 
@@ -24,7 +24,7 @@ The entries below are based on dated Git commits and recorded project-session hi
 | **11 Nov 2026** | No Git commits recorded. No additional dated project activity could be verified from the available repository history. |
 | **12 Nov 2026** | No Git commits recorded. No additional dated project activity could be verified from the available repository history. |
 | **13 Nov 2026** | No Git commits recorded. No additional dated project activity could be verified from the available repository history. |
-| **14 Nov 2026** | Centralized WhatsApp URL/message handling and connected the official company contact across the site (`5062eaa`). Fixed production configuration so GitHub Actions receives the WhatsApp repository variable and added GitHub Pages nested-route output handling (`bfc776b`). The production deployment was verified successful. |
+| **14 Nov 2026** | Centralized WhatsApp URL/message handling and connected the owner-provided business number across the site (`5062eaa`). Fixed production configuration so GitHub Actions receives the WhatsApp repository variable and added GitHub Pages nested-route output handling (`bfc776b`). The production deployment was verified successful. |
 | **15 Nov 2026** | Added the Wedding and other service configurators, shared artwork selection/gallery components, local quotation cart, edit/remove/quantity controls, service routes, and related documentation (`e8b4744`). Refined Services/Portfolio spacing and button styling (`731fc9b`, `7aee686`, `61ad5fa`); styled the Wedding “Review cart” action (`7f9e0b1`); added selected-artwork sharing/fallback guidance for WhatsApp (`79a3ba5`). Redesigned the Home page around the supplied reference while identifying illustrative work and unverified claims (`2ed8022`). Added custom Commercial Printing and Flex/Large-Format pages (`3539bd5`). The final build and Pages deployment succeeded. |
 
 ## 3. Project overview
@@ -117,9 +117,9 @@ All six existing routes remain in the router. The service catalog links to the s
 
 ### WhatsApp
 
-- Official company number: **+91 90145 53365**.
+- Business number supplied by the owner: **+91 90145 53365**; it has not been independently verified.
 - URL number format: `919014553365`.
-- Application links use the shared `VITE_WHATSAPP_PHONE_NUMBER` configuration and `src/utils/whatsapp.js`.
+- Application links use the shared `VITE_WHATSAPP_NUMBER` configuration and `src/utils/whatsapp.js`.
 - GitHub Actions receives the repository variable during the production build.
 - Enquiry messages are URL-encoded and links use safe new-tab attributes.
 - The root `.env` is ignored by Git and is not committed.
@@ -165,7 +165,7 @@ These are project checks, not a complete accessibility audit or a verification o
 
 ## 9. Final status
 
-- **Completed:** website foundation, original routes, GitHub Pages direct-route support, configured WhatsApp integration, Home redesign, Wedding/Commercial/Flex configurators, shared service framework, local quotation cart, and deployment pipeline.
+- **Completed:** website foundation, original routes, GitHub Pages direct-route support, configured WhatsApp links for the owner-provided number (not independently verified), Home redesign, Wedding/Commercial/Flex configurators, shared service framework, local quotation cart, and deployment pipeline.
 - **Partially complete:** Merchandising, Structural Fabrication, Architectural Signage, and Cart functionality exists, but their final screenshot-specific visual review/refinement remains.
 - **Pending:** verified business assets and claims, backend services for real submissions/uploads/payments, and final accessibility/production review.
 - **GitHub:** 13 commits on `main`; latest commit pushed and deployment workflow successful. The working tree contains only this untracked report.

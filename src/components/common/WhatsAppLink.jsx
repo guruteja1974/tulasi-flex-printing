@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react';
-import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
+import { createWhatsAppUrl } from '../../utils/whatsapp.js';
 
 const defaultMessage =
   'Hello Tulasi Flex Printing & Arts, I would like to enquire about printing services.';
@@ -10,15 +10,16 @@ export default function WhatsAppLink({
   message = defaultMessage,
 }) {
   const classes = `button button--secondary whatsapp-link ${className}`.trim();
+  const href = createWhatsAppUrl(message);
 
-  if (!WHATSAPP_PHONE_NUMBER) {
+  if (!href) {
     return (
       <button
         aria-disabled="true"
         className={classes}
         disabled
         data-enquiry-unavailable="true"
-        title="Set the verified business WhatsApp number in the local environment to enable this link."
+        title="Add the business WhatsApp number to the environment configuration to enable this link."
         type="button"
       >
         <MessageCircle aria-hidden="true" size={18} />
@@ -30,7 +31,7 @@ export default function WhatsAppLink({
   return (
     <a
       className={classes}
-      href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`}
+      href={href}
       rel="noopener noreferrer"
       target="_blank"
     >
