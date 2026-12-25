@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { images } from '../../data/images.js';
+import { SHEET_TEXT } from './sheetText.js';
 import { usePrintingSheet } from './usePrintingSheet.js';
 
 const percent = (value, total) => `${(value / total) * 100}%`;
@@ -21,7 +22,7 @@ export default function PrinterBanner({ name, sheet, title, subtitle }) {
       <div className="art" style={{ aspectRatio: `${image.width}/${image.height}` }}>
         <img
           src={images[`${name}-header`]}
-          alt="Wide-format printer printing a landscape, with ink bottles and rolls"
+          alt={`Wide-format printer printing a flex that reads "${SHEET_TEXT}", with ink bottles and rolls`}
         />
         <canvas
           ref={canvas}

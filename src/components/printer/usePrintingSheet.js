@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { buildSheetMap, sheetPoint } from './sheet.js';
+import { printSheetText } from './sheetText.js';
 
 const PRINT_MS = 7000;
 const HOLD_MS = 4500;
@@ -18,26 +19,25 @@ function printedLength(time) {
   return Math.min(1, (done + smooth(Math.min(1, (feeds - done) * 1.6))) / FEED_STEPS);
 }
 
-async function regionPixels(url, { x, y, width, height }, scale) {
+async function regionPixels(url, { x, y, width, height }, addPrint) {
   const image = new Image();
   image.src = url;
   await image.decode();
   const canvas = document.createElement('canvas');
-  canvas.width = width * scale;
-  canvas.height = height * scale;
+  canvas.width = width * SCALE;
+  canvas.height = height * SCALE;
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  context.scale(scale, scale);
+  context.scale(SCALE, SCALE);
   context.drawImage(image, -x, -y);
+  await addPrint?.(context);
   return context.getImageData(0, 0, canvas.width, canvas.height);
 }
 
 // Feeds the printed sheet out of the slot: every sheet pixel shows the part of the print that has
 // reached that point of the paper path, so the picture itself moves out of the machine.
-// Without JavaScript or with reduced motion, the still header picture stays visible.
+// With reduced motion, the finished print is shown without moving.
 export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
     const canvas = canvasRef.current;
     const { width, height } = sheet.region;
     let frame = 0;
@@ -46,8 +46,8 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
 
     const start = async () => {
       const [printed, empty] = await Promise.all([
-        regionPixels(headerUrl, sheet.region, 1),
-        regionPixels(emptyUrl, { x: 0, y: 0, width, height }, SCALE),
+        regionPixels(headerUrl, sheet.region, (context) => printSheetText(context, sheet)),
+        regionPixels(emptyUrl, { x: 0, y: 0, width, height }),
       ]);
       if (stopped) return;
 
@@ -57,13 +57,14 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
       const path = new Float32Array((PATH_SAMPLES + 1) * 4);
       for (let i = 0; i <= PATH_SAMPLES; i += 1) {
         const v = i / PATH_SAMPLES;
-        path.set([...sheetPoint(sheet, 0, v), ...sheetPoint(sheet, 1, v)], i * 4);
+        path.set([...sheetPoint(sheet, 0, v), ...sheetPoint(sheet, 1, v)].map((n) => n * SCALE), i * 4);
       }
 
       canvas.width = width * SCALE;
       canvas.height = height * SCALE;
       const context = canvas.getContext('2d');
       const output = context.createImageData(canvas.width, canvas.height);
+      const rowBytes = canvas.width * 4;
 
       const draw = (length, opacity) => {
         output.data.set(empty.data);
@@ -73,17 +74,17 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
           if (alpha <= 0) continue;
           const u = us[index];
           const row = Math.min(PATH_SAMPLES, Math.round((v + 1 - length) * PATH_SAMPLES)) * 4;
-          const x = Math.min(width - 1.01, Math.max(0, path[row] + (path[row + 2] - path[row]) * u));
-          const y = Math.min(height - 1.01, Math.max(0, path[row + 1] + (path[row + 3] - path[row + 1]) * u));
+          const x = Math.min(canvas.width - 1.01, Math.max(0, path[row] + (path[row + 2] - path[row]) * u));
+          const y = Math.min(canvas.height - 1.01, Math.max(0, path[row + 1] + (path[row + 3] - path[row + 1]) * u));
           const left = Math.floor(x);
           const top = Math.floor(y);
           const fx = x - left;
           const fy = y - top;
-          const at = (top * width + left) * 4;
+          const at = top * rowBytes + left * 4;
           for (let c = 0; c < 3; c += 1) {
             const upper = printed.data[at + c] * (1 - fx) + printed.data[at + 4 + c] * fx;
             const lower =
-              printed.data[at + width * 4 + c] * (1 - fx) + printed.data[at + width * 4 + 4 + c] * fx;
+              printed.data[at + rowBytes + c] * (1 - fx) + printed.data[at + rowBytes + 4 + c] * fx;
             const colour = upper * (1 - fy) + lower * fy;
             output.data[index * 4 + c] += (colour - output.data[index * 4 + c]) * alpha;
           }
@@ -106,8 +107,11 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
         frame = requestAnimationFrame(tick);
       };
 
-      draw(0, 1);
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      draw(reduceMotion ? 1 : 0, 1);
       canvas.style.visibility = 'visible';
+      if (reduceMotion) return;
+
       // Only animate while the banner is on screen.
       observer = new IntersectionObserver(([entry]) => {
         cancelAnimationFrame(frame);
