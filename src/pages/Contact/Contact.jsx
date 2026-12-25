@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import PageHero from '../../components/common/PageHero.jsx';
 import { businessAddress, businessMapUrl } from '../../utils/businessLocation.js';
 import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
+import contactHeader from '../../assets/images/supplied/banners-header.jpg';
 import '../contentPages.css';
 import './Contact.css';
 
@@ -37,6 +38,7 @@ export default function Contact() {
       <PageHero
         description="We're here to help you with all your printing, branding and design needs."
         eyebrow="Contact Us"
+        image={contactHeader}
         title="Contact Us"
       />
 

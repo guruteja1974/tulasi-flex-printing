@@ -20,6 +20,7 @@
   z-index: 2;
   width: 47%;
   padding: 28px 0 30px 12px;
+  transform: translateX(-24px);
 }
 
 .home-hero__eyebrow {
@@ -160,6 +161,7 @@
 
   .home-hero__content {
     width: 53%;
+    transform: none;
   }
 
   .home-hero__visual {

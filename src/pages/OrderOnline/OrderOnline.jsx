@@ -3,6 +3,7 @@ import { ArrowRight, Upload, MessageCircle } from 'lucide-react';
 import PageHero from '../../components/common/PageHero.jsx';
 import { quoteEnquiryOptions } from '../../data/homeData.js';
 import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
+import orderHeader from '../../assets/images/supplied/quote-header.jpg';
 import './OrderOnline.css';
 
 export default function OrderOnline() {
@@ -13,6 +14,7 @@ export default function OrderOnline() {
       <PageHero
         description="Upload your requirements and place a printing request. Our team will confirm the specifications and quote."
         eyebrow="Order Online"
+        image={orderHeader}
         title="Printing Made Easy"
       >
         <a className="button button--outline" href="#order-form">Place an order <ArrowRight size={16} /></a>

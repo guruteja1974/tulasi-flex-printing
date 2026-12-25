@@ -1,9 +1,9 @@
-import invitationBoxReference from '../assets/images/reference/services/reference-01.jpg';
-import commercialPrintReference from '../assets/images/reference/services/reference-02.jpg';
-import flexProductionReference from '../assets/images/reference/services/reference-03.jpg';
-import storefrontSignageReference from '../assets/images/reference/services/reference-04.jpg';
-import merchandiseGiftReference from '../assets/images/reference/services/reference-05.jpg';
-import fabricatedSignReference from '../assets/images/reference/services/reference-06.jpg';
+import invitationBoxReference from '../assets/images/supplied/cart-wedding.jpg';
+import commercialPrintReference from '../assets/images/supplied/svc-digital.jpg';
+import flexProductionReference from '../assets/images/supplied/showcase.jpg';
+import storefrontSignageReference from '../assets/images/supplied/quote-preview.jpg';
+import merchandiseGiftReference from '../assets/images/supplied/svc-rolls.jpg';
+import fabricatedSignReference from '../assets/images/supplied/svc-adv.jpg';
 import { portfolioReferences } from './homeData.js';
 
 const categories = [

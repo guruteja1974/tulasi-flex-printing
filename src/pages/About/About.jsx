@@ -4,6 +4,7 @@ import PageHero from '../../components/common/PageHero.jsx';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { heritageMilestones } from '../../data/homeData.js';
 import { businessAddress } from '../../utils/businessLocation.js';
+import aboutHeader from '../../assets/images/supplied/about-header.jpg';
 import '../contentPages.css';
 import './About.css';
 
@@ -13,6 +14,7 @@ export default function About() {
       <PageHero
         description="A local printing and arts business established in 1994, with a service brief spanning print, display, and fabrication."
         eyebrow="About Tulasi"
+        image={aboutHeader}
         title="A Local Story, Still Being Written"
       >
         <Link className="button button--secondary" to="/services">

@@ -9,6 +9,7 @@ import {
 import { Link } from 'react-router-dom';
 import WhatsAppLink from '../../components/common/WhatsAppLink.jsx';
 import { servicesData } from '../../data/servicesData.js';
+import servicesHeader from '../../assets/images/supplied/services-banner.jpg';
 import '../contentPages.css';
 import './Services.css';
 
@@ -76,7 +77,7 @@ export default function Services() {
           <img
             alt="Large-format printer producing a vibrant flex banner"
             fetchPriority="high"
-            src={servicesData[2].image}
+            src={servicesHeader}
           />
         </div>
         <div className="container--wide services-showcase__hero-inner">

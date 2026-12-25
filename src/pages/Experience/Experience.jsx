@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import PageHero from '../../components/common/PageHero.jsx';
 import SectionHeading from '../../components/common/SectionHeading.jsx';
 import { heritageMilestones } from '../../data/homeData.js';
+import experienceHeader from '../../assets/images/supplied/story.jpg';
 import '../contentPages.css';
 import './Experience.css';
 
@@ -21,6 +22,7 @@ export default function Experience() {
       <PageHero
         description="The business brief records a 1994 founding year and six service categories. The detailed history, facility specifications, and team information are being kept open until verified."
         eyebrow="Experience · Heritage & capability"
+        image={experienceHeader}
         title="A history of print, with more to confirm"
       >
         <Link className="button button--secondary" to="/contact">

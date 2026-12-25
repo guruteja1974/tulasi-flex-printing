@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHero from '../../components/common/PageHero.jsx';
 import { portfolioCategories, portfolioData } from '../../data/portfolioData.js';
+import portfolioHeader from '../../assets/images/supplied/mega-billboard.jpg';
 import '../contentPages.css';
 import './Portfolio.css';
 
@@ -21,6 +22,7 @@ export default function Portfolio() {
       <PageHero
         description="A gallery of visual references supplied with the design materials. Approved Tulasi project photography and case studies can replace these concepts when provided."
         eyebrow="Portfolio · Visual references"
+        image={portfolioHeader}
         title="Print and display, seen through the design lens"
       >
         <Link className="button button--secondary" to="/contact">

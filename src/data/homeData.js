@@ -17,18 +17,18 @@ import {
   Wrench,
 } from 'lucide-react';
 import { businessAddress } from '../utils/businessLocation.js';
-import invitationReference from '../assets/images/reference/services/reference-01.jpg';
-import commercialReference from '../assets/images/reference/services/reference-02.jpg';
-import flexReference from '../assets/images/reference/services/reference-03.jpg';
-import signageReference from '../assets/images/reference/services/reference-04.jpg';
-import merchandiseReference from '../assets/images/reference/services/reference-05.jpg';
-import fabricationReference from '../assets/images/reference/services/reference-06.jpg';
-import portfolioInvitationReference from '../assets/images/reference/portfolio/reference-01.jpg';
-import portfolioSignageReference from '../assets/images/reference/portfolio/reference-02.jpg';
-import portfolioFlexReference from '../assets/images/reference/portfolio/reference-03.jpg';
-import portfolioStorefrontReference from '../assets/images/reference/portfolio/reference-04.jpg';
-import portfolioStationeryReference from '../assets/images/reference/portfolio/reference-05.jpg';
-import portfolioMerchandiseReference from '../assets/images/reference/portfolio/reference-06.jpg';
+import invitationReference from '../assets/images/supplied/wwd-wedding.jpg';
+import commercialReference from '../assets/images/supplied/wwd-digital.jpg';
+import flexReference from '../assets/images/supplied/wwd-flex.jpg';
+import signageReference from '../assets/images/supplied/wwd-sign.jpg';
+import merchandiseReference from '../assets/images/supplied/svc-rolls.jpg';
+import fabricationReference from '../assets/images/supplied/wwd-adv.jpg';
+import portfolioInvitationReference from '../assets/images/supplied/svc-wedding.jpg';
+import portfolioSignageReference from '../assets/images/supplied/svc-sign.jpg';
+import portfolioFlexReference from '../assets/images/supplied/thumb-1.jpg';
+import portfolioStorefrontReference from '../assets/images/supplied/mega-billboard.jpg';
+import portfolioStationeryReference from '../assets/images/supplied/svc-digital.jpg';
+import portfolioMerchandiseReference from '../assets/images/supplied/thumb-2.jpg';
 
 export const homeMetrics = [
   { value: '1994', label: 'Year established' },
