@@ -27,7 +27,7 @@ Then open the address Vite prints, normally <http://localhost:5173/>.
 | `/quote` | Get Quote / Add to Cart |
 | `/about` | About Us |
 | `/portfolio` | Portfolio, with category filters and the animated printer banner |
-| `/business-flow` | Header only; its design has not been supplied |
+| `/business-flow` | Business Flow: the six steps, with the animated printer banner |
 
 ## Placeholders to replace before launch
 

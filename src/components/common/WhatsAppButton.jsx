@@ -2,7 +2,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { WHATSAPP_PENDING } from '../../data/siteData.js';
 import { WhatsAppIcon } from './Icons.jsx';
 
-export default function WhatsAppButton({ className, style }) {
+export default function WhatsAppButton({ className, style, label = 'Chat on WhatsApp' }) {
   const showToast = useToast();
   return (
     <button
@@ -11,7 +11,7 @@ export default function WhatsAppButton({ className, style }) {
       style={style}
       onClick={() => showToast(WHATSAPP_PENDING)}
     >
-      <WhatsAppIcon />Chat on WhatsApp
+      <WhatsAppIcon />{label}
     </button>
   );
 }

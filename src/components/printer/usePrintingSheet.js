@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { REGION, buildSheetMap, sheetPoint } from './sheetGeometry.js';
+import { buildSheetMap, sheetPoint } from './sheet.js';
 
 const PRINT_MS = 7000;
 const HOLD_MS = 4500;
@@ -18,13 +18,13 @@ function printedLength(time) {
   return Math.min(1, (done + smooth(Math.min(1, (feeds - done) * 1.6))) / FEED_STEPS);
 }
 
-async function regionPixels(url, x, y, scale) {
+async function regionPixels(url, { x, y, width, height }, scale) {
   const image = new Image();
   image.src = url;
   await image.decode();
   const canvas = document.createElement('canvas');
-  canvas.width = REGION.width * scale;
-  canvas.height = REGION.height * scale;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
   const context = canvas.getContext('2d', { willReadFrequently: true });
   context.scale(scale, scale);
   context.drawImage(image, -x, -y);
@@ -34,30 +34,30 @@ async function regionPixels(url, x, y, scale) {
 // Feeds the printed sheet out of the slot: every sheet pixel shows the part of the print that has
 // reached that point of the paper path, so the picture itself moves out of the machine.
 // Without JavaScript or with reduced motion, the still header picture stays visible.
-export function usePrintingSheet(canvasRef, headerUrl, emptyUrl) {
+export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const canvas = canvasRef.current;
-    const { width, height } = REGION;
+    const { width, height } = sheet.region;
     let frame = 0;
     let stopped = false;
     let observer;
 
     const start = async () => {
       const [printed, empty] = await Promise.all([
-        regionPixels(headerUrl, REGION.x, REGION.y, 1),
-        regionPixels(emptyUrl, 0, 0, SCALE),
+        regionPixels(headerUrl, sheet.region, 1),
+        regionPixels(emptyUrl, { x: 0, y: 0, width, height }, SCALE),
       ]);
       if (stopped) return;
 
-      const { us, vs } = buildSheetMap(SCALE);
+      const { us, vs } = buildSheetMap(sheet, SCALE);
       const covered = [];
       vs.forEach((v, index) => v >= 0 && covered.push(index));
       const path = new Float32Array((PATH_SAMPLES + 1) * 4);
       for (let i = 0; i <= PATH_SAMPLES; i += 1) {
         const v = i / PATH_SAMPLES;
-        path.set([...sheetPoint(0, v), ...sheetPoint(1, v)], i * 4);
+        path.set([...sheetPoint(sheet, 0, v), ...sheetPoint(sheet, 1, v)], i * 4);
       }
 
       canvas.width = width * SCALE;
@@ -126,5 +126,5 @@ export function usePrintingSheet(canvasRef, headerUrl, emptyUrl) {
       cancelAnimationFrame(frame);
       observer?.disconnect();
     };
-  }, [canvasRef, headerUrl, emptyUrl]);
+  }, [canvasRef, sheet, headerUrl, emptyUrl]);
 }

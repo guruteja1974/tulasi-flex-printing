@@ -246,3 +246,13 @@ export function PhotosIcon(props) {
     </svg>
   );
 }
+
+export function DesignToolsIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" {...props}>
+      <path d="m18 23-11 11-2 9 9-2 11-11M30 18 38 6l5 5-13 13"/>
+      <path d="M12 5 43 36l-7 7L5 12z"/>
+      <path d="m17 10-4 4M23 16l-3 3M31 24l-4 4M37 30l-3 3" strokeLinecap="round"/>
+    </svg>
+  );
+}

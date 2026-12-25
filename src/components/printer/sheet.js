@@ -1,49 +1,69 @@
-// Where the printed sheet sits in portfolio-header.jpg, in image pixels.
+// Describes where the printed sheet sits in a banner picture, in picture pixels.
 // Each row is [leftX, leftY, rightX, rightY], from the printer slot to the sheet's front edge.
-const rows = [
-  [987, 68, 1204, 70.5],
-  [994, 70, 1212, 73],
-  [999, 77, 1216.5, 81],
-  [1002.5, 91, 1220.5, 95],
-  [1007, 109, 1225.5, 113],
-  [1012, 127, 1231, 127],
-  [1018.5, 143, 1239, 141],
-  [1028, 156, 1249, 151],
-  [1042, 165.5, 1261, 158.5],
-  [1070, 170.5, 1281, 161.5],
-  [1106, 175.5, 1304, 163.5],
-];
+// `region` is the part of the picture that the animation redraws.
+function defineSheet({ image, region, rows }) {
+  // Distance along the sheet at each row, scaled to 0 (slot) .. 1 (front edge).
+  const distance = [0];
+  rows.forEach(([lx, ly, rx, ry], i) => {
+    if (!i) return;
+    const [plx, ply, prx, pry] = rows[i - 1];
+    distance.push(
+      distance[i - 1] + (Math.hypot(lx - plx, ly - ply) + Math.hypot(rx - prx, ry - pry)) / 2,
+    );
+  });
+  return { image, region, rows, stops: distance.map((value) => value / distance.at(-1)) };
+}
 
-// The part of the header image that the animation redraws.
-export const REGION = { x: 976, y: 62, width: 340, height: 119 };
-export const IMAGE = { width: 1672, height: 181 };
-
-// Distance along the sheet at each row, scaled to 0 (slot) .. 1 (front edge).
-const distance = [0];
-rows.forEach(([lx, ly, rx, ry], i) => {
-  if (!i) return;
-  const [plx, ply, prx, pry] = rows[i - 1];
-  distance.push(
-    distance[i - 1] + (Math.hypot(lx - plx, ly - ply) + Math.hypot(rx - prx, ry - pry)) / 2,
-  );
+export const portfolioSheet = defineSheet({
+  image: { width: 1672, height: 181 },
+  region: { x: 976, y: 62, width: 340, height: 119 },
+  rows: [
+    [987, 68, 1204, 70.5],
+    [994, 70, 1212, 73],
+    [999, 77, 1216.5, 81],
+    [1002.5, 91, 1220.5, 95],
+    [1007, 109, 1225.5, 113],
+    [1012, 127, 1231, 127],
+    [1018.5, 143, 1239, 141],
+    [1028, 156, 1249, 151],
+    [1042, 165.5, 1261, 158.5],
+    [1070, 170.5, 1281, 161.5],
+    [1106, 175.5, 1304, 163.5],
+  ],
 });
-const total = distance.at(-1);
-const stops = distance.map((value) => value / total);
+
+export const flowSheet = defineSheet({
+  image: { width: 1672, height: 167 },
+  region: { x: 1084, y: 58, width: 340, height: 109 },
+  rows: [
+    [1096, 63.5, 1307, 68],
+    [1102, 66, 1315.5, 70],
+    [1107.5, 74, 1320.5, 76.5],
+    [1110.5, 86, 1324, 86],
+    [1114.5, 104, 1328.5, 102],
+    [1120, 125, 1334.5, 118],
+    [1125.5, 141, 1341.5, 131],
+    [1133, 153.5, 1351, 142.5],
+    [1144.5, 161.5, 1361.5, 150],
+    [1158, 165, 1385, 157],
+    [1176, 168.5, 1409, 158.5],
+  ],
+});
 
 // Position in the region of a point on the sheet: u runs across it, v along it.
-export function sheetPoint(u, v) {
+export function sheetPoint({ region, rows, stops }, u, v) {
   let i = 1;
   while (i < stops.length - 1 && v > stops[i]) i += 1;
   const t = (v - stops[i - 1]) / (stops[i] - stops[i - 1]);
   const [lx, ly, rx, ry] = rows[i - 1].map((value, k) => value + (rows[i][k] - value) * t);
-  return [lx + (rx - lx) * u - REGION.x, ly + (ry - ly) * u - REGION.y];
+  return [lx + (rx - lx) * u - region.x, ly + (ry - ly) * u - region.y];
 }
 
 // For every pixel of the region, drawn at `scale`: the sheet coordinates (u, v) under it, or v = -1
 // outside the sheet.
-export function buildSheetMap(scale = 1) {
-  const width = REGION.width * scale;
-  const height = REGION.height * scale;
+export function buildSheetMap(sheet, scale = 1) {
+  const width = sheet.region.width * scale;
+  const height = sheet.region.height * scale;
   const us = new Float32Array(width * height);
   const vs = new Float32Array(width * height).fill(-1);
   const across = 24;
@@ -68,7 +88,7 @@ export function buildSheetMap(scale = 1) {
     }
   };
   const vertex = (i, j) => {
-    const [x, y] = sheetPoint(i / across, j / along);
+    const [x, y] = sheetPoint(sheet, i / across, j / along);
     return [x * scale, y * scale, i / across, j / along];
   };
   for (let j = 0; j < along; j += 1) {

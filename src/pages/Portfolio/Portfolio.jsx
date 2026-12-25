@@ -12,8 +12,10 @@ import {
 } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuoteLink from '../../components/common/QuoteLink.jsx';
+import PrinterBanner from '../../components/printer/PrinterBanner.jsx';
+import { portfolioSheet } from '../../components/printer/sheet.js';
+import WaveBand from '../../components/common/WaveBand.jsx';
 import { portfolioItems } from '../../data/portfolioData.js';
-import PrinterBanner from './PrinterBanner.jsx';
 
 const filters = [
   ['all', 'All Work', <GridIcon />],
@@ -58,7 +60,12 @@ export default function Portfolio() {
 
   return (
     <>
-      <PrinterBanner />
+      <PrinterBanner
+        name="portfolio"
+        sheet={portfolioSheet}
+        title={<>Our <em>Portfolio</em></>}
+        subtitle="A Showcase of Our Printing & Advertising Work"
+      />
       <div className="w" ref={gallery}>
         <div className="pfil" role="group" aria-label="Filter work by category">
           {filters.map(([key, label, icon]) => (
@@ -77,26 +84,14 @@ export default function Portfolio() {
           {items.map((item) => <WorkCard item={item} key={item.title} />)}
         </div>
       </div>
-      <section className="more">
-        <div className="bar">
-          <PhotosIcon className="big" />
-          <h2>Want to See <em>More Work?</em></h2>
-          <p>Explore our complete collection of printing and advertising projects.</p>
-          <button type="button" className="btn" onClick={showAll}>
-            <GridIcon />View Full Portfolio →
-          </button>
-        </div>
-        <svg className="wv l" viewBox="0 0 226 97" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0C70 14 90 78 172 82H0z" fill="#ffb80a" />
-          <path d="M0 37C70 46 90 80 226 97H0z" fill="#dd0098" />
-          <path d="M0 69C50 69 70 88 112 97H0z" fill="#74008c" />
-        </svg>
-        <svg className="wv r" viewBox="0 0 226 97" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M226 0C156 14 136 78 54 82H226z" fill="#ffb80a" />
-          <path d="M226 37C156 46 136 80 0 97H226z" fill="#dd0098" />
-          <path d="M226 69C176 69 156 88 114 97H226z" fill="#74008c" />
-        </svg>
-      </section>
+      <WaveBand>
+        <PhotosIcon className="big" />
+        <h2>Want to See <em>More Work?</em></h2>
+        <p>Explore our complete collection of printing and advertising projects.</p>
+        <button type="button" className="btn" onClick={showAll}>
+          <GridIcon />View Full Portfolio →
+        </button>
+      </WaveBand>
     </>
   );
 }
