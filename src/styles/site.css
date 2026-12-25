@@ -1,6 +1,5 @@
 /* Approved design stylesheet from tulasi-site/index.html. The fixes made to it are at the end. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130b1c);--soft:light-dark(#f7f3fb,#1b1226);--card:light-dark(#ffffff,#1e1529);--ink:light-dark(#1d1230,#f4eefa);--mute:light-dark(#4d4560,#c3b8d2);--line:light-dark(#ebe4f2,#33274a);--pu:#4b0f73;--pu2:#3a0a5b;--pu3:#6a1fa0;--or:#ff7a00;--ye:#ffb300;--gr:#1fa64a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#ffffff;--soft:#f7f3fb;--card:#ffffff;--ink:#1d1230;--mute:#4d4560;--line:#ebe4f2;--pu:#4b0f73;--pu2:#3a0a5b;--pu3:#6a1fa0;--or:#ff7a00;--ye:#ffb300;--gr:#1fa64a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Poppins",system-ui,sans-serif;overflow-x:clip}
@@ -28,8 +27,6 @@ header .w{display:flex;align-items:center;gap:18px;min-height:86px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo b{display:block;font:800 34px/1 Poppins;color:var(--pu);letter-spacing:.5px}
 .logo small{display:block;font:700 13px/1.2 Poppins;color:var(--pu);letter-spacing:.3px}
-:root[data-theme=dark] .logo b,:root[data-theme=dark] .logo small{color:#e7d4ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo b,:root:not([data-theme=light]) .logo small{color:#e7d4ff}}
 .badge{display:flex;align-items:center;gap:4px;border-left:1px solid var(--line);padding-left:18px;font:600 14px/1.25 Poppins;text-align:center}
 .badge svg{width:22px;height:44px}
 nav.main{display:flex;align-items:center;gap:6px;margin-left:auto}
@@ -54,7 +51,6 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .mega .side h3{font-size:24px;line-height:1.2}
 .uline{width:70px;height:3px;background:var(--or);border-radius:2px;margin:10px 0}
 .ol{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--pu);color:var(--pu);border-radius:999px;padding:10px 26px;font-weight:600;font-size:17px;min-height:46px;background:none;cursor:pointer}
-:root[data-theme=dark] .ol{color:#e7d4ff;border-color:#b58be0}
 @media(max-width:900px){.mega{position:static;transform:none;width:auto;grid-template-columns:1fr;box-shadow:none;padding:6px 0}.mega .side{display:none}}
 /* banners */
 .hero,.pb{position:relative;background:linear-gradient(110deg,var(--pu2),var(--pu) 45%,#5d1592);color:#fff;overflow:hidden}
@@ -104,7 +100,6 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .feat div{display:flex;align-items:center;justify-content:center;gap:14px;font:500 17px/1.25 Poppins;padding:6px 10px}
 .feat div+div{border-left:1px solid var(--line)}
 .feat svg{width:44px;height:44px;flex:none;color:var(--pu)}
-:root[data-theme=dark] .feat svg{color:#c9a4f0}
 @media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat div+div{border-left:0}}
 .cta{position:relative;background:var(--pu);color:#fff;border-radius:60px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:24px;padding:20px 40px;margin:0 0 30px}
 .cta h3{font:700 24px/1.25 Poppins}.cta h3 em{font-style:normal;color:var(--ye)}
@@ -135,7 +130,6 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .sizes .r span{padding:10px}.sizes .r span+span{border-left:1px solid var(--line)}
 .sizes .r+.r{border-top:1px solid var(--line)}
 .sizes .cu{background:var(--soft);color:var(--pu);font-weight:600;padding:10px;text-align:center;font-size:17px}
-:root[data-theme=dark] .sizes .cu{color:#e7d4ff}
 .show .v3{aspect-ratio:1.62;border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
 .thumbs{display:flex;align-items:center;gap:10px;margin-top:16px}
 .thumbs .tr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;scrollbar-width:none;padding:3px}
@@ -166,7 +160,6 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .svs button{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 14px/1.2 Poppins;cursor:pointer;padding:8px 4px}
 .svs button svg{width:34px;height:34px}
 .svs button.on{border:2px solid var(--or);background:#fff4e8}
-:root[data-theme=dark] .svs button.on{background:#3a2515}
 .svs button.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:14px}
 .prev .v3{aspect-ratio:1.4;border-radius:14px}
 .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i:first-child{background:var(--pu)}
@@ -257,3 +250,6 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 /* services call to action: keep both buttons on one line */
 @media(min-width:1001px){.cta{grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:20px}.cta h3{font-size:22px}.cta p{font-size:16px;padding-left:20px}.cta .btn{font-size:17px;padding:12px 18px;white-space:nowrap}}
 @media(min-width:1001px) and (max-width:1200px),(min-width:2200px){.cta{gap:14px;padding:20px 24px}.cta h3{font-size:19px}.cta p{font-size:14px;padding-left:14px}.cta .btn{font-size:15px;padding:10px 16px}.cta svg.big{width:48px;height:48px}}
+/* advertising and sign board cards: same fix as the wedding card, only when the card is too narrow */
+.sc.banners,.sc.signs{container-type:inline-size}
+@container(max-width:362px){.sc.banners .hd,.sc.signs .hd{flex-wrap:wrap;gap:5px;margin-right:-11px}.sc.banners .hd svg,.sc.signs .hd svg{width:30px;height:30px}.sc.banners h3,.sc.signs h3{flex:1 1 min-content;min-width:min-content}}
