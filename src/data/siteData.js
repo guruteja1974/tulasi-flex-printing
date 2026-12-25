@@ -1,11 +1,17 @@
-// PLACEHOLDERS: these are sample contact details from the approved design.
-// Replace them with the shop's real details, then remove the preview note
-// (PREVIEW_NOTE) that is shown at the top of every page.
-export const PHONE_PRIMARY = '+91 98765 43210';
-export const PHONE_SECONDARY = '+91 91234 56789';
+// The shop's phone number, also used for WhatsApp.
+export const PHONE = '+91 90145 53365';
+const phoneDigits = PHONE.replace(/\D/g, '');
+export const PHONE_LINK = `tel:+${phoneDigits}`;
+
+// WhatsApp chat with the shop, optionally with a message already typed in.
+export const whatsAppLink = (message) =>
+  `https://wa.me/${phoneDigits}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+
+// PLACEHOLDERS: sample email addresses from the approved design.
+// Once these and the prices are real, remove the preview note (PREVIEW_NOTE)
+// that is shown at the top of every page.
 export const EMAIL_INFO = 'info@tulasiprints.com';
 export const EMAIL_ORDERS = 'orders@tulasiprints.com';
 
 export const PREVIEW_NOTE =
-  'Design preview: the phone numbers, emails, prices and sizes are sample values from the design.';
-export const WHATSAPP_PENDING = "The shop's WhatsApp number still needs to be added.";
+  'Design preview: the emails, prices and sizes are sample values from the design.';

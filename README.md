@@ -31,9 +31,8 @@ Then open the address Vite prints, normally <http://localhost:5173/>.
 
 ## Placeholders to replace before launch
 
-- Phone numbers and emails: `src/data/siteData.js`
+- Emails: `src/data/siteData.js` (the phone and WhatsApp number there is real)
 - Prices, sizes and materials: `src/data/quoteData.js`
-- The shop's WhatsApp number, which the WhatsApp buttons say is still to be added
 
 The note at the top of every page says these are sample values. Remove
 `PREVIEW_NOTE` once they are real. The site has no backend: the cart is kept in

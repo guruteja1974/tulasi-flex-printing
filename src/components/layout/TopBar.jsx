@@ -1,4 +1,4 @@
-import { EMAIL_INFO, PHONE_PRIMARY, PREVIEW_NOTE } from '../../data/siteData.js';
+import { EMAIL_INFO, PHONE, PHONE_LINK, PREVIEW_NOTE } from '../../data/siteData.js';
 import { MailIcon, PhoneIcon, PinIcon } from '../common/Icons.jsx';
 
 export default function TopBar() {
@@ -8,7 +8,7 @@ export default function TopBar() {
       <div className="top">
         <div className="w">
           <span><PinIcon fill="#ffb300" />Jaggayyapeta, NTR District, Andhra Pradesh</span>
-          <span className="sp hide"><PhoneIcon fill="#ffb300" />{PHONE_PRIMARY}</span>
+          <span className="sp hide"><PhoneIcon fill="#ffb300" /><a href={PHONE_LINK}>{PHONE}</a></span>
           <span className="hide"><MailIcon fill="#ffb300" />{EMAIL_INFO}</span>
           <span className="soc hide">
             Follow Us:

@@ -12,6 +12,7 @@ import {
   orderText,
   quoteOptions,
 } from '../../data/quoteData.js';
+import { whatsAppLink } from '../../data/siteData.js';
 
 function CartItem({ item, onQuantityChange, onRemove }) {
   const { title, sizes, materials, finishes, cartImage } = quoteOptions[item.service];
@@ -61,12 +62,25 @@ export default function CartPanel() {
     setMessage((await copyOrder()) ? 'copied' : 'blocked');
   };
 
+  const sendOnWhatsApp = (
+    <a
+      className="ol"
+      style={{ marginTop: 8, marginRight: 8 }}
+      href={whatsAppLink(orderText(cart))}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Send on WhatsApp
+    </a>
+  );
+
   const messages = {
     review: 'Review: check the items above, then press Proceed to Checkout again.',
     payment: (
       <>
-        Online payment isn't set up in this preview. Copy the order and send it to the shop on
-        WhatsApp once the number is added.{' '}
+        Online payment isn't set up in this preview. Send the order to the shop on
+        WhatsApp, or copy it.<br />
+        {sendOnWhatsApp}
         <button
           type="button"
           className="ol"
@@ -77,8 +91,8 @@ export default function CartPanel() {
         </button>
       </>
     ),
-    copied: 'Your request is copied. Send it to the shop on WhatsApp once the number is added.',
-    blocked: "Copy is blocked here. The shop's WhatsApp number still needs to be added.",
+    copied: <>Your request is copied. You can also send it to the shop now.<br />{sendOnWhatsApp}</>,
+    blocked: <>Send your request to the shop on WhatsApp.<br />{sendOnWhatsApp}</>,
   };
 
   return (

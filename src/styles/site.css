@@ -342,3 +342,4 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 /* services page: long words fit on very narrow phones */
 @media(max-width:360px){.feat div{gap:8px;padding-left:6px;padding-right:4px;font-size:14px}.feat svg{width:32px;height:32px}}
 @media(max-width:360px){.sc .hd{gap:8px}.sc.wedding .hd,.sc.banners .hd,.sc.signs .hd{margin-right:0}.sc .hd svg{width:30px;height:30px}.sc .tx{padding-left:12px;padding-right:10px}.sc h3{font-size:16px}}
+@media(max-width:1000px){.qband .btn{grid-column:1/-1;justify-self:center;white-space:nowrap}}

@@ -13,8 +13,8 @@ import Photo from '../../components/common/Photo.jsx';
 import {
   EMAIL_INFO,
   EMAIL_ORDERS,
-  PHONE_PRIMARY,
-  PHONE_SECONDARY,
+  PHONE,
+  PHONE_LINK,
 } from '../../data/siteData.js';
 
 const work = [
@@ -91,7 +91,7 @@ export default function About() {
           </div>
           <div>
             <PhoneIcon />
-            <span><b>Contact Us</b>{PHONE_PRIMARY}<br />{PHONE_SECONDARY}</span>
+            <span><b>Contact Us</b><a href={PHONE_LINK}>{PHONE}</a></span>
           </div>
           <div>
             <MailIcon />
