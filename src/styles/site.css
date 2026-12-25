@@ -339,3 +339,6 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .live .lamp .pool{width:9%;opacity:.55}
 @keyframes lamp{0%,40%{opacity:1}55%,85%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.live .ink,.live .lamp{display:none}}
+/* services page: long words fit on very narrow phones */
+@media(max-width:360px){.feat div{gap:8px;padding-left:6px;padding-right:4px;font-size:14px}.feat svg{width:32px;height:32px}}
+@media(max-width:360px){.sc .hd{gap:8px}.sc.wedding .hd,.sc.banners .hd,.sc.signs .hd{margin-right:0}.sc .hd svg{width:30px;height:30px}.sc .tx{padding-left:12px;padding-right:10px}.sc h3{font-size:16px}}
