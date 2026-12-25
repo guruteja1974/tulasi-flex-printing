@@ -8,7 +8,6 @@ const FADE_MS = 500;
 const PAUSE_MS = 700;
 const FEED_STEPS = 44;
 const PATH_SAMPLES = 2048;
-const SCALE = 2;
 
 const smooth = (t) => t * t * (3 - 2 * t);
 
@@ -19,16 +18,19 @@ function printedLength(time) {
   return Math.min(1, (done + smooth(Math.min(1, (feeds - done) * 1.6))) / FEED_STEPS);
 }
 
-async function regionPixels(url, { x, y, width, height }, addPrint) {
+// Draws the region of a picture at `scale`. `full` is the picture's size in sheet coordinates; the
+// file itself may be larger, to stay sharp.
+async function regionPixels(url, { x, y, width, height }, full, scale, addPrint) {
   const image = new Image();
   image.src = url;
   await image.decode();
   const canvas = document.createElement('canvas');
-  canvas.width = width * SCALE;
-  canvas.height = height * SCALE;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  context.scale(SCALE, SCALE);
-  context.drawImage(image, -x, -y);
+  context.scale(scale, scale);
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image, -x, -y, full.width, full.height);
   await addPrint?.(context);
   return context.getImageData(0, 0, canvas.width, canvas.height);
 }
@@ -39,29 +41,30 @@ async function regionPixels(url, { x, y, width, height }, addPrint) {
 export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
   useEffect(() => {
     const canvas = canvasRef.current;
-    const { width, height } = sheet.region;
+    const { region, image, scale } = sheet;
+    const { width, height } = region;
     let frame = 0;
     let stopped = false;
     let observer;
 
     const start = async () => {
       const [printed, empty] = await Promise.all([
-        regionPixels(headerUrl, sheet.region, (context) => printSheetText(context, sheet)),
-        regionPixels(emptyUrl, { x: 0, y: 0, width, height }),
+        regionPixels(headerUrl, region, image, scale, (context) => printSheetText(context, sheet)),
+        regionPixels(emptyUrl, { x: 0, y: 0, width, height }, region, scale),
       ]);
       if (stopped) return;
 
-      const { us, vs } = buildSheetMap(sheet, SCALE);
+      const { us, vs } = buildSheetMap(sheet, scale);
       const covered = [];
       vs.forEach((v, index) => v >= 0 && covered.push(index));
       const path = new Float32Array((PATH_SAMPLES + 1) * 4);
       for (let i = 0; i <= PATH_SAMPLES; i += 1) {
         const v = i / PATH_SAMPLES;
-        path.set([...sheetPoint(sheet, 0, v), ...sheetPoint(sheet, 1, v)].map((n) => n * SCALE), i * 4);
+        path.set([...sheetPoint(sheet, 0, v), ...sheetPoint(sheet, 1, v)].map((n) => n * scale), i * 4);
       }
 
-      canvas.width = width * SCALE;
-      canvas.height = height * SCALE;
+      canvas.width = width * scale;
+      canvas.height = height * scale;
       const context = canvas.getContext('2d');
       const output = context.createImageData(canvas.width, canvas.height);
       const rowBytes = canvas.width * 4;

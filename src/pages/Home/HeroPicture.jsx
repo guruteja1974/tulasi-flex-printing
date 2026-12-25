@@ -35,14 +35,14 @@ const cutOut = (outline) => {
   return { clipPath: `polygon(${points.join(',')})` };
 };
 
-// The picture is one wide strip. Showing it as two overlapping views, the billboard behind and above
+// The picture (home-hero, three times the size of these coordinates) is one wide strip. Showing it as two overlapping views, the billboard behind and above
 // the printer, lets both be larger. Ink flows in, the sheet feeds out and the lamps blink.
 export default function HeroPicture() {
   return (
     <div className="live">
       <div className="view board">
         <div className="strip" style={cutOut(boardOutline)}>
-          <img src={images['services-banner']} alt="" />
+          <img src={images['home-hero']} alt="" />
           {lamps.map(([x, y, boardX, boardY], index) => (
             <span
               key={x}
@@ -60,10 +60,10 @@ export default function HeroPicture() {
         <div className="strip">
           <div style={cutOut(machineOutline)}>
             <img
-              src={images['services-banner']}
+              src={images['home-hero']}
               alt={`Wide-format printer printing a flex that reads "${sheetWords(homeSheet)}", with ink bottles, rolls and a Tulasi billboard`}
             />
-            <PrintingSheet sheet={homeSheet} picture="services-banner" empty="home-printer-empty" />
+            <PrintingSheet sheet={homeSheet} picture="home-hero" empty="home-hero-empty" />
           </div>
           <svg className="ink" viewBox="0 0 865 188" aria-hidden="true">
             {tubes.map(([colour, path], index) => (

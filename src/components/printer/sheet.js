@@ -2,7 +2,8 @@
 // Each row is [leftX, leftY, rightX, rightY], from the printer slot to the sheet's front edge.
 // `text` holds the printed words: [words, font size, colour, height down the sheet].
 // `region` is the part of the picture that the animation redraws.
-function defineSheet({ image, region, rows, text }) {
+// `scale` is how many canvas pixels the animation draws for each picture pixel.
+function defineSheet({ image, region, rows, text, scale = 2 }) {
   // Distance along the sheet at each row, scaled to 0 (slot) .. 1 (front edge).
   const distance = [0];
   rows.forEach(([lx, ly, rx, ry], i) => {
@@ -12,7 +13,7 @@ function defineSheet({ image, region, rows, text }) {
       distance[i - 1] + (Math.hypot(lx - plx, ly - ply) + Math.hypot(rx - prx, ry - pry)) / 2,
     );
   });
-  return { image, region, rows, text, stops: distance.map((value) => value / distance.at(-1)) };
+  return { image, region, rows, text, scale, stops: distance.map((value) => value / distance.at(-1)) };
 }
 
 const weddingText = [
@@ -60,6 +61,7 @@ export const flowSheet = defineSheet({
 });
 
 export const homeSheet = defineSheet({
+  scale: 3,
   text: [
     ['Tulasi', 34, '#ffffff', 20],
     ['Flex Printing', 21, '#ffd84d', 46],
