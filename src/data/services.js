@@ -1,6 +1,6 @@
 // The one list of services. The menu, Services pages, Home tiles, quote form and page
 // addresses all read it. `name` is the short form used on small tiles; `image` is a file name in
-// src/assets/images/supplied/, or null to show a drawn picture.
+// src/assets/images/supplied/. The cards on the Services page use srv-<key>.jpg from there.
 // This file is also read by scripts/create-route-pages.js, so keep it plain JavaScript.
 export const services = [
   {
@@ -13,8 +13,8 @@ export const services = [
     color: '#6a1fa0',
     background: '#efe4fb',
     items: [
-      'Normal Flex',
-      'Star Flex',
+      'Normal Flex Banners',
+      'Star Flex Printing',
       'Backlit Flex',
       'Hoardings',
       'Political Banners',
@@ -52,10 +52,10 @@ export const services = [
     background: '#e3f1fd',
     items: [
       'Shop Name Boards',
-      'LED Boards',
+      'LED Sign Boards',
       'Glow Sign Boards',
       'Acrylic Boards',
-      'Office Boards',
+      'Office Name Boards',
       'Direction Boards',
     ],
   },
@@ -69,8 +69,8 @@ export const services = [
     color: '#8e24aa',
     background: '#f3e5f9',
     items: [
-      'Wedding Invitations',
-      'Welcome Boards',
+      'Wedding Invitation Cards',
+      'Wedding Welcome Boards',
       'Stage Backdrops',
       'Birthday Banners',
       'Engagement Banners',
@@ -89,11 +89,11 @@ export const services = [
     background: '#ffe5ee',
     items: [
       'Roll-up Standees',
-      'X-Banners',
+      'X-Banner Stands',
       'Promotional Displays',
       'Exhibition Graphics',
       'Product Display Boards',
-      'Flags',
+      'Flags & Promotional Materials',
     ],
   },
   {
@@ -129,8 +129,8 @@ export const services = [
     items: [
       'Car Branding',
       'Bus Branding',
-      'Auto Branding',
-      'Commercial Vehicle Branding',
+      'Auto Back Stickers',
+      'Commercial Vehicle Graphics',
     ],
   },
   {
@@ -139,14 +139,14 @@ export const services = [
     title: 'Board Printing',
     name: 'Board Printing',
     text: 'Prints on sunboard, foam board, ACP, flute board and PVC.',
-    image: null,
+    image: 'srv-boards',
     color: '#1a8a3e',
     background: '#e3f6e8',
     items: [
-      'Sunboard',
-      'Foam Board',
+      'Sunboard Printing',
+      'Foam Board Printing',
       'ACP Boards',
-      'Flute Board',
+      'Flute Board Printing',
       'PVC Boards',
     ],
   },
@@ -156,16 +156,16 @@ export const services = [
     title: 'Graphic Designing',
     name: 'Graphic Design',
     text: 'Banner, logo, card, advertisement and social media designs.',
-    image: null,
+    image: 'srv-design',
     color: '#6a1fa0',
     background: '#fef6ea',
     items: [
-      'Banner Design',
-      'Logo Design',
-      'Wedding Card Design',
-      'Invitation Design',
-      'Business Advertisement Design',
-      'Social Media Designs',
+      'Banner Designing',
+      'Logo Designing',
+      'Wedding Card Designing',
+      'Invitation Designing',
+      'Business Advertisements',
+      'Social Media Posters',
     ],
   },
   {
@@ -174,12 +174,12 @@ export const services = [
     title: 'Customized Gifts & Merchandise',
     name: 'Custom Gifts',
     text: 'T-shirts, mugs, photo frames, albums and corporate gifts.',
-    image: null,
+    image: 'srv-gifts',
     color: '#d81b60',
     background: '#ffe5ee',
     items: [
-      'T-shirts',
-      'Mugs',
+      'Customized T-shirts',
+      'Customized Mugs',
       'Photo Frames',
       'Albums',
       'Corporate Gifts',
@@ -192,7 +192,7 @@ export const services = [
     title: 'Fabrication & Installation',
     name: 'Fabrication',
     text: 'Frames, letters, CNC and laser cutting, and signboard fitting.',
-    image: null,
+    image: 'srv-fabrication',
     color: '#d95f00',
     background: '#fff0e0',
     items: [

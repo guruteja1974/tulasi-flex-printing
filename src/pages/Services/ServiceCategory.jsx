@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { CartIcon } from '../../components/common/Icons.jsx';
 import PageBanner from '../../components/common/PageBanner.jsx';
+import Photo from '../../components/common/Photo.jsx';
 import QuoteLink from '../../components/common/QuoteLink.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
-import ServicePicture from '../../components/common/ServicePicture.jsx';
 import { services } from '../../data/services.js';
 import BannerDetails from './BannerDetails.jsx';
 
@@ -25,7 +25,7 @@ function CategoryContent({ service }) {
       />
       <div className="w">
         <section className="cat">
-          <div className="pic"><ServicePicture service={service} /></div>
+          <div className="pic"><Photo name={service.image} /></div>
           <div>
             <h2>Our {service.title} Services</h2>
             <div className="uline" />

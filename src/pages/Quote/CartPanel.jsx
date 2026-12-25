@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { CartIcon, DocumentIcon, StarIcon } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
-import ServicePicture from '../../components/common/ServicePicture.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import {
@@ -22,7 +21,7 @@ function CartItem({ item, onQuantityChange, onRemove }) {
   const { sizes, materials, finishes, cartImage } = quoteOptions[item.service];
   return (
     <div className="it">
-      {cartImage ? <Photo name={cartImage} /> : <ServicePicture service={serviceByKey[item.service]} />}
+      <Photo name={cartImage ?? serviceByKey[item.service].image} />
       <div>
         <b>{itemName(item)}</b>
         <small>

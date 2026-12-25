@@ -283,3 +283,35 @@ export function FabricationIcon(props) {
     </svg>
   );
 }
+
+export function PrinterLineIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" {...props}>
+      <path d="M13 17V6h22v11M13 35H5V17h38v18h-8" />
+      <path d="M13 28h22v14H13zM19 35h10" />
+      <path d="M34 23h3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function PenIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" {...props}>
+      <path d="M5 43l5-22 14-7 10 10-7 14zM5 43l14-14" />
+      <path d="M24 14l5-5 10 10-5 5M31 7l4-3 9 9-3 4" />
+      <circle cx="21" cy="27" r="2.6" />
+    </svg>
+  );
+}
+
+export function GearIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" {...props}>
+      {/* one tooth, repeated around the wheel */}
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+        <path key={angle} d="M17.7 8.7 20 8l1-4h6l1 4 2.3.7 1.8.8" transform={`rotate(${angle} 24 24)`} />
+      ))}
+      <circle cx="24" cy="24" r="6.5" />
+    </svg>
+  );
+}

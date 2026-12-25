@@ -3,7 +3,6 @@ import { CartIcon, DocumentIcon, EditIcon } from '../../components/common/Icons.
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
-import ServicePicture from '../../components/common/ServicePicture.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import { hasRate, priceLabel, quoteOptions } from '../../data/quoteData.js';
@@ -65,7 +64,7 @@ export default function CustomizePanel() {
           </div>
         </div>
         <div className="prev">
-          {preview ? <Photo name={preview} /> : <ServicePicture service={current} />}
+          <Photo name={preview ?? current.image} />
           <div className="dots"><i /><i /><i /></div>
         </div>
       </div>
