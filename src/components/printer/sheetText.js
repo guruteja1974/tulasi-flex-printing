@@ -1,18 +1,12 @@
 import { sheetPoint } from './sheet.js';
 
-// The words printed on the sheet: [text, font size, colour, height down the sheet], in picture pixels.
-const LINES = [
-  ['Sai Kiran', 30, '#ffffff', 20],
-  ['weds', 20, '#ffd84d', 42.5],
-  ['Navya', 30, '#ffffff', 65],
-];
 const FONT_FAMILY = 'Poppins, system-ui, sans-serif';
 
-export const SHEET_TEXT = LINES.map(([text]) => text).join(' ');
+export const sheetWords = (sheet) => sheet.text.map(([words]) => words).join(' ');
 
 // Prints the words onto the sheet picture, centred between the sheet's slanted edges.
 export async function printSheetText(context, sheet) {
-  await document.fonts.load('800 30px Poppins', SHEET_TEXT).catch(() => {});
+  await document.fonts.load('800 30px Poppins', sheetWords(sheet)).catch(() => {});
 
   const [, slotY] = sheetPoint(sheet, 0.5, 0);
   const centreAt = (y) => {
@@ -25,7 +19,7 @@ export async function printSheetText(context, sheet) {
   context.textBaseline = 'middle';
   context.lineJoin = 'round';
   const printLines = (print) =>
-    LINES.forEach(([text, size, colour, down]) => {
+    sheet.text.forEach(([text, size, colour, down]) => {
       context.font = `800 ${size}px ${FONT_FAMILY}`;
       print(text, size, colour, centreAt(down));
     });

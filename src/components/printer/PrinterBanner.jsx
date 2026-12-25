@@ -1,16 +1,11 @@
-import { useRef } from 'react';
 import { images } from '../../data/images.js';
-import { SHEET_TEXT } from './sheetText.js';
-import { usePrintingSheet } from './usePrintingSheet.js';
-
-const percent = (value, total) => `${(value / total) * 100}%`;
+import PrintingSheet from './PrintingSheet.jsx';
+import { sheetWords } from './sheetText.js';
 
 // Full-width banner whose printer feeds out its printed sheet.
 // `name` selects <name>-header.jpg and <name>-printer-empty.jpg (the printer without paper).
 export default function PrinterBanner({ name, sheet, title, subtitle }) {
-  const canvas = useRef();
-  const { image, region } = sheet;
-  usePrintingSheet(canvas, sheet, images[`${name}-header`], images[`${name}-printer-empty`]);
+  const { image } = sheet;
 
   return (
     <section className={`pban ${name}`}>
@@ -22,18 +17,9 @@ export default function PrinterBanner({ name, sheet, title, subtitle }) {
       <div className="art" style={{ aspectRatio: `${image.width}/${image.height}` }}>
         <img
           src={images[`${name}-header`]}
-          alt={`Wide-format printer printing a flex that reads "${SHEET_TEXT}", with ink bottles and rolls`}
+          alt={`Wide-format printer printing a flex that reads "${sheetWords(sheet)}", with ink bottles and rolls`}
         />
-        <canvas
-          ref={canvas}
-          aria-hidden="true"
-          style={{
-            left: percent(region.x, image.width),
-            top: percent(region.y, image.height),
-            width: percent(region.width, image.width),
-            height: percent(region.height, image.height),
-          }}
-        />
+        <PrintingSheet sheet={sheet} picture={`${name}-header`} empty={`${name}-printer-empty`} />
       </div>
     </section>
   );

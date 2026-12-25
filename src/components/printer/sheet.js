@@ -1,7 +1,8 @@
 // Describes where the printed sheet sits in a banner picture, in picture pixels.
 // Each row is [leftX, leftY, rightX, rightY], from the printer slot to the sheet's front edge.
+// `text` holds the printed words: [words, font size, colour, height down the sheet].
 // `region` is the part of the picture that the animation redraws.
-function defineSheet({ image, region, rows }) {
+function defineSheet({ image, region, rows, text }) {
   // Distance along the sheet at each row, scaled to 0 (slot) .. 1 (front edge).
   const distance = [0];
   rows.forEach(([lx, ly, rx, ry], i) => {
@@ -11,10 +12,17 @@ function defineSheet({ image, region, rows }) {
       distance[i - 1] + (Math.hypot(lx - plx, ly - ply) + Math.hypot(rx - prx, ry - pry)) / 2,
     );
   });
-  return { image, region, rows, stops: distance.map((value) => value / distance.at(-1)) };
+  return { image, region, rows, text, stops: distance.map((value) => value / distance.at(-1)) };
 }
 
+const weddingText = [
+  ['Sai Kiran', 30, '#ffffff', 20],
+  ['weds', 20, '#ffd84d', 42.5],
+  ['Navya', 30, '#ffffff', 65],
+];
+
 export const portfolioSheet = defineSheet({
+  text: weddingText,
   image: { width: 1672, height: 181 },
   region: { x: 976, y: 62, width: 340, height: 119 },
   rows: [
@@ -33,6 +41,7 @@ export const portfolioSheet = defineSheet({
 });
 
 export const flowSheet = defineSheet({
+  text: weddingText,
   image: { width: 1672, height: 167 },
   region: { x: 1084, y: 58, width: 340, height: 109 },
   rows: [
@@ -47,6 +56,29 @@ export const flowSheet = defineSheet({
     [1144.5, 161.5, 1361.5, 150],
     [1158, 165, 1385, 157],
     [1176, 168.5, 1409, 158.5],
+  ],
+});
+
+export const homeSheet = defineSheet({
+  text: [
+    ['Tulasi', 34, '#ffffff', 20],
+    ['Flex Printing', 21, '#ffd84d', 46],
+    ['& Arts', 21, '#ffd84d', 68],
+  ],
+  image: { width: 865, height: 188 },
+  region: { x: 230, y: 64, width: 324, height: 124 },
+  rows: [
+    [241, 70.5, 436, 79.5],
+    [247, 74.5, 446, 82],
+    [251, 83, 451.5, 88],
+    [254, 94, 455, 96],
+    [258, 114, 461.5, 113],
+    [262, 136, 468, 128.5],
+    [267.5, 155, 475.5, 143],
+    [274, 169.5, 486, 156],
+    [284.5, 181, 499, 165],
+    [298, 188, 517, 171.5],
+    [318, 191.5, 541, 173.5],
   ],
 });
 

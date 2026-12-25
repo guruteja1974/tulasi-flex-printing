@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CartIcon, GridIcon } from '../../components/common/Icons.jsx';
-import Photo from '../../components/common/Photo.jsx';
 import { categories } from '../../data/categories.jsx';
+import HeroPicture from './HeroPicture.jsx';
 
 export default function Home() {
   return (
@@ -21,11 +21,7 @@ export default function Home() {
               <Link className="btn wt" to="/portfolio"><GridIcon />View Portfolio</Link>
             </div>
           </div>
-          <Photo
-            className="fit"
-            name="services-banner"
-            alt="Wide-format printer with ink bottles, rolls and a Tulasi billboard"
-          />
+          <HeroPicture />
         </div>
       </section>
       <div className="w">

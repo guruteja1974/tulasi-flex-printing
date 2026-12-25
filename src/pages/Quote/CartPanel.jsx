@@ -113,7 +113,7 @@ export default function CartPanel() {
       </div>
       <div className="cbt">
         <button type="button" className="btn o" onClick={checkout}><CartIcon />Proceed to Checkout</button>
-        <button type="button" className="btn pl" onClick={requestCustomQuote}>
+        <button type="button" className="btn o" onClick={requestCustomQuote}>
           <DocumentIcon />Request a Custom Quote
         </button>
       </div>
