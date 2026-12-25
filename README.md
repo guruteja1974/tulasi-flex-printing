@@ -1,85 +1,52 @@
 # Tulasi Flex Printing & Arts
 
-Frontend foundation for the Tulasi Flex Printing & Arts website, based on the
-provided "Obsidian & Gold Atelier" design handover.
+Website for Tulasi Flex Printing & Arts, Jaggayyapeta. Built with React and Vite
+from the approved `tulasi-site` design.
 
-## Requirements
+## Run it locally
 
-- Node.js 22.12.0 or newer
-- npm
-- Google Fonts network access for Playfair Display, Plus Jakarta Sans, and
-  JetBrains Mono (local fallbacks are configured)
-
-## Getting started
+Requires Node.js 22.12.0 or newer.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Vite prints the local development URL after the server starts.
+Then open the address Vite prints, normally <http://localhost:5173/>.
 
-Copy `.env.example` to `.env` and replace `VITE_WHATSAPP_PHONE_NUMBER` with the
-business WhatsApp number, including the country code and digits only.
+- `npm run build` creates the production site in `dist/`
+- `npm run preview` serves that production build locally
 
-## Available scripts
+## Pages
 
-- `npm run dev` — start the development server
-- `npm run build` — create a production build in `dist/`
-- `npm run preview` — preview the production build locally
+| Address | Page |
+|---|---|
+| `/` | Home |
+| `/services` | Services |
+| `/banners` | Banners & Hoardings |
+| `/quote` | Get Quote / Add to Cart |
+| `/about` | About Us |
+| `/portfolio`, `/business-flow` | Headers only; their designs have not been supplied |
 
-## Public deployment
+## Placeholders to replace before launch
 
-GitHub Actions builds and publishes the static site to GitHub Pages whenever
-changes are pushed to `main`. The project-site base path is configured for
-`guruteja1974/tulasi-flex-printing`; React Router uses the same base path for
-direct route navigation. The Pages site is public even though the source
-repository is private. GitHub plan eligibility is required to publish Pages
-from a private repository. Do not add private customer data or credentials to
-the frontend bundle.
+- Phone numbers and emails: `src/data/siteData.js`
+- Prices, sizes and materials: `src/data/quoteData.js`
+- The shop's WhatsApp number, which the WhatsApp buttons say is still to be added
 
-## Styling
+The note at the top of every page says these are sample values. Remove
+`PREVIEW_NOTE` once they are real. The site has no backend: the cart is kept in
+the visitor's browser, and no order, file or payment is sent anywhere.
 
-Tailwind CSS v4 is integrated through its official `@tailwindcss/vite` plugin.
-Design tokens are defined CSS-first in `src/styles/variables.css` using
-`@theme`, then shared with the existing global CSS through CSS custom properties.
-No legacy `tailwind.config.js` or separate PostCSS integration is needed.
+## Code layout
 
-## Project organization
+- `src/pages/`: one folder per page
+- `src/components/`: header, menus and shared parts
+- `src/context/`: cart and toast state
+- `src/data/`: text, prices, contact details and images
+- `src/styles/site.css`: the design's stylesheet
+- `src/assets/images/supplied/`: the design's photos
 
-- `public/` — static files served as-is, including image libraries and icons
-- `src/assets/` — assets imported and processed by the application
-- `src/components/` — reusable interface components grouped by responsibility
-- `src/pages/` — route-level page entry points
-- `src/sections/` — reusable page sections, including the Home page
-- `src/data/` — structured content for services, portfolio, and testimonials
-- `src/routes/` — application route definitions
-- `src/styles/` — global styles, design tokens, and responsive rules
-- `src/services/`, `src/hooks/`, `src/utils/` — application logic and shared helpers
+## Deployment
 
-## Design references and assets
-
-The supplied screenshots and Version 1.1.0 handover are the design references.
-The designer's Services and Portfolio HTML files include reference photography;
-local copies are organized under `src/assets/images/reference/` and are labeled
-in the UI as illustrative, not verified company work. No separate original
-Home-page HTML or production company photography was supplied. No customer
-projects, team portraits, maps, or certifications have been fabricated. The
-temporary text brand remains replaceable when the official logo is supplied.
-
-Pending imagery includes approved company hero/plant machinery, archival and
-current facility photography, team portraits, verified portfolio work, and the
-approved regional map. Place approved static assets in the corresponding
-`public/images/` folder, or import app-managed images from `src/assets/images/`.
-
-All six routes are implemented. The Services page presents the six enquiry
-categories; Portfolio includes client-side category filtering; Experience and
-About identify historical and team information that still needs confirmation;
-Contact includes an accessible FAQ and a preview-only enquiry form. No form
-currently transmits or stores submitted information.
-
-Replace designer-reference imagery with approved company photography and
-confirm historical milestones, team details, facility capabilities, project
-claims, business contact details, and regional travel information before
-publication. Configure the WhatsApp number only after the business provides a
-verified contact. The current WhatsApp CTA stays disabled without that value.
+Every push to `main` builds and publishes the site to GitHub Pages.

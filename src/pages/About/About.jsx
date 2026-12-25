@@ -1,126 +1,105 @@
-import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import PageHero from '../../components/common/PageHero.jsx';
-import SectionHeading from '../../components/common/SectionHeading.jsx';
-import { heritageMilestones } from '../../data/homeData.js';
-import { businessAddress } from '../../utils/businessLocation.js';
-import aboutHeader from '../../assets/images/supplied/about-header.jpg';
-import '../contentPages.css';
-import './About.css';
+import {
+  BoltIcon,
+  MailIcon,
+  PeopleIcon,
+  PhoneIcon,
+  PinIcon,
+  SendIcon,
+  ShieldIcon,
+} from '../../components/common/Icons.jsx';
+import PageBanner from '../../components/common/PageBanner.jsx';
+import Photo from '../../components/common/Photo.jsx';
+import {
+  EMAIL_INFO,
+  EMAIL_ORDERS,
+  PHONE_PRIMARY,
+  PHONE_SECONDARY,
+} from '../../data/siteData.js';
+
+const work = [
+  ['wwd-digital', 'Digital Printing', <>High-Resolution<br />&amp; Vibrant Prints</>, '#f1e8fb'],
+  ['wwd-flex', 'Flex Printing', <>Big &amp; Bold<br />Displays</>, '#fff3e3'],
+  ['wwd-adv', 'Advertising Solutions', <>Banners, Hoardings<br />&amp; Branding</>, '#e6f2fd'],
+  ['wwd-sign', 'Sign Boards & Fabrication', <>Design, Fabrication<br />&amp; Installation</>, '#e6f6ea'],
+  ['wwd-wedding', 'Wedding & Commercial Printing', <>Invitations, Cards,<br />Brochures &amp; More</>, '#fde8ef'],
+];
 
 export default function About() {
   return (
-    <div className="content-page about-page">
-      <PageHero
-        description="A local printing and arts business established in 1994, with a service brief spanning print, display, and fabrication."
-        eyebrow="About Tulasi"
-        image={aboutHeader}
-        title="A Local Story, Still Being Written"
-      >
-        <Link className="button button--secondary" to="/services">
-          Explore services <ArrowRight aria-hidden="true" size={16} />
-        </Link>
-      </PageHero>
-
-      <section className="content-section">
-        <div className="container--wide about-page__story">
-          <div className="about-page__story-mark" aria-hidden="true">
-            <Sparkles size={26} />
-            <span>Since 1994</span>
-          </div>
+    <>
+      <PageBanner
+        title={<>About <em>Us</em></>}
+        subtitle={<>A Trusted Name in Printing &amp; Advertising<br />for Over 30 Years</>}
+        image="about-header"
+      />
+      <div className="w">
+        <div className="story">
+          <Photo name="story" alt="Wide-format printer printing a landscape" />
           <div>
-            <SectionHeading
-              eyebrow="Our foundation"
-              title="Print, craft, and a place to call home"
-            />
+            <h2>Our <em>Story</em></h2>
+            <div className="uline" />
             <p>
-              TULASI FLEX PRINTING &amp; ARTS was established in 1994. The
-              business brief identifies its location on Hyderabad Road in
-              Jaggayyapeta, Andhra Pradesh.
+              <b>TULASI FLEX PRINTING &amp; ARTS</b> is a well-known printing and advertising service
+              provider in Jaggayyapeta, with 30+ years of industry experience. We combine quality
+              printing, creative design and reliable service to bring your ideas to life — from small
+              prints to large outdoor advertising.
             </p>
-            <p>
-              The services outlined for the business span invitation and
-              commercial print, large-format graphics, signage, merchandise,
-              and fabrication. Project scope and availability are confirmed
-              individually.
-            </p>
-            <div className="about-page__address">
-              <MapPin aria-hidden="true" size={18} />
-              <span>{businessAddress}</span>
+          </div>
+          <div className="lau">
+            <b>30+</b>
+            <span>Years of<br />Industry<br />Experience</span>
+            <span style={{ color: 'var(--or)', fontSize: 22 }}>— ★ —</span>
+          </div>
+          <div className="pts">
+            <div><PeopleIcon />Trusted by Businesses &amp; Individuals</div>
+            <div><ShieldIcon />High-Quality Printing &amp; Durable Materials</div>
+            <div><BoltIcon />On-Time Delivery &amp; Reliable Support</div>
+          </div>
+        </div>
+        <div className="wwd">
+          <div>
+            <h2>What <em>We Do</em></h2>
+            <div className="uline" />
+            <div className="wcards">
+              {work.map(([image, title, text, background]) => (
+                <div className="wc" key={image} style={{ background, color: '#1d1230' }}>
+                  <Photo name={image} />
+                  <b>{title}</b>
+                  <span style={{ color: '#4d4560' }}>{text}</span>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="content-section content-section--alternate">
-        <div className="container--wide">
-          <div className="content-section__heading">
-            <SectionHeading
-              align="center"
-              eyebrow="A continuing journey"
-              title="The story beyond the founding year"
-              description="Only the founding year is confirmed in the provided business brief. Additional milestones are shown as dates requiring confirmation, not as verified history."
-            />
-          </div>
-          <div className="about-page__timeline">
-            {heritageMilestones.map((milestone) => (
-              <article
-                className={`about-page__milestone${milestone.confirmed ? ' is-confirmed' : ''}`}
-                key={milestone.year}
-              >
-                <span>{milestone.year}</span>
-                <h3>
-                  {milestone.confirmed
-                    ? 'Business established'
-                    : 'Milestone details pending'}
-                </h3>
-                <p>
-                  {milestone.confirmed
-                    ? 'Founding year supplied in the approved business brief.'
-                    : 'Historical details require business confirmation.'}
-                </p>
-              </article>
-            ))}
-          </div>
-          <p className="content-note">
-            <strong>Editorial note:</strong> Historical photographs, facility
-            details, team profiles, and further milestones are pending approved
-            source material.
-          </p>
-        </div>
-      </section>
-
-      <section className="content-section">
-        <div className="container--wide">
-          <div className="content-section__heading">
-            <SectionHeading
-              eyebrow="What guides an enquiry"
-              title="Clear conversations, project by project"
-              description="These are service principles for the website experience, not claims about unverified operating capabilities."
-            />
-          </div>
-          <div className="content-grid">
-            {[
-              ['Understand the brief', 'Start with intended use, format, quantity, and location.'],
-              ['Discuss suitable options', 'Review relevant print, display, or fabrication choices.'],
-              ['Confirm before proceeding', 'Agree on scope, timing, pricing, and delivery for each request.'],
-            ].map(([title, description], index) => (
-              <article className="content-card" key={title}>
-                <span className="content-card__eyebrow">
-                  PRINCIPLE {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-          <div className="content-actions">
-            <Link className="button button--outline" to="/contact">
-              Get in touch <ArrowRight aria-hidden="true" size={16} />
-            </Link>
+          <div className="why">
+            <h3>Why <em>Choose Us?</em></h3>
+            <ul className="chk">
+              <li>30+ Years of Experience</li>
+              <li>Creative &amp; Custom Designs</li>
+              <li>Quality Printing at Best Prices</li>
+              <li>End-to-End Service</li>
+              <li>Local Support in Jaggayyapeta</li>
+            </ul>
           </div>
         </div>
+      </div>
+      <section className="foot">
+        <div className="w">
+          <div>
+            <PinIcon />
+            <span><b>Our Location</b>Jaggayyapeta, NTR District,<br />Andhra Pradesh, India</span>
+          </div>
+          <div>
+            <PhoneIcon />
+            <span><b>Contact Us</b>{PHONE_PRIMARY}<br />{PHONE_SECONDARY}</span>
+          </div>
+          <div>
+            <MailIcon />
+            <span><b>Email Us</b>{EMAIL_INFO}<br />{EMAIL_ORDERS}</span>
+          </div>
+          <Link className="btn" to="/quote"><SendIcon />Send Inquiry</Link>
+        </div>
       </section>
-    </div>
+    </>
   );
 }

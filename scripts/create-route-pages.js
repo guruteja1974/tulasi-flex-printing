@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const outputDirectory = join(process.cwd(), 'dist');
 const indexFile = join(outputDirectory, 'index.html');
-const routes = ['about', 'services', 'portfolio', 'experience', 'contact'];
+const routes = ['services', 'banners', 'quote', 'about', 'portfolio', 'business-flow'];
 
 for (const route of routes) {
   const routeDirectory = join(outputDirectory, route);

@@ -1,98 +1,107 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
-import PrimaryNavigation from '../navigation/PrimaryNavigation.jsx';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo.jsx';
-import WhatsAppLink from '../common/WhatsAppLink.jsx';
-import { WHATSAPP_PHONE_NUMBER } from '../../constants/appConstants.js';
-import './Header.css';
+import { CartIcon } from '../common/Icons.jsx';
+import MegaMenu from './MegaMenu.jsx';
+
+const HOVER_MENU = '(hover: hover) and (min-width: 901px)';
+const activeClass = ({ isActive }) => (isActive ? 'on' : undefined);
+
+function Laurel(props) {
+  return (
+    <svg viewBox="0 0 22 44" {...props}>
+      <path d="M18 4C6 10 4 30 16 40" fill="none" stroke="#e0a800" strokeWidth="3" />
+      <path
+        d="M14 10l-5-2M12 17l-6-1M11 24l-6 1M12 31l-5 3"
+        stroke="#e0a800"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuButtonRef = useRef(null);
+  const { key, pathname } = useLocation();
+  const [navOpen, setNavOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const closeTimer = useRef();
+  const servicesActive = pathname.startsWith('/services') || pathname.startsWith('/banners');
+
+  // Close both menus after every navigation, including to the current page.
+  useEffect(() => {
+    setNavOpen(false);
+    setMegaOpen(false);
+  }, [key]);
 
   useEffect(() => {
-    if (!isMenuOpen) {
-      return undefined;
-    }
+    const closeOnOutsideClick = (event) => {
+      if (!event.target.closest('#mega, #services-button')) setMegaOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMegaOpen(false);
+    };
+    document.addEventListener('click', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      clearTimeout(closeTimer.current);
+      document.removeEventListener('click', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
 
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
+  const hoverProps = {
+    onMouseEnter: () => {
+      clearTimeout(closeTimer.current);
+      if (matchMedia(HOVER_MENU).matches) setMegaOpen(true);
+    },
+    onMouseLeave: () => {
+      if (matchMedia(HOVER_MENU).matches) {
+        closeTimer.current = setTimeout(() => setMegaOpen(false), 220);
       }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isMenuOpen]);
-
-  function closeMenu() {
-    setIsMenuOpen(false);
-  }
+    },
+  };
 
   return (
-    <header className="site-header">
-      <div className="site-header__topbar">
-        <div className="container--wide site-header__topbar-inner">
-          <span><MapPin aria-hidden="true" size={14} /> Jaggayyapeta, NTR District, Andhra Pradesh, India</span>
-          <div className="site-header__topbar-actions">
-            <a href={`tel:+${WHATSAPP_PHONE_NUMBER}`}><Phone aria-hidden="true" size={14} /> +91 90145 53365</a>
-            <a href="mailto:tulasiflex@gmail.com"><Mail aria-hidden="true" size={14} /> tulasiflex@gmail.com</a>
-            <span className="site-header__social">
-              <a aria-label="WhatsApp" href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}`} rel="noreferrer" target="_blank">WA</a>
-              <a aria-label="Instagram" href="https://instagram.com" rel="noreferrer" target="_blank">IG</a>
-              <a aria-label="Facebook" href="https://facebook.com" rel="noreferrer" target="_blank">FB</a>
-              <a aria-label="YouTube" href="https://youtube.com" rel="noreferrer" target="_blank">YT</a>
-            </span>
-          </div>
+    <header>
+      <div className="w" style={{ position: 'relative' }}>
+        <BrandLogo />
+        <div className="badge">
+          <Laurel />30+ Years of<br />Industry Experience<Laurel style={{ transform: 'scaleX(-1)' }} />
         </div>
-      </div>
-      <div className="container--wide site-header__inner">
-        <BrandLogo
-          className="site-header__brand"
-          onClick={closeMenu}
-        />
-
-        <p className="site-header__tagline">
-          Your Vision, Our Creativity –<br />
-          Bringing Ideas to Life.
-        </p>
-
-        <div className="site-header__desktop">
-          <PrimaryNavigation />
-          <WhatsAppLink className="site-header__whatsapp" />
-        </div>
-
         <button
-          aria-controls="mobile-primary-navigation"
-          aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="site-header__menu-toggle"
-          onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
-          ref={menuButtonRef}
           type="button"
+          className="burger"
+          aria-label="Menu"
+          aria-expanded={navOpen}
+          aria-controls="nav"
+          onClick={() => setNavOpen((open) => !open)}
         >
-          {isMenuOpen ? (
-            <X aria-hidden="true" size={24} />
-          ) : (
-            <Menu aria-hidden="true" size={24} />
-          )}
+          ☰
         </button>
-
-        {isMenuOpen && (
-          <div
-            className="site-header__mobile-menu"
-            id="mobile-primary-navigation"
+        <nav className={navOpen ? 'main open' : 'main'} id="nav">
+          <NavLink className={activeClass} to="/" end>Home</NavLink>
+          <NavLink className={activeClass} to="/portfolio">Portfolio</NavLink>
+          <NavLink className={activeClass} to="/about">About Us</NavLink>
+          <button
+            type="button"
+            id="services-button"
+            className={servicesActive ? 'on' : undefined}
+            aria-expanded={megaOpen}
+            aria-controls="mega"
+            onClick={() => setMegaOpen((open) => !open)}
+            {...hoverProps}
           >
-            <PrimaryNavigation
-              className="primary-navigation--mobile"
-              onNavigate={closeMenu}
-            />
-            <WhatsAppLink
-              className="site-header__whatsapp site-header__whatsapp--mobile"
-            />
-          </div>
-        )}
+            Services{' '}
+            <svg width="14" height="14" viewBox="0 0 24 24">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="3" />
+            </svg>
+          </button>
+          <MegaMenu open={megaOpen} {...hoverProps} />
+          <NavLink className={activeClass} to="/business-flow">Business Flow</NavLink>
+          {navOpen && <Link className="gq" to="/quote">Get Quote</Link>}
+        </nav>
+        <Link className="gq hdr" to="/quote"><CartIcon />Get Quote</Link>
       </div>
     </header>
   );

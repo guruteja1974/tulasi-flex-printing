@@ -1,15 +1,42 @@
-import HeroSection from '../../sections/home/HeroSection.jsx';
-import PortfolioSection from '../../sections/home/PortfolioSection.jsx';
-import QuoteSection from '../../sections/home/QuoteSection.jsx';
-import ServicesSection from '../../sections/home/ServicesSection.jsx';
+import { Link } from 'react-router-dom';
+import { CartIcon, GridIcon } from '../../components/common/Icons.jsx';
+import Photo from '../../components/common/Photo.jsx';
+import { categories } from '../../data/categories.jsx';
 
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <ServicesSection />
-      <PortfolioSection />
-      <QuoteSection />
+      <section className="hero">
+        <svg className="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0 70C240 20 420 120 720 80s520-60 720 10v40H0z" fill="#ff7a00" opacity=".85" />
+          <path d="M0 95C300 60 520 130 820 95s460-40 620 0v25H0z" fill="#ffb300" />
+        </svg>
+        <div className="w">
+          <div>
+            <h1>Your Vision,<br /><em>Our Creativity –</em><br />Bringing Ideas to Life.</h1>
+            <div className="uline" />
+            <p>Digital Printing, Flex Printing, Advertising Solutions, Graphic Designing &amp; More...</p>
+            <div className="btns">
+              <Link className="btn o" to="/quote"><CartIcon />Get Quote</Link>
+              <Link className="btn wt" to="/portfolio"><GridIcon />View Portfolio</Link>
+            </div>
+          </div>
+          <Photo
+            className="fit"
+            name="services-banner"
+            alt="Wide-format printer with ink bottles, rolls and a Tulasi billboard"
+          />
+        </div>
+      </section>
+      <div className="w">
+        <div className="tiles">
+          {categories.map(({ key, tile, icon, tileIcon }) => (
+            <Link className="tile" key={key} to={key === 'banners' ? '/banners' : '/services'}>
+              {tileIcon ?? icon}<span>{tile}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </>
   );
 }
