@@ -88,7 +88,7 @@ export default function Services() {
       <div className="w">
         <div className="sv">
           {services.map((service) => (
-            <div className="sc" key={service.key}>
+            <div className={`sc ${service.key}`} key={service.key}>
               <Photo name={service.image} />
               <div className="tx">
                 <div className="hd">{service.icon}<h3>{service.title}</h3></div>
@@ -106,7 +106,7 @@ export default function Services() {
           <div><TruckIcon /><span>Delivery<br />On Time</span></div>
         </div>
         <div className="cta">
-          <HeadsetIcon className="big" fill="#000" stroke="none" />
+          <HeadsetIcon className="big" />
           <h3><em>Need a Custom Print?</em><br />Get a Free Quote Now!</h3>
           <p>Tell us your requirement and<br />we'll take care of the rest!</p>
           <Link className="btn y" to="/quote"><CartIcon />Get Quote</Link>

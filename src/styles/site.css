@@ -1,4 +1,4 @@
-/* Approved design stylesheet, carried over unchanged from tulasi-site/index.html. */
+/* Approved design stylesheet from tulasi-site/index.html. The fixes made to it are at the end. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#130b1c);--soft:light-dark(#f7f3fb,#1b1226);--card:light-dark(#ffffff,#1e1529);--ink:light-dark(#1d1230,#f4eefa);--mute:light-dark(#4d4560,#c3b8d2);--line:light-dark(#ebe4f2,#33274a);--pu:#4b0f73;--pu2:#3a0a5b;--pu3:#6a1fa0;--or:#ff7a00;--ye:#ffb300;--gr:#1fa64a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -247,3 +247,13 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1230;color:#fff;padding:12px 20px;border-radius:12px;font-size:15px;z-index:50;display:none;max-width:90vw}
 .toast.show{display:block}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* fixes to the approved design */
+/* services menu: centre each icon in its box */
+.mega a.row .ic{display:grid}
+/* wedding card: fit "Commercial", moving the icon above the title when the card is too narrow */
+.sc.wedding .hd{flex-wrap:wrap;gap:5px;margin-right:-11px}
+.sc.wedding .hd svg{width:30px;height:30px}
+.sc.wedding h3{flex:1 1 min-content;min-width:min-content}
+/* services call to action: keep both buttons on one line */
+@media(min-width:1001px){.cta{grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:20px}.cta h3{font-size:22px}.cta p{font-size:16px;padding-left:20px}.cta .btn{font-size:17px;padding:12px 18px;white-space:nowrap}}
+@media(min-width:1001px) and (max-width:1200px),(min-width:2200px){.cta{gap:14px;padding:20px 24px}.cta h3{font-size:19px}.cta p{font-size:14px;padding-left:14px}.cta .btn{font-size:15px;padding:10px 16px}.cta svg.big{width:48px;height:48px}}
