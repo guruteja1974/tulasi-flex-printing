@@ -6,10 +6,10 @@ const STORAGE_KEY = 'tulasi-order';
 // The approved design opens with these two sample items in the cart.
 const initialOrder = {
   cart: [
-    { service: 'flex', size: 2, material: 0, finish: 0, quantity: 1 },
-    { service: 'wedding', size: 0, material: 0, finish: 0, quantity: 100 },
+    { service: 'flex', item: 0, size: 2, material: 0, finish: 0, quantity: 1 },
+    { service: 'wedding', item: 0, size: 0, material: 0, finish: 0, quantity: 100 },
   ],
-  selection: { service: 'flex', size: 2, material: 0, finish: 0, quantity: 1 },
+  selection: { service: 'flex', item: 0, size: 2, material: 0, finish: 0, quantity: 1 },
   step: 1,
 };
 
@@ -44,8 +44,8 @@ export function OrderProvider({ children }) {
 
   const value = {
     ...order,
-    selectService: (service) =>
-      setOrder((current) => ({ ...current, selection: defaultSelection(service) })),
+    selectService: (service, item) =>
+      setOrder((current) => ({ ...current, selection: defaultSelection(service, item) })),
     updateSelection: (changes) =>
       setOrder((current) => ({ ...current, selection: { ...current.selection, ...changes } })),
     addToCart: () =>

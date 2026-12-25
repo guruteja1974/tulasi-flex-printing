@@ -16,6 +16,7 @@ import PrinterBanner from '../../components/printer/PrinterBanner.jsx';
 import { portfolioSheet } from '../../components/printer/sheet.js';
 import WaveBand from '../../components/common/WaveBand.jsx';
 import { portfolioItems } from '../../data/portfolioData.js';
+import { serviceByKey, servicePath } from '../../data/services.js';
 
 const filters = [
   ['all', 'All Work', <GridIcon />],
@@ -40,10 +41,10 @@ function WorkCard({ item }) {
       </span>
     </>
   );
-  return item.service === 'banners' ? (
-    <Link className="pc" to="/banners">{content}</Link>
+  return item.service === 'flex' ? (
+    <Link className="pc" to={servicePath(serviceByKey.flex)}>{content}</Link>
   ) : (
-    <QuoteLink className="pc" service={item.service}>{content}</QuoteLink>
+    <QuoteLink className="pc" service={item.service} item={item.item}>{content}</QuoteLink>
   );
 }
 

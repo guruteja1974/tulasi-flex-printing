@@ -117,9 +117,6 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .sh .ic{width:84px;height:84px;flex:none;background:#ffe5ee}
 .sh .ic svg{width:52px;height:52px}
 .det p{color:var(--mute);font-size:14.5px}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.opts div{border-radius:14px;padding:12px 6px;text-align:center;font:600 14px/1.25 Poppins;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 14px -10px rgba(0,0,0,.4)}
-.opts svg{width:38px;height:38px}
 .mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--card);border-radius:14px;box-shadow:0 6px 20px -12px rgba(40,0,70,.35);padding:10px}
 .mats div{border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;font:600 14px Poppins}
 .mats .v3{aspect-ratio:1.55}
@@ -140,11 +137,7 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .thumbs .tr .v3{width:100%;height:100%}
 .ar{width:36px;height:36px;border-radius:50%;border:2px solid var(--pu);background:var(--card);color:var(--pu);font-size:18px;cursor:pointer;flex:none}
 @media(max-width:1100px){.det{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.det .show{grid-column:1/-1;order:-1}}
-@media(max-width:700px){.det{grid-template-columns:1fr}.det .c2{border:0;padding:0}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.mats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.bcta{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:22px;align-items:center;background:var(--soft);border-radius:30px;padding:18px 40px;margin:10px 0 30px}
-.bcta svg.big{width:58px;height:58px;color:var(--pu)}
-.bcta h3{font:700 25px Poppins}.bcta p{font-size:16px}
-@media(max-width:1000px){.bcta{grid-template-columns:1fr;padding:22px}}
+@media(max-width:700px){.det{grid-template-columns:1fr}.det .c2{border:0;padding:0}.mats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* quote */
 .qt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;padding:22px 0}
 .box{background:var(--card);border-radius:18px;box-shadow:0 8px 30px -14px rgba(40,0,70,.35);padding:20px}
@@ -245,16 +238,9 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 /* fixes to the approved design */
 /* services menu: centre each icon in its box */
 .mega a.row .ic{display:grid}
-/* wedding card: fit "Commercial", moving the icon above the title when the card is too narrow */
-.sc.wedding .hd{flex-wrap:wrap;gap:5px;margin-right:-11px}
-.sc.wedding .hd svg{width:30px;height:30px}
-.sc.wedding h3{flex:1 1 min-content;min-width:min-content}
 /* services call to action: keep both buttons on one line */
 @media(min-width:1001px){.cta{grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:20px}.cta h3{font-size:22px}.cta p{font-size:16px;padding-left:20px}.cta .btn{font-size:17px;padding:12px 18px;white-space:nowrap}}
 @media(min-width:1001px) and (max-width:1200px),(min-width:2200px){.cta{gap:14px;padding:20px 24px}.cta h3{font-size:19px}.cta p{font-size:14px;padding-left:14px}.cta .btn{font-size:15px;padding:10px 16px}.cta svg.big{width:48px;height:48px}}
-/* advertising and sign board cards: same fix as the wedding card, only when the card is too narrow */
-.sc.banners,.sc.signs{container-type:inline-size}
-@container(max-width:362px){.sc.banners .hd,.sc.signs .hd{flex-wrap:wrap;gap:5px;margin-right:-11px}.sc.banners .hd svg,.sc.signs .hd svg{width:30px;height:30px}.sc.banners h3,.sc.signs h3{flex:1 1 min-content;min-width:min-content}}
 /* portfolio */
 .pban{position:relative;overflow:hidden;color:#fff;background:#3d0560}
 .pban .art{position:relative}
@@ -341,5 +327,53 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 @media(prefers-reduced-motion:reduce){.live .ink,.live .lamp{display:none}}
 /* services page: long words fit on very narrow phones */
 @media(max-width:360px){.feat div{gap:8px;padding-left:6px;padding-right:4px;font-size:14px}.feat svg{width:32px;height:32px}}
-@media(max-width:360px){.sc .hd{gap:8px}.sc.wedding .hd,.sc.banners .hd,.sc.signs .hd{margin-right:0}.sc .hd svg{width:30px;height:30px}.sc .tx{padding-left:12px;padding-right:10px}.sc h3{font-size:16px}}
 @media(max-width:1000px){.qband .btn{grid-column:1/-1;justify-self:center;white-space:nowrap}}
+/* services: eleven category cards, category pages and menu */
+.mega{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.mega .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;align-content:start}
+.mega a.row{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:7px 6px}
+.mega a.row b{font-size:15px;line-height:1.25}
+.mega a.row .ic{width:52px;height:46px}
+.mega a.row .ic svg{width:28px;height:28px}
+.mega .side h3{font-size:19px}
+.mega .side .ol{font-size:15px;padding:8px 18px}
+@media(max-width:900px){.mega,.mega.open,nav.main .down{display:none}}
+.sv .sc{display:flex;flex-direction:column;min-height:0}
+.sv .sc>.v3,.sv .draw{aspect-ratio:2.3;min-height:0}
+.sv .sc>.v3 img{transform:scale(1.07)}
+.sv .sc .tx{flex:1}
+.sv .sc .hd svg{width:36px;height:36px}
+.sv .sc:hover .lm{background:var(--soft)}
+.draw{display:grid;place-items:center;overflow:hidden}
+.draw svg{width:86%;height:88%}
+.draw .v3{width:100%;height:92%}
+.cat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:32px;padding:30px 0}
+.cat .pic>*{aspect-ratio:1.5;border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.cat h2{font:700 27px/1.25 Poppins}
+.cat p{color:var(--mute);font-size:16px}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.subs button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;min-height:68px;font:600 15px/1.25 Poppins;cursor:pointer}
+.subs button.on{border-color:var(--or);background:#fff4e8}
+.subs .ic{width:46px;height:46px;flex:none}
+.subs .ic svg{width:27px;height:27px}
+.cat .btns{margin-top:24px}
+.cat+.det{border-top:1px solid var(--line)}
+.subsel{margin-top:14px}
+.subsel label{font-size:14px;font-weight:500;display:block;margin-bottom:6px}
+.prev .draw{aspect-ratio:1.4;border-radius:14px}
+@media(max-width:1000px){.cat{grid-template-columns:1fr;gap:20px}.cat .pic>*{aspect-ratio:2.3}}
+@media(max-width:700px){.subs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subs button{flex-direction:column;justify-content:center;text-align:center;gap:8px;font-size:14px;padding:12px 6px}.cat h2{font-size:23px}.cat .btn{flex:1 1 100%;justify-content:center}}
+.it .draw{height:80px;border-radius:10px}
+@media(max-width:360px){.svs button{font-size:12.5px;padding:8px 2px}}
+.sc .draw .v3{min-height:0}
+.it .pr.ask{font-size:13.5px;width:58px;text-align:right;line-height:1.25}
+@media(min-width:561px){.it{grid-template-columns:92px minmax(0,1fr) auto auto;gap:12px}.it .v3,.it .draw{height:64px}.it b{font-size:15.5px;line-height:1.3}}
+.pd .ask{grid-column:span 3;align-self:end;padding-bottom:12px;margin:0}
+.pb:has(.crumb) .w{padding-top:14px;padding-bottom:16px}
+.pb:has(.crumb) h1{font-size:clamp(28px,3.1vw,44px)}
+.mats span{font-size:12.5px}
+@media(min-width:1001px) and (max-width:1200px){.svs button{font-size:12px}}
+@media(max-width:700px){.pd .ask{grid-column:auto}}
+@media(min-width:1001px) and (max-width:1200px){.it{grid-template-columns:92px minmax(0,1fr)}}
+.it .pr.ask{padding-top:14px}
+@media(max-width:560px),(min-width:1001px) and (max-width:1200px){.it .pr.ask{width:auto;text-align:left;padding-top:0}}

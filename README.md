@@ -22,8 +22,8 @@ Then open the address Vite prints, normally <http://localhost:5173/>.
 | Address | Page |
 |---|---|
 | `/` | Home |
-| `/services` | Services |
-| `/banners` | Banners & Hoardings |
+| `/services` | Services: the 11 category cards |
+| `/services/<category>` | One category with its sub-services (`src/data/services.js`) |
 | `/quote` | Get Quote / Add to Cart |
 | `/about` | About Us |
 | `/portfolio` | Portfolio, with category filters and the animated printer banner |

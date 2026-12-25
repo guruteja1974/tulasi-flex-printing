@@ -26,7 +26,6 @@ export default function Header() {
   const [navOpen, setNavOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const closeTimer = useRef();
-  const servicesActive = pathname.startsWith('/services') || pathname.startsWith('/banners');
 
   // Close both menus after every navigation, including to the current page.
   useEffect(() => {
@@ -35,17 +34,12 @@ export default function Header() {
   }, [key]);
 
   useEffect(() => {
-    const closeOnOutsideClick = (event) => {
-      if (!event.target.closest('#mega, #services-button')) setMegaOpen(false);
-    };
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') setMegaOpen(false);
     };
-    document.addEventListener('click', closeOnOutsideClick);
     document.addEventListener('keydown', closeOnEscape);
     return () => {
       clearTimeout(closeTimer.current);
-      document.removeEventListener('click', closeOnOutsideClick);
       document.removeEventListener('keydown', closeOnEscape);
     };
   }, []);
@@ -83,20 +77,17 @@ export default function Header() {
           <NavLink className={activeClass} to="/" end>Home</NavLink>
           <NavLink className={activeClass} to="/portfolio">Portfolio</NavLink>
           <NavLink className={activeClass} to="/about">About Us</NavLink>
-          <button
-            type="button"
+          <Link
             id="services-button"
-            className={servicesActive ? 'on' : undefined}
-            aria-expanded={megaOpen}
-            aria-controls="mega"
-            onClick={() => setMegaOpen((open) => !open)}
+            className={pathname.startsWith('/services') ? 'on' : undefined}
+            to="/services"
             {...hoverProps}
           >
-            Services{' '}
-            <svg width="14" height="14" viewBox="0 0 24 24">
+            Services
+            <svg className="down" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="3" />
             </svg>
-          </button>
+          </Link>
           <MegaMenu open={megaOpen} {...hoverProps} />
           <NavLink className={activeClass} to="/business-flow">Business Flow</NavLink>
           {navOpen && <Link className="gq" to="/quote">Get Quote</Link>}

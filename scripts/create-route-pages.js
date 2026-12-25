@@ -1,9 +1,18 @@
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { services } from '../src/data/services.js';
 
 const outputDirectory = join(process.cwd(), 'dist');
 const indexFile = join(outputDirectory, 'index.html');
-const routes = ['services', 'banners', 'quote', 'about', 'portfolio', 'business-flow'];
+const routes = [
+  'services',
+  ...services.map(({ slug }) => `services/${slug}`),
+  'banners',
+  'quote',
+  'about',
+  'portfolio',
+  'business-flow',
+];
 
 for (const route of routes) {
   const routeDirectory = join(outputDirectory, route);

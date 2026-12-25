@@ -256,3 +256,30 @@ export function DesignToolsIcon(props) {
     </svg>
   );
 }
+
+export function BoardsIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" {...props}>
+      <path d="M6 30 28 36V10L6 5z" fill="currentColor" fillOpacity=".18" />
+      <path d="m28 14 6 1.5v26L13 36M34 19l7 1.7V45L21 40" />
+    </svg>
+  );
+}
+
+export function GiftIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" {...props}>
+      <path d="M8 23h32v20H8z" fill="currentColor" fillOpacity=".18" />
+      <path d="M5 14h38v9H5zM24 14v29M24 14c-4-11-15-10-13-3 1 3 7 3 13 3zM24 14c4-11 15-10 13-3-1 3-7 3-13 3z" />
+    </svg>
+  );
+}
+
+export function FabricationIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" {...props}>
+      <path d="M40 9l-7 7-4-1-1-4 7-7a11 11 0 0 0-14 14L6 33a5.5 5.5 0 0 0 8 8l15-15A11 11 0 0 0 40 9z" fill="currentColor" fillOpacity=".18" />
+      <path d="m31 31 11 11M7 7l9 9" />
+    </svg>
+  );
+}

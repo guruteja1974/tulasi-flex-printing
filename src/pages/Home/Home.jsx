@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { CartIcon, GridIcon } from '../../components/common/Icons.jsx';
-import { categories } from '../../data/categories.jsx';
+import ServiceIcon from '../../components/common/ServiceIcon.jsx';
+import { serviceByKey, servicePath } from '../../data/services.js';
 import HeroPicture from './HeroPicture.jsx';
+
+const tiles = ['flex', 'digital', 'vinyl', 'signs', 'wedding'].map((key) => serviceByKey[key]);
 
 export default function Home() {
   return (
@@ -26,11 +29,14 @@ export default function Home() {
       </section>
       <div className="w">
         <div className="tiles">
-          {categories.map(({ key, tile, icon, tileIcon }) => (
-            <Link className="tile" key={key} to={key === 'banners' ? '/banners' : '/services'}>
-              {tileIcon ?? icon}<span>{tile}</span>
+          {tiles.map((service) => (
+            <Link className="tile" key={service.key} to={servicePath(service)}>
+              <ServiceIcon service={service} /><span>{service.name}</span>
             </Link>
           ))}
+          <Link className="tile" to="/services">
+            <GridIcon style={{ color: '#d81b60' }} /><span>All Services</span>
+          </Link>
         </div>
       </div>
     </>

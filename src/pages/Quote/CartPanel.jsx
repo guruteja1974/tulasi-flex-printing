@@ -2,32 +2,41 @@ import { useState } from 'react';
 import { CartIcon, DocumentIcon, StarIcon } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
+import ServicePicture from '../../components/common/ServicePicture.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import {
   GST_RATE,
   cartTotal,
   formatRupees,
-  itemPrice,
+  hasRate,
+  itemName,
   orderText,
+  priceLabel,
   quoteOptions,
 } from '../../data/quoteData.js';
+import { serviceByKey } from '../../data/services.js';
 import { whatsAppLink } from '../../data/siteData.js';
 
 function CartItem({ item, onQuantityChange, onRemove }) {
-  const { title, sizes, materials, finishes, cartImage } = quoteOptions[item.service];
+  const { sizes, materials, finishes, cartImage } = quoteOptions[item.service];
   return (
     <div className="it">
-      <Photo name={cartImage} />
+      {cartImage ? <Photo name={cartImage} /> : <ServicePicture service={serviceByKey[item.service]} />}
       <div>
-        <b>{title}</b>
+        <b>{itemName(item)}</b>
         <small>
-          Size: {sizes[item.size][0]} | Material: {materials[item.material][0]}<br />
-          Finishing: {finishes[item.finish][0]}
+          {serviceByKey[item.service].title}
+          {hasRate(item) && (
+            <>
+              <br />Size: {sizes[item.size][0]} | Material: {materials[item.material][0]}<br />
+              Finishing: {finishes[item.finish][0]}
+            </>
+          )}
         </small>
       </div>
       <QuantityField aria-label="Quantity" value={item.quantity} onChange={onQuantityChange} />
-      <span className="pr">{formatRupees(itemPrice(item))}</span>
+      <span className={hasRate(item) ? 'pr' : 'pr ask'}>{priceLabel(item)}</span>
       <button type="button" className="x" aria-label="Remove" onClick={onRemove}>✕</button>
     </div>
   );
@@ -38,6 +47,7 @@ export default function CartPanel() {
   const showToast = useToast();
   const [message, setMessage] = useState(null);
   const total = cartTotal(cart);
+  const hasUnpriced = cart.some((item) => !hasRate(item));
 
   const copyOrder = async () => {
     try {
@@ -132,7 +142,10 @@ export default function CartPanel() {
         </button>
       </div>
       <div className={message ? 'msg show' : 'msg'} role="status">{messages[message]}</div>
-      <p className="smp">Sample prices for the design preview. The shop will set the real rates.</p>
+      <p className="smp">
+        Sample prices for the design preview. The shop will set the real rates.
+        {hasUnpriced && ' Items marked “On request” are not in the total.'}
+      </p>
     </div>
   );
 }

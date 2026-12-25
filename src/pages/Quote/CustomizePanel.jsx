@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { CartIcon, DocumentIcon, EditIcon } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
+import ServiceIcon from '../../components/common/ServiceIcon.jsx';
+import ServicePicture from '../../components/common/ServicePicture.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
-import { categories } from '../../data/categories.jsx';
-import { formatRupees, itemPrice, quoteOptions } from '../../data/quoteData.js';
+import { hasRate, priceLabel, quoteOptions } from '../../data/quoteData.js';
+import { serviceByKey, services } from '../../data/services.js';
 
 function OptionSelect({ id, label, options, value, onChange }) {
   return (
@@ -22,6 +24,8 @@ export default function CustomizePanel() {
   const { selection, step, selectService, updateSelection, addToCart } = useOrder();
   const showToast = useToast();
   const [fileName, setFileName] = useState('');
+  const current = serviceByKey[selection.service];
+  const rated = hasRate(selection);
   const { sizes, materials, finishes, preview } = quoteOptions[selection.service];
 
   return (
@@ -38,40 +42,53 @@ export default function CustomizePanel() {
         <div>
           <div className="lbl"><DocumentIcon />1. Select Service</div>
           <div className="svs">
-            {categories.map(({ key, tile, icon, quoteIcon }) => (
+            {services.map((service) => (
               <button
                 type="button"
-                key={key}
-                className={key === selection.service ? 'on' : ''}
-                aria-pressed={key === selection.service}
-                onClick={() => selectService(key)}
+                key={service.key}
+                className={service.key === selection.service ? 'on' : ''}
+                aria-pressed={service.key === selection.service}
+                onClick={() => selectService(service.key)}
               >
-                {quoteIcon ?? icon}<span>{tile}</span>
+                <ServiceIcon service={service} /><span>{service.name}</span>
               </button>
             ))}
           </div>
+          <div className="subsel">
+            <OptionSelect
+              id="quote-item"
+              label={`${current.title}: which one?`}
+              options={current.items.map((name) => [name])}
+              value={selection.item ?? 0}
+              onChange={(item) => selectService(selection.service, item)}
+            />
+          </div>
         </div>
         <div className="prev">
-          <Photo name={preview} />
+          {preview ? <Photo name={preview} /> : <ServicePicture service={current} />}
           <div className="dots"><i /><i /><i /></div>
         </div>
       </div>
       <div className="lbl" style={{ marginTop: 20 }}><EditIcon width="22" height="22" />2. Print Details</div>
       <div className="pd" style={{ marginTop: 0 }}>
-        <OptionSelect
-          id="quote-size"
-          label="Size (W × H)"
-          options={sizes}
-          value={selection.size}
-          onChange={(size) => updateSelection({ size })}
-        />
-        <OptionSelect
-          id="quote-material"
-          label="Material"
-          options={materials}
-          value={selection.material}
-          onChange={(material) => updateSelection({ material })}
-        />
+        {rated && (
+          <>
+            <OptionSelect
+              id="quote-size"
+              label="Size (W × H)"
+              options={sizes}
+              value={selection.size}
+              onChange={(size) => updateSelection({ size })}
+            />
+            <OptionSelect
+              id="quote-material"
+              label="Material"
+              options={materials}
+              value={selection.material}
+              onChange={(material) => updateSelection({ material })}
+            />
+          </>
+        )}
         <div>
           <label htmlFor="quote-quantity">Quantity</label>
           <QuantityField
@@ -83,13 +100,17 @@ export default function CustomizePanel() {
             onChange={(quantity) => updateSelection({ quantity })}
           />
         </div>
-        <OptionSelect
-          id="quote-finish"
-          label="Finishing (Optional)"
-          options={finishes}
-          value={selection.finish}
-          onChange={(finish) => updateSelection({ finish })}
-        />
+        {rated ? (
+          <OptionSelect
+            id="quote-finish"
+            label="Finishing (Optional)"
+            options={finishes}
+            value={selection.finish}
+            onChange={(finish) => updateSelection({ finish })}
+          />
+        ) : (
+          <p className="hint ask">The shop will confirm size, material and price with you.</p>
+        )}
       </div>
       <div className="lbl" style={{ marginTop: 20 }}>
         <DocumentIcon />3. Upload Design <span style={{ fontWeight: 400, fontSize: 15 }}>(Optional)</span>
@@ -125,7 +146,7 @@ export default function CustomizePanel() {
           showToast('Added to cart');
         }}
       >
-        <CartIcon />Add to Cart · <span>{formatRupees(itemPrice(selection))}</span>
+        <CartIcon />Add to Cart · <span>{priceLabel(selection)}</span>
       </button>
     </div>
   );
