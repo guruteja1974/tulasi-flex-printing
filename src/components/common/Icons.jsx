@@ -208,3 +208,41 @@ export function StarIcon(props) {
     </svg>
   );
 }
+
+export function HoardingIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" {...props}>
+      <rect x="6" y="10" width="36" height="22" rx="2"/>
+      <path d="M14 10V5M24 10V5M34 10V5M24 32v11M16 43h16" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+export function StickerIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" {...props}>
+      <path d="M16 6h12l14 14v12L32 42H16L6 32V16z"/>
+      <path d="M28 6c0 9 5 14 14 14"/>
+    </svg>
+  );
+}
+
+export function StandeeIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" {...props}>
+      <path d="M11 5h26v35H11z"/>
+      <path d="M18 5v10a6 6 0 0 0 12 0M7 43h34" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+export function PhotosIcon(props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" {...props}>
+      <path d="M12 13 38 9l5 26-5 1"/>
+      <rect x="10" y="13" width="27" height="25" rx="3"/>
+      <path d="m7 17-4 1 4 24 22-3M13 34l8-10 5 6 3-3 6 7"/>
+      <circle cx="30" cy="20" r="2.2"/>
+    </svg>
+  );
+}
