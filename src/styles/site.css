@@ -123,7 +123,8 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .drop label{color:var(--pu);font-weight:600;text-decoration:underline;cursor:pointer}
 .drop input{position:absolute;opacity:0;width:1px}
 .hint{font-size:14px;color:var(--mute);display:grid;gap:4px}
-.add{margin-top:16px;white-space:nowrap}
+.add{margin-top:16px;max-width:100%;white-space:nowrap}
+@media(max-width:480px){.add{white-space:normal}}
 .cart{padding:0;overflow:hidden}
 .cart .ch{background:var(--pu);color:#fff;display:flex;align-items:center;gap:12px;padding:16px 20px}
 .cart .ch h2{font:700 23px var(--font);display:flex;gap:12px;align-items:center;margin-right:auto}
