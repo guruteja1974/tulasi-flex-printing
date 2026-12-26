@@ -19,6 +19,7 @@ export default function Quote() {
         title={rich('Get Quote / *Add to Cart*')}
         subtitle={rich('Select a Printing Service, Customize Your Requirement\nand Get an Instant Quote')}
         image="quote-header"
+        className="qh"
       />
       <div className="w">
         <div className="qt">
