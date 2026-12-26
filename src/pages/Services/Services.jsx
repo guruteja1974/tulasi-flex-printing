@@ -22,7 +22,12 @@ function ServiceCard({ service, number }) {
         <img src={images[`srv-${service.key}`]} alt="" />
         <span className="no">{String(number).padStart(2, '0')}</span>
       </div>
-      <div className="hd"><ServiceLineIcon service={service} /><h2>{t(service.title)}</h2></div>
+      <div className="hd">
+        {service.key === 'digital'
+          ? <img className="machine" src={images['printer-machine']} width="320" height="134" alt="" />
+          : <ServiceLineIcon service={service} />}
+        <h2>{t(service.title)}</h2>
+      </div>
       <ul>
         {service.items.map((item) => (
           <li key={item}>
