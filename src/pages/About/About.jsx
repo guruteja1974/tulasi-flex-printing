@@ -10,7 +10,10 @@ import {
 } from '../../components/common/Icons.jsx';
 import PageBanner from '../../components/common/PageBanner.jsx';
 import Photo from '../../components/common/Photo.jsx';
+import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
+import { pressSheet } from '../../components/printer/sheet.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { images } from '../../data/images.js';
 import {
   EMAIL_INFO,
   EMAIL_ORDERS,
@@ -25,6 +28,18 @@ const work = [
   ['wwd-sign', 'Sign Boards & Fabrication', 'Design, Fabrication\n& Installation', '#e6f6ea'],
   ['wwd-wedding', 'Wedding & Commercial Printing', 'Invitations, Cards,\nBrochures & More', '#fde8ef'],
 ];
+
+// The Digital Printing picture: a sheet is printed and feeds out of the machine, over and over.
+function PrintingPress() {
+  return (
+    <div className="v3 press">
+      <div>
+        <img src={images['wwd-digital']} alt="" />
+        <PrintingSheet sheet={pressSheet} picture="wwd-digital" empty="wwd-digital-empty" />
+      </div>
+    </div>
+  );
+}
 
 export default function About() {
   const { t, rich } = useLanguage();
@@ -66,7 +81,7 @@ export default function About() {
             <div className="wcards">
               {work.map(([image, title, text, background, secondAd]) => (
                 <div className="wc" key={image} style={{ background, color: '#1d1230' }}>
-                  <Photo name={image} overlay={secondAd} />
+                  {image === 'wwd-digital' ? <PrintingPress /> : <Photo name={image} overlay={secondAd} />}
                   <b>{t(title)}</b>
                   <span style={{ color: '#4d4560' }}>{rich(text)}</span>
                 </div>

@@ -3,7 +3,9 @@
 // `text` holds the printed words: [words, font size, colour, height down the sheet].
 // `region` is the part of the picture that the animation redraws.
 // `scale` is how many canvas pixels the animation draws for each picture pixel.
-function defineSheet({ image, region, rows, text, scale = 2 }) {
+// `feeds` is how many short steps the paper comes out in; `hold` is how long the finished print stays,
+// in milliseconds.
+function defineSheet({ image, region, rows, text, scale = 2, feeds = 44, hold = 4500 }) {
   // Distance along the sheet at each row, scaled to 0 (slot) .. 1 (front edge).
   const distance = [0];
   rows.forEach(([lx, ly, rx, ry], i) => {
@@ -13,7 +15,7 @@ function defineSheet({ image, region, rows, text, scale = 2 }) {
       distance[i - 1] + (Math.hypot(lx - plx, ly - ply) + Math.hypot(rx - prx, ry - pry)) / 2,
     );
   });
-  return { image, region, rows, text, scale, stops: distance.map((value) => value / distance.at(-1)) };
+  return { image, region, rows, text, scale, feeds, hold, stops: distance.map((value) => value / distance.at(-1)) };
 }
 
 const weddingText = [
@@ -81,6 +83,29 @@ export const homeSheet = defineSheet({
     [284.5, 181, 499, 165],
     [298, 188, 517, 171.5],
     [318, 191.5, 541, 173.5],
+  ],
+});
+
+// The small machine on the About page, cut from the Home picture.
+export const pressSheet = defineSheet({
+  scale: 1,
+  feeds: 20,
+  hold: 2000,
+  text: [],
+  image: { width: 440, height: 188 },
+  region: { x: 122, y: 64, width: 318, height: 124 },
+  rows: [
+    [133, 70.5, 328, 79.5],
+    [139, 74.5, 338, 82],
+    [143, 83, 343.5, 88],
+    [146, 94, 347, 96],
+    [150, 114, 353.5, 113],
+    [154, 136, 360, 128.5],
+    [159.5, 155, 367.5, 143],
+    [166, 169.5, 378, 156],
+    [176.5, 181, 391, 165],
+    [190, 188, 409, 171.5],
+    [210, 191.5, 433, 173.5],
   ],
 });
 

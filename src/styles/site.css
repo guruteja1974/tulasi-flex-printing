@@ -524,3 +524,6 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 @media(prefers-reduced-motion:reduce){.wc .over,.pb.abt .over{animation:none}}
 .pb.abt .wave.l{height:34px}
 @media(max-width:800px){.pb.abt .w{gap:14px}.pb.abt .wave.l{display:none}}
+.wc .press{display:grid;place-items:center}
+.wc .press>div{position:relative;width:min(100%,280px);aspect-ratio:440/188}
+@media(max-width:480px){.cart .ch h2{flex-wrap:wrap;gap:2px 8px}.cart .ch button{flex:none;padding:0}}
