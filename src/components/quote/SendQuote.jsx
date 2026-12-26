@@ -5,14 +5,18 @@ import { PHONE, whatsAppLink } from '../../data/siteData.js';
 import { WhatsAppIcon } from '../common/Icons.jsx';
 import { quoteCard } from './quoteCard.js';
 
-// iPads say they are Macs, but have a touch screen.
-const isPhone = () =>
-  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isMac = /Macintosh/.test(navigator.userAgent);
+
+const COPIED = isPhone
+  ? 'Image copied – press and hold in the WhatsApp chat, tap Paste and Send.'
+  : isMac
+    ? 'Image copied – press ⌘+V in the WhatsApp chat and Send.'
+    : 'Image copied – press Ctrl+V in the WhatsApp chat and Send.';
 
 const canShare = (file) => {
   try {
-    return isPhone() && Boolean(navigator.canShare?.({ files: [file] }));
+    return Boolean(navigator.share && navigator.canShare?.({ files: [file] }));
   } catch {
     return false;
   }
@@ -29,70 +33,104 @@ function download(file) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-// Sends the quotation as a picture. Phones share the picture and the message to WhatsApp; elsewhere
-// the picture is downloaded and the shop's chat opens with the message typed in.
+// Opens a chat in a new tab. False when the browser stops the tab from opening.
+function openChat(link) {
+  const tab = window.open(link, '_blank');
+  if (tab) tab.opener = null;
+  return Boolean(tab);
+}
+
+// Sends the quotation to WhatsApp as a picture, in the best way the browser allows:
+// 1. the device's share menu, 2. copied, to be pasted in the shop's chat, 3. downloaded, to be attached.
+// Only when the picture cannot be made does the whole quotation go as text.
 export default function SendQuote({ items, withGst = false, className }) {
   const { t } = useLanguage();
   const [hint, setHint] = useState(null);
   const message = quoteMessage(items, t, { withGst });
-  const link = whatsAppLink(message);
-  // Made before the button is pressed: a phone only allows sharing right after a tap.
+  const chat = whatsAppLink(t('Quotation attached'));
+  // Made before the button is pressed: browsers only allow sharing and copying right after a press.
   const card = useRef({});
 
+  const makeCard = () => {
+    const entry = { message };
+    entry.promise = quoteCard(quoteParts(items, t, { withGst })).then((files) => { entry.files = files; return files; });
+    entry.promise.catch(() => {});
+    card.current = entry;
+    return entry;
+  };
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const entry = { message };
-      entry.promise = quoteCard(quoteParts(items, t, { withGst })).then((file) => { entry.file = file; return file; });
-      entry.promise.catch(() => {});
-      card.current = entry;
-    }, 250);
+    setHint(null);
+    const timer = setTimeout(makeCard, 250);
     return () => clearTimeout(timer);
     // The message holds everything that is on the card.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [message]);
 
-  const send = async (event) => {
-    const ready = card.current.message === message ? card.current.file : null;
-    if (ready && canShare(ready)) {
-      event.preventDefault();
-      setHint('share');
-      try {
-        await navigator.share({ files: [ready], text: message });
-      } catch (error) {
-        // Closing the share menu is not a problem; anything else goes the other way.
-        if (error.name !== 'AbortError') {
-          download(ready);
-          setHint('attach');
-        }
-      }
+  // Waits only when the picture is not ready yet, so that the press still counts.
+  const withCard = async (action) => {
+    const entry = card.current.message === message ? card.current : makeCard();
+    let files = entry.files;
+    try {
+      files ??= await entry.promise;
+    } catch {
+      card.current = {};
+      openChat(whatsAppLink(message));
       return;
     }
-    // The link itself opens the chat.
+    await action(files);
+  };
+
+  const copyAndOpen = async ({ jpg, png }) => {
+    let way = 'copied';
     try {
-      const file = ready ?? (await (card.current.message === message && card.current.promise
-        ? card.current.promise
-        : quoteCard(quoteParts(items, t, { withGst }))));
-      download(file);
-      setHint('attach');
+      // Before the chat opens: a page that is not in front may not copy.
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
     } catch {
-      setHint(null);
+      download(jpg);
+      way = 'downloaded';
+    }
+    setHint(way);
+    openChat(chat);
+  };
+
+  const send = async (files) => {
+    if (!canShare(files.jpg)) return copyAndOpen(files);
+    setHint('share');
+    try {
+      // The picture alone: some apps keep only the text when they are given both.
+      await navigator.share({ files: [files.jpg] });
+    } catch (error) {
+      // A closed share menu, or one that is already open, is not a failure.
+      if (error.name !== 'AbortError' && error.name !== 'InvalidStateError') await copyAndOpen(files);
     }
   };
 
   return (
     <>
-      <a className={className} href={link} target="_blank" rel="noopener noreferrer" onClick={send}>
+      <button type="button" className={className} onClick={() => withCard(send)}>
         <WhatsAppIcon width="22" height="22" aria-hidden="true" />{t('Send Quote on WhatsApp')}
-      </a>
-      <p className="sendhint" role="status">
+      </button>
+      <div className="sendhint" role="status">
         {hint === 'share' && (
           <>
-            {t('In WhatsApp, choose the shop’s chat: {phone}.', { phone: PHONE })}{' '}
-            <a href={link} target="_blank" rel="noopener noreferrer">{t('Not in your list? Open the shop’s chat')}</a>
+            <b>{t('Choose WhatsApp, then the shop’s chat: {phone}.', { phone: PHONE })}</b>
+            <button type="button" onClick={() => withCard(copyAndOpen)}>
+              {t('Not in your list? Copy the image and open the shop’s chat')}
+            </button>
           </>
         )}
-        {hint === 'attach' && t('The quotation picture is downloaded (Tulasi-Quotation.jpg). Please attach it in the WhatsApp chat.')}
-      </p>
+        {(hint === 'copied' || hint === 'downloaded') && (
+          <>
+            <b>
+              {t(hint === 'copied'
+                ? COPIED
+                : 'The quotation picture is downloaded (Tulasi-Quotation.jpg). Please attach it in the WhatsApp chat.')}
+            </b>
+            <a href={chat} target="_blank" rel="noopener noreferrer">{t('Chat did not open? Open the shop’s chat')}</a>
+          </>
+        )}
+      </div>
     </>
   );
 }

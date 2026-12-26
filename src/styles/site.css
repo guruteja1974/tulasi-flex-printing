@@ -621,9 +621,10 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .notes textarea:focus{outline:0;border-color:var(--orb);box-shadow:0 0 0 3px rgba(255,122,0,.4)}
 .box .notes{margin-top:18px}
 .box .notes label{display:block;margin-bottom:6px;font-size:15px;font-weight:500}
-.sendhint{flex-basis:100%;margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.sendhint{flex-basis:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid var(--gr);border-radius:12px;background:#e9f9ef;color:#0b4a25;font-size:15px;line-height:1.5;text-align:left}
 .sendhint:empty{display:none}
-.sendhint a{color:var(--pu);text-decoration:underline}
+.sendhint b{display:block;font-size:16px}
+.sendhint a,.sendhint button{display:inline-block;margin-top:4px;padding:4px 0;border:0;background:none;color:var(--pu);font:600 14.5px/1.5 var(--font);text-align:left;text-decoration:underline;cursor:pointer}
 /* About: the shop front melts into the purple banner on every side, behind the orange wave. */
 .pb.abt .v3{border-radius:0;-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-composite:intersect}
 .pb.abt .wave:not(.l){z-index:2;pointer-events:none}

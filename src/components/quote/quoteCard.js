@@ -183,7 +183,7 @@ function draw(context, parts, pictures, height) {
   return Math.ceil(y + 14);
 }
 
-// The quotation as a picture file.
+// The quotation as a picture: a JPEG file to share, and a PNG because browsers copy only that kind.
 export async function quoteCard(parts) {
   const words = JSON.stringify(parts);
   const [pictures] = await Promise.all([
@@ -205,7 +205,9 @@ export async function quoteCard(parts) {
   canvas.height = Math.round(height * scale);
   context.scale(scale, scale);
   draw(context, parts, pictures, height);
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
-  if (!blob) throw new Error('The quotation picture could not be made');
-  return new File([blob], 'Tulasi-Quotation.jpg', { type: 'image/jpeg' });
+  const [jpg, png] = await Promise.all(
+    ['image/jpeg', 'image/png'].map((type) => new Promise((resolve) => canvas.toBlob(resolve, type, 0.92))),
+  );
+  if (!jpg || !png) throw new Error('The quotation picture could not be made');
+  return { jpg: new File([jpg], 'Tulasi-Quotation.jpg', { type: 'image/jpeg' }), png };
 }
