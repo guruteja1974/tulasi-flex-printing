@@ -1,62 +1,85 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { CartIcon } from '../../components/common/Icons.jsx';
-import PageBanner from '../../components/common/PageBanner.jsx';
-import Photo from '../../components/common/Photo.jsx';
-import QuoteLink from '../../components/common/QuoteLink.jsx';
-import ServiceIcon from '../../components/common/ServiceIcon.jsx';
+import { FeatureIcon } from '../../components/common/DetailIcons.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
+import { images } from '../../data/images.js';
+import { defaultSelection } from '../../data/quoteData.js';
+import { serviceDetails } from '../../data/serviceDetails.js';
 import { services } from '../../data/services.js';
-import BannerDetails from './BannerDetails.jsx';
+import { FaqBox } from './FaqList.jsx';
+import QuoteForm from './QuoteForm.jsx';
+import ServiceSidebar from './ServiceSidebar.jsx';
+import ServiceTabs from './ServiceTabs.jsx';
+
+function DetailBanner({ service, details }) {
+  const { t, rich } = useLanguage();
+  return (
+    <section className="sdb">
+      <svg className="wv" viewBox="0 0 160 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 74C50 92 84 150 160 160H0z" fill="#ffb80a" />
+        <path d="M0 106C40 116 70 152 112 160H0z" fill="#b3128f" />
+      </svg>
+      <div className="art">
+        <img src={images.hoarding} alt="" width="1160" height="752" />
+      </div>
+      <div className="in">
+        <div className="tx">
+          <nav className="crumb" aria-label="Breadcrumb">
+            <Link to="/">{t('Home')}</Link> › <Link to="/services">{t('Services')}</Link> ›{' '}
+            <em>{t(service.title)}</em>
+          </nav>
+          <h1>{rich(details.title)}</h1>
+          <p>{t(details.subtitle)}</p>
+        </div>
+        <ul>
+          {details.features.map(([icon, label]) => (
+            <li key={label}><FeatureIcon name={icon} /><span>{t(label)}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 function CategoryContent({ service }) {
-  const [chosen, setChosen] = useState(null);
+  const details = serviceDetails[service.key];
+  const [selection, setSelection] = useState(() => defaultSelection(service.key));
+  const form = useRef();
+
+  // Picking a sub-service fills in the quote form, and brings it into view when it is elsewhere.
+  const chooseItem = (item) => {
+    setSelection(defaultSelection(service.key, item));
+    const { top, bottom } = form.current.getBoundingClientRect();
+    if (top < 0 || bottom > innerHeight) {
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      form.current.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
-      <PageBanner
-        title={service.title}
-        subtitle={service.text}
-        image={service.key === 'flex' ? 'banners-header' : 'services-banner'}
-        breadcrumb={
-          <div className="crumb">
-            <Link to="/">Home</Link> › <Link to="/services">Services</Link> › <em>{service.title}</em>
+      <DetailBanner service={service} details={details} />
+      <div className="sd">
+        <ServiceSidebar current={service} />
+        <ServiceTabs
+          service={service}
+          details={details}
+          chosen={selection.service === service.key ? selection.item : -1}
+          onChoose={chooseItem}
+        />
+        <aside className="right">
+          <div ref={form} className="anchor">
+            <QuoteForm selection={selection} onChange={setSelection} />
           </div>
-        }
-      />
-      <div className="w">
-        <section className="cat">
-          <div className="pic"><Photo name={service.image} /></div>
-          <div>
-            <h2>Our {service.title} Services</h2>
-            <div className="uline" />
-            <p>Choose the one you need, then press Get Quote.</p>
-            <div className="subs">
-              {service.items.map((item, index) => (
-                <button
-                  type="button"
-                  key={item}
-                  className={index === chosen ? 'on' : ''}
-                  aria-pressed={index === chosen}
-                  onClick={() => setChosen(index === chosen ? null : index)}
-                >
-                  <span className="ic" style={{ background: service.background }}><ServiceIcon service={service} /></span>
-                  {item}
-                </button>
-              ))}
-            </div>
-            <div className="btns">
-              <QuoteLink className="btn o" service={service.key} item={chosen ?? 0}><CartIcon />GET QUOTE</QuoteLink>
-              <Link className="btn pl" to="/services">← All Services</Link>
-            </div>
-          </div>
-        </section>
-        {service.key === 'flex' && <BannerDetails />}
+          <FaqBox faqs={details.faqs} />
+        </aside>
       </div>
+      <div className="sdf" aria-hidden="true" />
     </>
   );
 }
 
-// One category with its sub-services, e.g. /services/vehicle-branding.
+// One category with all its details, e.g. /services/vehicle-branding.
 export default function ServiceCategory() {
   const { slug } = useParams();
   const service = services.find((entry) => entry.slug === slug);

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo.jsx';
 import { CartIcon } from '../common/Icons.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
+import LanguageToggle from './LanguageToggle.jsx';
 import MegaMenu from './MegaMenu.jsx';
 
 const HOVER_MENU = '(hover: hover) and (min-width: 901px)';
@@ -23,6 +25,7 @@ function Laurel(props) {
 
 export default function Header() {
   const { key, pathname } = useLocation();
+  const { t, rich } = useLanguage();
   const [navOpen, setNavOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const closeTimer = useRef();
@@ -61,12 +64,12 @@ export default function Header() {
       <div className="w" style={{ position: 'relative' }}>
         <BrandLogo />
         <div className="badge">
-          <Laurel />30+ Years of<br />Industry Experience<Laurel style={{ transform: 'scaleX(-1)' }} />
+          <Laurel /><span>{rich('30+ Years of\nIndustry Experience')}</span><Laurel style={{ transform: 'scaleX(-1)' }} />
         </div>
         <button
           type="button"
           className="burger"
-          aria-label="Menu"
+          aria-label={t('Menu')}
           aria-expanded={navOpen}
           aria-controls="nav"
           onClick={() => setNavOpen((open) => !open)}
@@ -74,25 +77,26 @@ export default function Header() {
           ☰
         </button>
         <nav className={navOpen ? 'main open' : 'main'} id="nav">
-          <NavLink className={activeClass} to="/" end>Home</NavLink>
-          <NavLink className={activeClass} to="/portfolio">Portfolio</NavLink>
-          <NavLink className={activeClass} to="/about">About Us</NavLink>
+          <NavLink className={activeClass} to="/" end>{t('Home')}</NavLink>
+          <NavLink className={activeClass} to="/portfolio">{t('Portfolio')}</NavLink>
+          <NavLink className={activeClass} to="/about">{t('About Us')}</NavLink>
           <Link
             id="services-button"
             className={pathname.startsWith('/services') ? 'on' : undefined}
             to="/services"
             {...hoverProps}
           >
-            Services
+            {t('Services')}
             <svg className="down" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="3" />
             </svg>
           </Link>
           <MegaMenu open={megaOpen} {...hoverProps} />
-          <NavLink className={activeClass} to="/business-flow">Business Flow</NavLink>
-          {navOpen && <Link className="gq" to="/quote">Get Quote</Link>}
+          <NavLink className={activeClass} to="/business-flow">{t('Business Flow')}</NavLink>
+          {navOpen && <Link className="gq" to="/quote">{t('Get Quote')}</Link>}
         </nav>
-        <Link className="gq hdr" to="/quote"><CartIcon />Get Quote</Link>
+        <Link className="gq hdr" to="/quote"><CartIcon />{t('Get Quote')}</Link>
+        <LanguageToggle />
       </div>
     </header>
   );

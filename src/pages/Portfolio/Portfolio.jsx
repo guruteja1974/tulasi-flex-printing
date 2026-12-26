@@ -15,6 +15,7 @@ import QuoteLink from '../../components/common/QuoteLink.jsx';
 import PrinterBanner from '../../components/printer/PrinterBanner.jsx';
 import { portfolioSheet } from '../../components/printer/sheet.js';
 import WaveBand from '../../components/common/WaveBand.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import { portfolioItems } from '../../data/portfolioData.js';
 import { serviceByKey, servicePath } from '../../data/services.js';
 
@@ -30,11 +31,12 @@ const filters = [
 ];
 
 function WorkCard({ item }) {
+  const { t } = useLanguage();
   const content = (
     <>
-      <Photo name={item.image} alt={item.alt} />
+      <Photo name={item.image} alt={t(item.alt)} />
       <span className="cap">
-        <b>{item.title}</b>
+        <b>{t(item.title)}</b>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -49,6 +51,7 @@ function WorkCard({ item }) {
 }
 
 export default function Portfolio() {
+  const { t, rich } = useLanguage();
   const [filter, setFilter] = useState('all');
   const gallery = useRef();
   const items = portfolioItems.filter((item) => filter === 'all' || item.filters.includes(filter));
@@ -64,11 +67,11 @@ export default function Portfolio() {
       <PrinterBanner
         name="portfolio"
         sheet={portfolioSheet}
-        title={<>Our <em>Portfolio</em></>}
-        subtitle="A Showcase of Our Printing & Advertising Work"
+        title={rich('Our *Portfolio*')}
+        subtitle={t('A Showcase of Our Printing & Advertising Work')}
       />
       <div className="w" ref={gallery}>
-        <div className="pfil" role="group" aria-label="Filter work by category">
+        <div className="pfil" role="group" aria-label={t('Filter work by category')}>
           {filters.map(([key, label, icon]) => (
             <button
               type="button"
@@ -77,7 +80,7 @@ export default function Portfolio() {
               aria-pressed={key === filter}
               onClick={() => setFilter(key)}
             >
-              {icon}{label}
+              {icon}{t(label)}
             </button>
           ))}
         </div>
@@ -87,10 +90,10 @@ export default function Portfolio() {
       </div>
       <WaveBand>
         <PhotosIcon className="big" />
-        <h2>Want to See <em>More Work?</em></h2>
-        <p>Explore our complete collection of printing and advertising projects.</p>
+        <h2>{rich('Want to See *More Work?*')}</h2>
+        <p>{t('Explore our complete collection of printing and advertising projects.')}</p>
         <button type="button" className="btn" onClick={showAll}>
-          <GridIcon />View Full Portfolio →
+          <GridIcon />{t('View Full Portfolio')} →
         </button>
       </WaveBand>
     </>

@@ -6,16 +6,18 @@ import {
 } from '../../components/common/Icons.jsx';
 import PageBanner from '../../components/common/PageBanner.jsx';
 import WhatsAppButton from '../../components/common/WhatsAppButton.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import { PHONE, PHONE_LINK } from '../../data/siteData.js';
 import CartPanel from './CartPanel.jsx';
 import CustomizePanel from './CustomizePanel.jsx';
 
 export default function Quote() {
+  const { t, rich } = useLanguage();
   return (
     <>
       <PageBanner
-        title={<>Get Quote / <em>Add to Cart</em></>}
-        subtitle={<>Select a Printing Service, Customize Your Requirement<br />and Get an Instant Quote</>}
+        title={rich('Get Quote / *Add to Cart*')}
+        subtitle={rich('Select a Printing Service, Customize Your Requirement\nand Get an Instant Quote')}
         image="quote-header"
       />
       <div className="w">
@@ -26,10 +28,10 @@ export default function Quote() {
       </div>
       <section className="qband">
         <div className="w">
-          <div><TruckIcon />Fast Turnaround<br />&amp; On-Time Delivery</div>
-          <div><AwardIcon />High-Quality<br />Print Output</div>
-          <div><EditIcon />Custom Sizes<br />&amp; Materials</div>
-          <div><HeadsetIcon /><span>Need Help?<br /><a href={PHONE_LINK}>{PHONE}</a></span></div>
+          <div><TruckIcon /><span>{rich('Fast Turnaround\n& On-Time Delivery')}</span></div>
+          <div><AwardIcon /><span>{rich('High-Quality\nPrint Output')}</span></div>
+          <div><EditIcon /><span>{rich('Custom Sizes\n& Materials')}</span></div>
+          <div><HeadsetIcon /><span>{t('Need Help?')}<br /><a href={PHONE_LINK}>{PHONE}</a></span></div>
           <WhatsAppButton className="gl" style={{ background: 'var(--gr)', color: '#fff' }} />
         </div>
       </section>

@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import { parseQuantity } from '../../data/quoteData.js';
 
 // `live` reports every keystroke; otherwise the typed value is applied on blur or Enter.
 export default function QuantityField({ value, onChange, live = false, ...inputProps }) {
+  const { t } = useLanguage();
   const [draft, setDraft] = useState(null);
 
   const commit = () => {
@@ -18,7 +20,7 @@ export default function QuantityField({ value, onChange, live = false, ...inputP
 
   return (
     <div className="qty">
-      <button type="button" aria-label="Less" onClick={() => step(-1)}>−</button>
+      <button type="button" aria-label={t('Less')} onClick={() => step(-1)}>−</button>
       <input
         {...inputProps}
         inputMode="numeric"
@@ -30,7 +32,7 @@ export default function QuantityField({ value, onChange, live = false, ...inputP
         onBlur={commit}
         onKeyDown={(event) => event.key === 'Enter' && commit()}
       />
-      <button type="button" aria-label="More" onClick={() => step(1)}>+</button>
+      <button type="button" aria-label={t('More')} onClick={() => step(1)}>+</button>
     </div>
   );
 }

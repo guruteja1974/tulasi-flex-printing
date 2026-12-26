@@ -48,6 +48,8 @@ export function OrderProvider({ children }) {
       setOrder((current) => ({ ...current, selection: defaultSelection(service, item) })),
     updateSelection: (changes) =>
       setOrder((current) => ({ ...current, selection: { ...current.selection, ...changes } })),
+    addItem: (item) =>
+      setOrder((current) => ({ ...current, cart: [...current.cart, item], step: 1 })),
     addToCart: () =>
       setOrder((current) => ({ ...current, cart: [...current.cart, current.selection], step: 1 })),
     setItemQuantity: (index, quantity) =>

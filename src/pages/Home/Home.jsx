@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { CartIcon, GridIcon } from '../../components/common/Icons.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import { serviceByKey, servicePath } from '../../data/services.js';
 import HeroPicture from './HeroPicture.jsx';
 
 const tiles = ['flex', 'digital', 'vinyl', 'signs', 'wedding'].map((key) => serviceByKey[key]);
 
 export default function Home() {
+  const { t, rich } = useLanguage();
   return (
     <>
       <section className="hero">
@@ -16,12 +18,12 @@ export default function Home() {
         </svg>
         <div className="w">
           <div>
-            <h1>Your Vision,<br /><em>Our Creativity –</em><br />Bringing Ideas to Life.</h1>
+            <h1>{rich('Your Vision,\n*Our Creativity –*\nBringing Ideas to Life.')}</h1>
             <div className="uline" />
-            <p>Digital Printing, Flex Printing, Advertising Solutions, Graphic Designing &amp; More...</p>
+            <p>{t('Digital Printing, Flex Printing, Advertising Solutions, Graphic Designing & More...')}</p>
             <div className="btns">
-              <Link className="btn o" to="/quote"><CartIcon />Get Quote</Link>
-              <Link className="btn wt" to="/portfolio"><GridIcon />View Portfolio</Link>
+              <Link className="btn o" to="/quote"><CartIcon />{t('Get Quote')}</Link>
+              <Link className="btn wt" to="/portfolio"><GridIcon />{t('View Portfolio')}</Link>
             </div>
           </div>
           <HeroPicture />
@@ -31,11 +33,11 @@ export default function Home() {
         <div className="tiles">
           {tiles.map((service) => (
             <Link className="tile" key={service.key} to={servicePath(service)}>
-              <ServiceIcon service={service} /><span>{service.name}</span>
+              <ServiceIcon service={service} /><span>{t(service.name)}</span>
             </Link>
           ))}
           <Link className="tile" to="/services">
-            <GridIcon style={{ color: '#d81b60' }} /><span>All Services</span>
+            <GridIcon style={{ color: '#d81b60' }} /><span>{t('All Services')}</span>
           </Link>
         </div>
       </div>

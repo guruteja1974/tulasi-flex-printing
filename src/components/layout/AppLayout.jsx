@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { LanguageProvider } from '../../context/LanguageContext.jsx';
 import { OrderProvider } from '../../context/OrderContext.jsx';
 import { ToastProvider } from '../../context/ToastContext.jsx';
 import Header from './Header.jsx';
@@ -13,12 +14,14 @@ export default function AppLayout() {
   }, [pathname]);
 
   return (
-    <ToastProvider>
-      <OrderProvider>
-        <TopBar />
-        <Header />
-        <main><Outlet /></main>
-      </OrderProvider>
-    </ToastProvider>
+    <LanguageProvider>
+      <ToastProvider>
+        <OrderProvider>
+          <TopBar />
+          <Header />
+          <main><Outlet /></main>
+        </OrderProvider>
+      </ToastProvider>
+    </LanguageProvider>
   );
 }
