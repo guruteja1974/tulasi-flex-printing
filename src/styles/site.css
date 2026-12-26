@@ -160,6 +160,8 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.55fr) minmax(0,.7fr);gap:26px;align-items:center;padding:24px 0}
 /* The picture fades into the page on every side. */
 .story .v3{aspect-ratio:1.04;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}
+/* As tall as the picture, so that the moving sheet stays on the machine; the top and bottom are cut off evenly. */
+.story .v3>div{position:absolute;left:0;right:0;top:50%;aspect-ratio:1199/1312;transform:translateY(-50%)}
 .story h2,.wwd h2{font:700 36px var(--font)}
 .story h2 em,.wwd h2 em{color:var(--orb)}
 .story p{font-size:15.5px;color:var(--mute);margin-top:8px}
@@ -613,3 +615,9 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .box .drop,.qf .updz{border:2px dashed #7d45a8}
 .box .drop:focus-within{outline:3px solid var(--or);outline-offset:2px}
 @media(max-width:760px){.qf .qty button{height:40px}}
+/* Additional notes on both quote forms. */
+.notes textarea{display:block;width:100%;min-height:64px;padding:9px 12px;border:2px solid #7d45a8;border-radius:10px;background:#fff;color:var(--ink);font:500 16px/1.5 var(--font);resize:vertical}
+.notes textarea:hover{border-color:#4b0f73}
+.notes textarea:focus{outline:0;border-color:var(--orb);box-shadow:0 0 0 3px rgba(255,122,0,.4)}
+.box .notes{margin-top:18px}
+.box .notes label{display:block;margin-bottom:6px;font-size:15px;font-weight:500}

@@ -11,7 +11,7 @@ import {
 import PageBanner from '../../components/common/PageBanner.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
-import { pressSheet } from '../../components/printer/sheet.js';
+import { pressSheet, stickerSheet } from '../../components/printer/sheet.js';
 import LotusLights from './LotusLights.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { images } from '../../data/images.js';
@@ -42,6 +42,19 @@ function PrintingPress() {
   );
 }
 
+// The sticker machine in Our Story: the sheet of stickers feeds out of it, over and over.
+function StickerMachine() {
+  const { t } = useLanguage();
+  return (
+    <div className="v3">
+      <div>
+        <img src={images.story} alt={t('Tulasi sticker printing machine')} />
+        <PrintingSheet sheet={stickerSheet} picture="story" empty="story-empty" />
+      </div>
+    </div>
+  );
+}
+
 export default function About() {
   const { t, rich } = useLanguage();
   return (
@@ -56,7 +69,7 @@ export default function About() {
       </PageBanner>
       <div className="w">
         <div className="story">
-          <Photo name="story" alt={t('Tulasi sticker printing machine')} />
+          <StickerMachine />
           <div>
             <h2>{rich('Our *Story*')}</h2>
             <div className="uline" />

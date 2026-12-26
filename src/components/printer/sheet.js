@@ -109,6 +109,31 @@ export const pressSheet = defineSheet({
   ],
 });
 
+// The sticker machine in Our Story, whose picture is twice this size.
+export const stickerSheet = defineSheet({
+  feeds: 26,
+  hold: 2500,
+  text: [],
+  image: { width: 599.5, height: 656 },
+  region: { x: 164, y: 226, width: 322, height: 418 },
+  rows: [
+    [169, 232.5, 399, 230.5],
+    [179.5, 237, 407.5, 235],
+    [187, 246, 414, 243.5],
+    [192.5, 260, 419, 256.5],
+    [196.5, 281, 423.5, 277],
+    [199.5, 310, 426.5, 305],
+    [201, 345, 429, 338],
+    [202.5, 395, 431, 386],
+    [203, 445, 433.5, 434],
+    [204, 495, 437.5, 482],
+    [206, 540, 444.5, 525],
+    [209.5, 580, 455, 562],
+    [215, 612, 466.5, 590],
+    [222.5, 640.5, 478, 610.5],
+  ],
+});
+
 // Position in the region of a point on the sheet: u runs across it, v along it.
 export function sheetPoint({ region, rows, stops }, u, v) {
   let i = 1;
