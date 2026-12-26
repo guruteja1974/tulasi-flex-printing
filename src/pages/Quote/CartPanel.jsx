@@ -14,13 +14,14 @@ import {
   orderText,
   priceOf,
   quoteOptions,
+  sizeText,
 } from '../../data/quoteData.js';
 import { serviceByKey } from '../../data/services.js';
 import { whatsAppLink } from '../../data/siteData.js';
 
 function CartItem({ item, onQuantityChange, onRemove }) {
   const { t } = useLanguage();
-  const { sizes, materials, finishes, cartImage } = quoteOptions[item.service];
+  const { materials, finishes, cartImage } = quoteOptions[item.service];
   return (
     <div className="it">
       <Photo name={cartImage ?? serviceByKey[item.service].image} />
@@ -28,7 +29,7 @@ function CartItem({ item, onQuantityChange, onRemove }) {
         <b>{t(itemName(item))}</b>
         <small>
           {t(serviceByKey[item.service].title)}
-          <br />{t('Size')}: {t(sizes[item.size][0])} | {t('Material')}: {t(materials[item.material][0])}
+          <br />{t('Size')}: {sizeText(item, t)} | {t('Material')}: {t(materials[item.material][0])}
           <br />{t('Finishing')}: {t(finishes[item.finish][0])}
         </small>
       </div>

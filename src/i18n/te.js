@@ -300,6 +300,15 @@ export default {
 
   // Sizes
   'Custom Size': 'కస్టమ్ సైజు',
+  Width: 'వెడల్పు',
+  Height: 'ఎత్తు',
+  Unit: 'కొలత',
+  'Feet (ft)': 'అడుగులు (ft)',
+  'Inches (in)': 'అంగుళాలు (in)',
+  'Enter a number from {min} to {max}.': '{min} నుండి {max} లోపు సంఖ్య ఇవ్వండి.',
+  'Area: {area} sq ft': 'విస్తీర్ణం: {area} చదరపు అడుగులు',
+  'Enter the width and height to see the price.': 'ధర చూడడానికి వెడల్పు, ఎత్తు ఇవ్వండి.',
+  'Enter the width and height': 'వెడల్పు, ఎత్తు ఇవ్వండి',
   'To be discussed': 'మాట్లాడి నిర్ణయిద్దాం',
   '3.5 × 2 in (Card)': '3.5 × 2 in (కార్డు)',
   'Square 6 × 6 in': 'చతురస్రం 6 × 6 in',

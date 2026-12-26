@@ -31,7 +31,7 @@ export const serviceDetails = {
     faqs: [
       [['What is the lifespan of flex printing?', 'ఫ్లెక్స్ ప్రింట్ ఎంత కాలం నిలుస్తుంది?'], ['It depends on the flex, the ink and how much sun and rain it gets. Star flex lasts longer outdoors than normal flex. Tell us how long you need it and we will suggest the right one.', 'ఇది ఫ్లెక్స్ రకం, ఇంక్, ఎండ, వానపై ఆధారపడి ఉంటుంది. బయట సాధారణ ఫ్లెక్స్ కంటే స్టార్ ఫ్లెక్స్ ఎక్కువ కాలం నిలుస్తుంది. ఎంత కాలం కావాలో చెప్పండి, సరైనది సూచిస్తాము.']],
       [['Which material is best for outdoor use?', 'బయట వాడటానికి ఏ మెటీరియల్ మంచిది?'], ['Star flex suits most outdoor boards. Choose backlit flex for boards with lights inside, and mesh flex for windy places.', 'చాలా బయటి బోర్డులకు స్టార్ ఫ్లెక్స్ సరిపోతుంది. లోపల లైట్లు ఉండే బోర్డులకు బ్యాక్‌లిట్ ఫ్లెక్స్, గాలి ఎక్కువగా ఉండే చోట మెష్ ఫ్లెక్స్ ఎంచుకోండి.']],
-      [['Can you print in custom sizes?', 'మాకు కావలసిన సైజులో ప్రింట్ చేస్తారా?'], ['Yes. Choose Custom Size in the quote form and send us the width and height on WhatsApp.', 'అవును. కోట్ ఫారంలో కస్టమ్ సైజు ఎంచుకుని, వెడల్పు, ఎత్తు వాట్సాప్‌లో పంపండి.']],
+      [['Can you print in custom sizes?', 'మాకు కావలసిన సైజులో ప్రింట్ చేస్తారా?'], ['Yes. Choose Custom Size in the quote form and enter the width and height in feet or inches.', 'అవును. కోట్ ఫారంలో కస్టమ్ సైజు ఎంచుకుని, వెడల్పు, ఎత్తు అడుగుల్లో లేదా అంగుళాల్లో ఇవ్వండి.']],
       [['Do you provide installation support?', 'ఇన్‌స్టాలేషన్ సహాయం చేస్తారా?'], ['Yes, we can make the frame and fix the banner or hoarding. Tell us the place and height so we can quote for it.', 'అవును, ఫ్రేమ్ తయారు చేసి బ్యానర్ లేదా హోర్డింగ్ బిగిస్తాము. స్థలం, ఎత్తు చెబితే ధర చెబుతాము.']],
     ],
   },

@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import { CartIcon, DocumentIcon, EditIcon } from '../../components/common/Icons.jsx';
+import CustomSizeFields from '../../components/common/CustomSizeFields.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
-import { hasRate, priceOf, quoteOptions } from '../../data/quoteData.js';
+import {
+  hasRate,
+  isCustomSize,
+  isPricedByArea,
+  isSizeMissing,
+  priceOf,
+  quoteOptions,
+} from '../../data/quoteData.js';
 import { serviceByKey, services } from '../../data/services.js';
 
 function OptionSelect({ id, label, options, value, onChange }) {
@@ -26,6 +34,13 @@ export default function CustomizePanel() {
   const { selection, step, selectService, updateSelection, addToCart } = useOrder();
   const showToast = useToast();
   const [fileName, setFileName] = useState('');
+  const [showSizeErrors, setShowSizeErrors] = useState(false);
+  const sizeMissing = isSizeMissing(selection);
+  const waitsForSize = sizeMissing && isPricedByArea(selection);
+  const chooseService = (service, item) => {
+    setShowSizeErrors(false);
+    selectService(service, item);
+  };
   const current = serviceByKey[selection.service];
   const rated = hasRate(selection);
   const { sizes, materials, finishes, preview } = quoteOptions[selection.service];
@@ -50,7 +65,7 @@ export default function CustomizePanel() {
                 key={service.key}
                 className={service.key === selection.service ? 'on' : ''}
                 aria-pressed={service.key === selection.service}
-                onClick={() => selectService(service.key)}
+                onClick={() => chooseService(service.key)}
               >
                 <ServiceIcon service={service} /><span>{t(service.name)}</span>
               </button>
@@ -62,7 +77,7 @@ export default function CustomizePanel() {
               label={t('{name}: which one?', { name: t(current.title) })}
               options={current.items.map((name) => [name])}
               value={selection.item ?? 0}
-              onChange={(item) => selectService(selection.service, item)}
+              onChange={(item) => chooseService(selection.service, item)}
             />
           </div>
         </div>
@@ -78,8 +93,19 @@ export default function CustomizePanel() {
           label={t('Size (W × H)')}
           options={sizes}
           value={selection.size}
-          onChange={(size) => updateSelection({ size })}
+          onChange={(size) => {
+            setShowSizeErrors(false);
+            updateSelection({ size });
+          }}
         />
+        {isCustomSize(selection) && (
+          <CustomSizeFields
+            id="quote"
+            selection={selection}
+            onChange={updateSelection}
+            showErrors={showSizeErrors}
+          />
+        )}
         <OptionSelect
           id="quote-material"
           label={t('Material')}
@@ -105,7 +131,7 @@ export default function CustomizePanel() {
           value={selection.finish}
           onChange={(finish) => updateSelection({ finish })}
         />
-        {!rated && (
+        {!rated && !waitsForSize && (
           <p className="hint ask">{t('The shop will confirm the price for this choice.')}</p>
         )}
       </div>
@@ -146,11 +172,18 @@ export default function CustomizePanel() {
         type="button"
         className="btn o add"
         onClick={() => {
+          if (sizeMissing) {
+            setShowSizeErrors(true);
+            showToast(t('Enter the width and height'));
+            document.getElementById('quote-width').focus();
+            return;
+          }
+          setShowSizeErrors(false);
           addToCart();
           showToast(t('Added to cart'));
         }}
       >
-        <CartIcon />{t('Add to Cart')} · <span>{priceOf(selection) ?? t('On request')}</span>
+        <CartIcon />{t('Add to Cart')} · <span>{priceOf(selection) ?? (waitsForSize ? '₹ –' : t('On request'))}</span>
       </button>
     </div>
   );

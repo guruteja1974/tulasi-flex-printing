@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { defaultSelection, isValidItem } from '../data/quoteData.js';
+import { defaultSelection, isValidItem, toCartItem } from '../data/quoteData.js';
 
 const STORAGE_KEY = 'tulasi-order';
 
@@ -49,9 +49,9 @@ export function OrderProvider({ children }) {
     updateSelection: (changes) =>
       setOrder((current) => ({ ...current, selection: { ...current.selection, ...changes } })),
     addItem: (item) =>
-      setOrder((current) => ({ ...current, cart: [...current.cart, item], step: 1 })),
+      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(item)], step: 1 })),
     addToCart: () =>
-      setOrder((current) => ({ ...current, cart: [...current.cart, current.selection], step: 1 })),
+      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(current.selection)], step: 1 })),
     setItemQuantity: (index, quantity) =>
       setOrder((current) => ({
         ...current,

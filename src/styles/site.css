@@ -547,3 +547,17 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 @media(min-width:1001px) and (max-width:1200px){.subsel select,.pd select{font-size:14px;padding-left:6px;padding-right:0}}
 /* Material and finishing names wrap between words, not inside them. */
 @media(min-width:1121px){:not(.big)>.opts .sw{flex-wrap:wrap;justify-content:center}:not(.big)>.opts .sw>div{flex:1 1 88px;max-width:calc(50% - 4px)}}
+/* Custom size: width, height and unit under the size box. */
+.csz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:12px;border:1px solid #e3d8ee;border-radius:12px;background:var(--soft)}
+.csz>div:nth-child(3),.csz .note-line{grid-column:1/-1}
+.csz input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:16px var(--font);background:var(--card);color:var(--ink)}
+.csz input[aria-invalid=true]{border-color:#c62828;box-shadow:0 0 0 1px #c62828}
+.csz label i{color:#c62828;font-style:normal}
+.csz .note-line{margin:0;font-size:14px;line-height:1.45;color:#3d0a5e;font-weight:500}
+.csz .note-line:empty{display:none}
+.csz .note-line.bad{color:#b71c1c}
+.pd{grid-auto-flow:row dense}
+.pd .csz{grid-column:1/-1}
+@media(min-width:561px){.pd .csz{grid-template-columns:repeat(3,minmax(0,1fr))}.pd .csz>div:nth-child(3){grid-column:auto}}
+.flds .csz input{min-height:38px;border-radius:8px;padding:5px 8px;font-size:15px}
+@media(max-width:760px){.flds .csz input{min-height:44px;font-size:16px}}
