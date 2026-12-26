@@ -29,9 +29,9 @@ function OptionSelect({ id, label, options, value, onChange }) {
   );
 }
 
-export default function CustomizePanel() {
+export default function CustomizePanel({ onReview }) {
   const { t } = useLanguage();
-  const { selection, step, selectService, updateSelection, addToCart } = useOrder();
+  const { cart, selection, selectService, updateSelection, addToCart } = useOrder();
   const showToast = useToast();
   const [fileName, setFileName] = useState('');
   const [showSizeErrors, setShowSizeErrors] = useState(false);
@@ -46,15 +46,7 @@ export default function CustomizePanel() {
   const { sizes, materials, finishes, preview } = quoteOptions[selection.service];
 
   return (
-    <div className="box">
-      <div className="bh">
-        <h2><CartIcon />{t('Customize Your Print')}</h2>
-        <div className="steps">
-          {['Customize', 'Review', 'Checkout'].map((label, index) => (
-            <span className={step === index + 1 ? 'on' : ''} key={label}><b>{index + 1}</b>{t(label)}</span>
-          ))}
-        </div>
-      </div>
+    <>
       <div className="q1">
         <div>
           <div className="lbl"><DocumentIcon />1. {t('Select Service')}</div>
@@ -185,6 +177,9 @@ export default function CustomizePanel() {
       >
         <CartIcon />{t('Add to Cart')} · <span>{priceOf(selection) ?? (waitsForSize ? '₹ –' : t('On request'))}</span>
       </button>
-    </div>
+      {cart.length > 0 && (
+        <button type="button" className="btn bk next" onClick={onReview}>{t('Continue to Review')}</button>
+      )}
+    </>
   );
 }

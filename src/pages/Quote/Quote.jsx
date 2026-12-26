@@ -1,5 +1,7 @@
+import { useRef, useState } from 'react';
 import {
   AwardIcon,
+  CartIcon,
   EditIcon,
   HeadsetIcon,
   TruckIcon,
@@ -10,9 +12,22 @@ import { useLanguage } from '../../context/LanguageContext.jsx';
 import { PHONE, PHONE_LINK } from '../../data/siteData.js';
 import CartPanel from './CartPanel.jsx';
 import CustomizePanel from './CustomizePanel.jsx';
+import { CheckoutStep, ReviewStep } from './OrderSteps.jsx';
+
+const steps = ['Customize', 'Review', 'Checkout'];
 
 export default function Quote() {
   const { t, rich } = useLanguage();
+  // Every visit starts at the first step; the cart itself is remembered.
+  const [step, setStep] = useState(1);
+  const box = useRef();
+
+  const goTo = (next) => {
+    setStep(next);
+    // The buttons can be far below the start of the next step.
+    if (box.current.getBoundingClientRect().top < 0) box.current.scrollIntoView({ block: 'start' });
+  };
+
   return (
     <>
       <PageBanner
@@ -22,9 +37,30 @@ export default function Quote() {
         className="qh"
       />
       <div className="w">
-        <div className="qt">
-          <CustomizePanel />
-          <CartPanel />
+        <div className={step === 1 ? 'qt' : 'qt solo'}>
+          <div className="box" ref={box}>
+            <div className="bh">
+              <h2><CartIcon />{t('Customize Your Print')}</h2>
+              <nav className="steps" aria-label={t('Order steps')}>
+                {steps.map((label, index) => (
+                  <button
+                    type="button"
+                    key={label}
+                    className={step === index + 1 ? 'on' : undefined}
+                    aria-current={step === index + 1 ? 'step' : undefined}
+                    onClick={() => goTo(index + 1)}
+                  >
+                    <b>{index + 1}</b>{t(label)}
+                  </button>
+                ))}
+              </nav>
+            </div>
+            {/* Only hidden in the other steps, so that a half-filled form is kept. */}
+            <div hidden={step !== 1}><CustomizePanel onReview={() => goTo(2)} /></div>
+            {step === 2 && <ReviewStep onStep={goTo} />}
+            {step === 3 && <CheckoutStep onStep={goTo} />}
+          </div>
+          {step === 1 && <CartPanel onCheckout={() => goTo(2)} />}
         </div>
       </div>
       <section className="qband">

@@ -14,7 +14,6 @@ h1,h2,h3,p{margin:0}
 .v3 img{display:block;width:100%;height:100%;object-fit:cover}
 .v3.fit img,.pb .v3 img{object-fit:contain}
 .wc .v3 img{object-fit:contain}
-.note{background:#fff4d6;color:#6b4a00;font-size:14px;text-align:center;padding:4px 12px}
 /* top bar */
 .top{background:var(--pu2);color:#fff;font-size:15px}
 .top .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;min-height:40px}
@@ -100,9 +99,10 @@ nav.main .on{background:var(--pu);color:#fff;box-shadow:0 0 0 2px var(--ye) inse
 .bh h2{font:700 25px var(--font);display:flex;gap:12px;align-items:center;margin-right:auto}
 .bh h2 svg{width:32px;height:32px;color:var(--or)}
 .steps{display:flex;gap:8px}
-.steps span{padding:6px 14px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:500}
-.steps span b{margin-right:8px}
-.steps span.on{background:var(--pu);color:#fff}
+.steps button{min-height:44px;padding:6px 14px;border:1.5px solid #dccbea;border-radius:999px;background:var(--soft);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer}
+.steps button:hover{border-color:var(--pu)}
+.steps button b{margin-right:8px}
+.steps button.on{background:var(--pu);border-color:var(--pu);color:#fff}
 .q1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px}
 .lbl{font:600 17px var(--font);display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .lbl svg{width:22px;height:22px}
@@ -158,7 +158,8 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 @media(max-width:1000px){.qt{grid-template-columns:1fr}.qband .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* about */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.55fr) minmax(0,.7fr);gap:26px;align-items:center;padding:24px 0}
-.story .v3{aspect-ratio:2.25;border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+/* The picture fades into the page on every side. */
+.story .v3{aspect-ratio:1.04;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}
 .story h2,.wwd h2{font:700 36px var(--font)}
 .story h2 em,.wwd h2 em{color:var(--orb)}
 .story p{font-size:15.5px;color:var(--mute);margin-top:8px}
@@ -561,3 +562,54 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 @media(min-width:561px){.pd .csz{grid-template-columns:repeat(3,minmax(0,1fr))}.pd .csz>div:nth-child(3){grid-column:auto}}
 .flds .csz input{min-height:38px;border-radius:8px;padding:5px 8px;font-size:15px}
 @media(max-width:760px){.flds .csz input{min-height:44px;font-size:16px}}
+/* Business Flow: the design is sketched on the screen, and the van drives through its card. */
+.fs .pic>div{position:relative;width:88%;max-width:216px;margin:0 auto}
+.fs .pic img{width:100%;max-width:none}
+.step-play{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fs .drive{margin:0 -10px;padding:0 10px;overflow:hidden}
+.fs .drive>div{animation:van-drive 8s linear -2.4s infinite;will-change:transform}
+.fs .drive img{animation:van-bob .5s ease-in-out infinite alternate}
+.step-play .wheel{animation:wheel-turn .9s linear infinite}
+@keyframes van-drive{0%{transform:translateX(-190%);animation-timing-function:cubic-bezier(.15,.6,.4,1)}26%{transform:translateX(-2%)}74%{transform:translateX(3%);animation-timing-function:cubic-bezier(.6,0,.85,.4)}100%{transform:translateX(190%)}}
+@keyframes van-bob{to{transform:translateY(-.6%)}}
+@keyframes wheel-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.step-play{display:none}.fs .drive>div,.fs .drive img{animation:none}}
+/* Home: the categories stand on a bright band that carries on from the golden wave above it. */
+.tband{margin-top:-1px;background:radial-gradient(60% 90% at 12% 100%,rgba(224,33,138,.75),transparent),radial-gradient(55% 90% at 90% 100%,rgba(106,31,160,.9),transparent),linear-gradient(#ffb300,#ff8a00 38%,#f0466a 78%,#c2188f)}
+.tband .tiles{padding:26px max(16px,3vw) 44px}
+.tband .tile{position:relative;overflow:hidden;border:2px solid #fff;color:#2d0a52;box-shadow:0 14px 28px -10px rgba(60,0,80,.55);transition:transform .2s,box-shadow .2s}
+.tband .tile::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--c)}
+.tband .tile svg{width:76px;height:76px;padding:13px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.tband .tile:is(:hover,:focus-visible){transform:translateY(-5px);box-shadow:0 20px 34px -10px rgba(60,0,80,.65)}
+@media(max-width:520px){.tband .tiles{gap:14px}}
+@media(prefers-reduced-motion:reduce){.tband .tile{transition:none}.tband .tile:is(:hover,:focus-visible){transform:none}}
+/* Get Quote: the Review and Checkout steps, which take the place of the form and the cart. */
+.qt>.box{scroll-margin-top:100px}
+.qt.solo{grid-template-columns:minmax(0,900px);justify-content:center}
+.btn.bk{border:2px solid var(--pu);background:var(--card);color:var(--pu)}
+.btn.bk.next{margin:16px 0 0 12px}
+.btn.send{background:var(--gr);color:#fff}
+.ostep h3{font:700 22px/1.3 var(--font);color:var(--pu)}
+.ostep>p:not(.smp){margin-top:4px;color:var(--mute);font-size:16px}
+.ostep .items{padding:16px 0}
+.ostep .sum{margin:0}
+.ostep .smp{padding:10px 0 0}
+.nx{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin-top:18px}
+.nx .btn{justify-content:center;text-align:center}
+.olist{list-style:none;margin:14px 0;padding:0}
+.olist li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.olist small{display:block;font-size:14px;color:var(--mute)}
+.olist li>b{flex:none;max-width:45%;text-align:right}
+.nocart{display:grid;justify-items:center;gap:14px;padding:44px 16px;text-align:center;font-size:18px}
+.nocart>svg{width:64px;height:64px;padding:14px;border-radius:50%;background:#fff4e8;color:var(--orb)}
+@media(max-width:560px){.steps{width:100%;gap:6px}.steps button{flex:1 1 auto;padding:6px 8px;font-size:14px}.steps button b{margin-right:5px}.nx .btn{width:100%}.btn.bk.next{margin:12px 0 0;width:100%;justify-content:center}}
+/* Form fields on Get Quote and the service pages: a clear purple edge, and an orange ring in use. */
+.box select,.box .qty,.box .csz input,.qf select,.qf .qty,.qf .csz input{border:2px solid #7d45a8}
+.box .qty button{height:40px}.qf .qty button{height:34px}.it .qty button{height:32px}
+.box :is(select,.qty,.csz input):hover,.qf :is(select,.qty,.csz input):hover{border-color:#4b0f73}
+.box :is(select,.csz input):focus,.qf :is(select,.csz input):focus,:is(.box,.qf) .qty:focus-within{outline:0;border-color:var(--orb);box-shadow:0 0 0 3px rgba(255,122,0,.4)}
+.qty input:focus{outline:0}
+.box .csz input[aria-invalid=true],.qf .csz input[aria-invalid=true]{border-color:#c62828}
+.box .drop,.qf .updz{border:2px dashed #7d45a8}
+.box .drop:focus-within{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:760px){.qf .qty button{height:40px}}

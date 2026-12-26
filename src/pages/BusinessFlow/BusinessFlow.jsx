@@ -15,6 +15,13 @@ import PrinterBanner from '../../components/printer/PrinterBanner.jsx';
 import { flowSheet } from '../../components/printer/sheet.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { images } from '../../data/images.js';
+import { DesignSketch, VanWheels } from './StepAnimations.jsx';
+
+// Steps whose picture moves: [class, the parts laid over it].
+const moving = {
+  'flow-design': ['sketch', <DesignSketch key="sketch" />],
+  'flow-delivery': ['drive', <VanWheels key="wheels" />],
+};
 
 const steps = [
   ['Enquiry & Requirement', 'Share your printing needs, ideas, size, quantity and material preferences.', 'flow-enquiry', '#fcedf9'],
@@ -44,7 +51,12 @@ export default function BusinessFlow() {
           {steps.map(([title, text, image, background], index) => (
             <li key={title} style={{ background }}>
               <span className="no">{t('Step')} 0{index + 1}</span>
-              <img src={images[image]} alt="" width="216" height="129" />
+              <div className={moving[image] ? `pic ${moving[image][0]}` : 'pic'}>
+                <div>
+                  <img src={images[image]} alt="" width="216" height="129" />
+                  {moving[image]?.[1]}
+                </div>
+              </div>
               <h3>{t(title)}</h3>
               <p>{t(text)}</p>
               {index < steps.length - 1 && (

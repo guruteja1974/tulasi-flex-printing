@@ -28,7 +28,7 @@ export const services = [
     title: 'Vinyl & Sticker Printing',
     name: 'Vinyl & Sticker',
     text: 'Stickers for logos, vehicles, walls and glass, plus wallpaper.',
-    image: 'pf-stickers',
+    image: 'srv-vinyl',
     color: '#1a8a3e',
     background: '#e3f6e8',
     items: [

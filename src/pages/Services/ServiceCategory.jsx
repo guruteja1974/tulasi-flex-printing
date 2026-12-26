@@ -20,7 +20,7 @@ function DetailBanner({ service, details }) {
         <path d="M0 106C40 116 70 152 112 160H0z" fill="#b3128f" />
       </svg>
       <div className="art">
-        <img src={images.hoarding} alt="" width="1160" height="752" />
+        <img src={images[details.banner ?? 'hoarding']} alt="" width="1160" height="752" />
       </div>
       <div className="in">
         <div className="tx">

@@ -6,6 +6,7 @@
 //   features: [icon name in DetailIcons.jsx, label]
 //   photos: the pictures of the sub-services, in the order of `items` in services.js
 //   materials, finishes: [picture, label]
+//   banner: the picture beside the page title, when it is not the hoarding
 //   work: [picture, description]
 //   faqs: [question, answer]
 const pictures = (key, count, photos = {}) =>
@@ -47,7 +48,8 @@ export const serviceDetails = {
     materials: [['mt-vinyl', 'Vinyl'], ['mt-clear', 'Transparent Vinyl'], ['mt-white', 'Frosted Film'], ['mt-reflective', 'Reflective Vinyl']],
     sizes: ['3 × 3 in', '1 sq ft', '2 ft × 1 ft', '3 ft × 2 ft', '4 ft × 3 ft', '8 ft × 4 ft'],
     finishes: [['fn-gloss', 'Gloss Lamination'], ['fn-matte', 'Matte Lamination'], ['fn-diecut', 'Die Cutting']],
-    work: [['pf-stickers', 'Roll of printed Tulasi stickers'], ['pf-vehicle', 'White van with Tulasi branding'], ['srv-vinyl', 'Printed vinyl roll'], ['sub-vinyl-3', 'Logo Stickers'], ['sub-vinyl-6', 'Glass Stickers']],
+    banner: 'srv-vinyl',
+    work: [['srv-vinyl', 'Tulasi sticker printing machine'], ['pf-stickers', 'Roll of printed Tulasi stickers'], ['pf-vehicle', 'White van with Tulasi branding'], ['work-vinyl-roll', 'Printed vinyl roll'], ['sub-vinyl-3', 'Logo Stickers'], ['sub-vinyl-6', 'Glass Stickers']],
     faqs: [
       [['Are the stickers waterproof?', 'స్టిక్కర్లు నీటిని తట్టుకుంటాయా?'], ['Vinyl itself is water-resistant. For outdoor use we suggest lamination, which protects the print from rain and rubbing.', 'వినైల్ నీటిని తట్టుకుంటుంది. బయట వాడటానికి లామినేషన్ మంచిది; అది వాన, రాపిడి నుండి ప్రింట్‌ను కాపాడుతుంది.']],
       [['Can you cut stickers to a special shape?', 'ప్రత్యేక ఆకారంలో స్టిక్కర్లు కట్ చేస్తారా?'], ['Yes. Choose Die Cutting and we cut around your logo or design.', 'అవును. డై కటింగ్ ఎంచుకోండి; మీ లోగో లేదా డిజైన్ ఆకారంలో కట్ చేస్తాము.']],

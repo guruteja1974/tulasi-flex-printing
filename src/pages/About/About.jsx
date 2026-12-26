@@ -56,7 +56,7 @@ export default function About() {
       </PageBanner>
       <div className="w">
         <div className="story">
-          <Photo name="story" alt="Wide-format printer printing a landscape" />
+          <Photo name="story" alt={t('Tulasi sticker printing machine')} />
           <div>
             <h2>{rich('Our *Story*')}</h2>
             <div className="uline" />

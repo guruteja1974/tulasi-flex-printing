@@ -8,10 +8,6 @@ export const whatsAppLink = (message) =>
   `https://wa.me/${phoneDigits}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 
 // PLACEHOLDERS: sample email addresses from the approved design.
-// Once these and the prices are real, remove the preview note (PREVIEW_NOTE)
-// that is shown at the top of every page.
+// The prices in quoteData.js are samples too.
 export const EMAIL_INFO = 'info@tulasiprints.com';
 export const EMAIL_ORDERS = 'orders@tulasiprints.com';
-
-export const PREVIEW_NOTE =
-  'Design preview: the emails, prices and sizes are sample values from the design.';

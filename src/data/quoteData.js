@@ -75,8 +75,8 @@ export const quoteOptions = {
     materials: [['Vinyl', 35], ...ask('Transparent Vinyl', 'Frosted Film', 'Reflective Vinyl', 'Wallpaper Media')],
     finishes: [['None', 0], ...ask('Gloss Lamination', 'Matte Lamination', 'Die Cutting')],
     defaults: { 1: { material: 1 }, 5: { material: 2 }, 6: { size: 5, material: 4 } },
-    preview: 'pf-stickers',
-    cartImage: 'pf-stickers',
+    preview: 'srv-vinyl',
+    cartImage: 'srv-vinyl',
   },
   display: {
     perSqFt: true,

@@ -2,7 +2,6 @@
 // *stars* mark highlighted words, \n a line break and {name} a value filled in by the page.
 export default {
   // Header and top bar
-  'Design preview: the emails, prices and sizes are sample values from the design.': 'డిజైన్ ప్రివ్యూ: ఈమెయిల్‌లు, ధరలు, సైజులు నమూనా మాత్రమే.',
   'Jaggayyapeta, NTR District, Andhra Pradesh': 'జగ్గయ్యపేట, ఎన్టీఆర్ జిల్లా, ఆంధ్రప్రదేశ్',
   'Follow Us:': 'మమ్మల్ని ఫాలో అవ్వండి:',
   '30+ Years of\nIndustry Experience': '30+ సంవత్సరాల\nఅనుభవం',
@@ -391,7 +390,15 @@ export default {
   'Proceed to Checkout': 'చెకౌట్‌కు వెళ్లండి',
   'Request a Custom Quote': 'ప్రత్యేక కోట్ అడగండి',
   'Add an item first': 'ముందుగా ఒక వస్తువు చేర్చండి',
-  'Review: check the items above, then press Proceed to Checkout again.': 'పరిశీలన: పై వస్తువులు సరిచూసి, మళ్లీ చెకౌట్‌కు వెళ్లండి నొక్కండి.',
+  'Order steps': 'ఆర్డర్ దశలు',
+  'Continue to Review': 'పరిశీలనకు వెళ్లండి',
+  'Review Your Order': 'మీ ఆర్డర్ సరిచూడండి',
+  'Check the items, sizes and quantities, then continue to checkout.': 'వస్తువులు, సైజులు, సంఖ్య సరిచూసి, చెకౌట్‌కు వెళ్లండి.',
+  'Add More Items': 'మరిన్ని చేర్చండి',
+  'Continue to Checkout': 'చెకౌట్‌కు వెళ్లండి',
+  'Send Your Order': 'మీ ఆర్డర్ పంపండి',
+  'Back to Review': 'పరిశీలనకు తిరిగి',
+  'Choose a Service': 'సేవ ఎంచుకోండి',
   "Online payment isn't set up in this preview. Send the order to the shop on WhatsApp, or copy it.": 'ఈ ప్రివ్యూలో ఆన్‌లైన్ చెల్లింపు లేదు. ఆర్డర్‌ను వాట్సాప్‌లో షాపుకు పంపండి లేదా కాపీ చేయండి.',
   'Order copied': 'ఆర్డర్ కాపీ అయింది',
   'Copy is blocked here': 'ఇక్కడ కాపీ చేయడం కుదరదు',
@@ -491,6 +498,7 @@ export default {
   'Tulasi visiting cards': 'తులసి విజిటింగ్ కార్డులు',
   'Roll of printed Tulasi stickers': 'తులసి స్టిక్కర్ల రోల్',
   'Printed vinyl roll': 'ప్రింటెడ్ వినైల్ రోల్',
+  'Tulasi sticker printing machine': 'తులసి స్టిక్కర్ ప్రింటింగ్ మెషిన్',
   'Product Launch standee in a lobby': 'ప్రొడక్ట్ లాంచ్ స్టాండీ',
   'Event Expo standees': 'ఈవెంట్ ఎక్స్‌పో స్టాండీలు',
   'White van with Tulasi branding': 'తులసి బ్రాండింగ్ ఉన్న తెల్ల వ్యాన్',

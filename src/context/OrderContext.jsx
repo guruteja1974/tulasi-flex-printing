@@ -10,7 +10,6 @@ const initialOrder = {
     { service: 'wedding', item: 0, size: 0, material: 0, finish: 0, quantity: 100 },
   ],
   selection: { service: 'flex', item: 0, size: 2, material: 0, finish: 0, quantity: 1 },
-  step: 1,
 };
 
 function loadOrder() {
@@ -20,7 +19,6 @@ function loadOrder() {
       return {
         cart: saved.cart.filter(isValidItem),
         selection: isValidItem(saved.selection) ? saved.selection : initialOrder.selection,
-        step: [1, 2, 3].includes(saved.step) ? saved.step : 1,
       };
     }
   } catch {
@@ -49,9 +47,9 @@ export function OrderProvider({ children }) {
     updateSelection: (changes) =>
       setOrder((current) => ({ ...current, selection: { ...current.selection, ...changes } })),
     addItem: (item) =>
-      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(item)], step: 1 })),
+      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(item)] })),
     addToCart: () =>
-      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(current.selection)], step: 1 })),
+      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(current.selection)] })),
     setItemQuantity: (index, quantity) =>
       setOrder((current) => ({
         ...current,
@@ -60,7 +58,6 @@ export function OrderProvider({ children }) {
     removeItem: (index) =>
       setOrder((current) => ({ ...current, cart: current.cart.filter((_, i) => i !== index) })),
     clearCart: () => setOrder((current) => ({ ...current, cart: [] })),
-    setStep: (step) => setOrder((current) => ({ ...current, step })),
   };
 
   return <OrderContext value={value}>{children}</OrderContext>;

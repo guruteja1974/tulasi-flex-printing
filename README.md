@@ -34,9 +34,10 @@ Then open the address Vite prints, normally <http://localhost:5173/>.
 - Emails: `src/data/siteData.js` (the phone and WhatsApp number there is real)
 - Prices, sizes and materials: `src/data/quoteData.js`
 
-The note at the top of every page says these are sample values. Remove
-`PREVIEW_NOTE` once they are real. The site has no backend: the cart is kept in
-the visitor's browser, and no order, file or payment is sent anywhere.
+The Get Quote page says the prices are samples (`PriceNote` in
+`src/pages/Quote/CartParts.jsx`). Remove that line once they
+are real. The site has no backend: the cart is kept in the visitor's browser,
+and no order, file or payment is sent anywhere.
 
 ## Code layout
 

@@ -29,15 +29,15 @@ export default function Home() {
           <HeroPicture />
         </div>
       </section>
-      <div className="w">
-        <div className="tiles">
+      <div className="tband">
+        <div className="w tiles">
           {tiles.map((service) => (
-            <Link className="tile" key={service.key} to={servicePath(service)}>
+            <Link className="tile" key={service.key} to={servicePath(service)} style={{ '--c': service.color }}>
               <ServiceIcon service={service} /><span>{t(service.name)}</span>
             </Link>
           ))}
-          <Link className="tile" to="/services">
-            <GridIcon style={{ color: '#d81b60' }} /><span>{t('All Services')}</span>
+          <Link className="tile" to="/services" style={{ '--c': '#d81b60' }}>
+            <GridIcon style={{ color: '#d81b60' }} aria-hidden="true" /><span>{t('All Services')}</span>
           </Link>
         </div>
       </div>
