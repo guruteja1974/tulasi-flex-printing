@@ -14,6 +14,7 @@ import {
   quoteOptions,
   sizeText,
 } from '../../data/quoteData.js';
+import { CHARGE_GST, GST_PERCENT } from '../../data/rates.js';
 import { serviceByKey } from '../../data/services.js';
 
 function CartItem({ item, onQuantityChange, onRemove }) {
@@ -58,8 +59,12 @@ export function PriceSummary() {
       <h4>
         <span style={{ color: 'var(--ye)' }}><StarIcon width="20" height="20" /></span>{t('Price Summary')}
       </h4>
-      <div className="s"><span>{t('Items Total')}</span><b>{formatRupees(total)}</b></div>
-      <div className="s"><span>GST (18%)</span><b>{formatRupees(total * GST_RATE)}</b></div>
+      {CHARGE_GST && (
+        <>
+          <div className="s"><span>{t('Items Total')}</span><b>{formatRupees(total)}</b></div>
+          <div className="s"><span>GST ({GST_PERCENT}%)</span><b>{formatRupees(total * GST_RATE)}</b></div>
+        </>
+      )}
       <div className="s tot">
         <span>{t('Total Amount')}</span><span>{formatRupees(total * (1 + GST_RATE))}</span>
       </div>

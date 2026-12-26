@@ -1,5 +1,9 @@
 // THE SHOP'S RATES. Change the numbers here and every price on the site follows.
-// Jaggayyapeta Flex Printers Association rates, from 01-03-2025. All amounts are in rupees, before GST.
+// Jaggayyapeta Flex Printers Association rates, from 01-03-2025. All amounts are in rupees.
+
+// GST: write true to add it to the totals and show it everywhere, or false to leave it out.
+export const CHARGE_GST = false;
+export const GST_PERCENT = 18;
 
 // Price of one print by its size in feet: 'width x height': [Normal Flex, Star Flex].
 // A size also counts the other way round: 2 x 3 costs the same as 3 x 2.

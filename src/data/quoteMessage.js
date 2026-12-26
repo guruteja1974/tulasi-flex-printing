@@ -1,5 +1,5 @@
 import { GST_RATE, cartTotal, formatRupees, hasRate, itemName, itemPrice, piecePrice, quoteOptions, sizeText } from './quoteData.js';
-import { DESIGN_MINIMUM } from './rates.js';
+import { CHARGE_GST, DESIGN_MINIMUM, GST_PERCENT } from './rates.js';
 import { serviceDetails } from './serviceDetails.js';
 import { serviceByKey } from './services.js';
 
@@ -15,6 +15,10 @@ const clean = (text) =>
     .trim();
 
 const perPiece = (item, t) => t('{price} per piece', { price: formatRupees(piecePrice(item)) });
+
+// Says whether a price has GST in it; nothing while GST is switched off.
+const gstWords = (t, included) =>
+  CHARGE_GST && (included ? t('including {percent}% GST', { percent: GST_PERCENT }) : t('before GST'));
 
 function itemRows(item, t) {
   const { materials, finishes } = quoteOptions[item.service];
@@ -35,7 +39,7 @@ function totalParts(items, t, withGst) {
   if (!priced.length) return { amount: t('To be discussed'), details: '', extra: [] };
   return {
     amount: `${formatRupees(cartTotal(priced) * (withGst ? 1 + GST_RATE : 1))}/-`,
-    details: [items.length === 1 && perPiece(items[0], t), t(withGst ? 'including 18% GST' : 'before GST')]
+    details: [items.length === 1 && perPiece(items[0], t), gstWords(t, withGst)]
       .filter(Boolean)
       .join(', '),
     extra: [
@@ -57,7 +61,7 @@ export function quoteParts(items, t, { withGst = false } = {}) {
     detailsTitle: t('Quotation Details'),
     items: items.map((item) => {
       const price = hasRate(item)
-        ? `${formatRupees(itemPrice(item))}/- (${perPiece(item, t)}, ${t('before GST')})`
+        ? `${formatRupees(itemPrice(item))}/- (${[perPiece(item, t), gstWords(t, false)].filter(Boolean).join(', ')})`
         : t('To be discussed');
       return {
         picture: serviceDetails[item.service].photos[item.item ?? 0],

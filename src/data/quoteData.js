@@ -1,4 +1,4 @@
-import { CAR_POSTER_RATE, SIZE_RATES, printRate } from './rates.js';
+import { CAR_POSTER_RATE, CHARGE_GST, GST_PERCENT, SIZE_RATES, printRate } from './rates.js';
 import { serviceByKey } from './services.js';
 
 // The choices in the quote forms. The prices themselves are in rates.js.
@@ -119,7 +119,8 @@ export const quoteOptions = {
   }),
 };
 
-export const GST_RATE = 0.18;
+// Nothing while GST is switched off in rates.js.
+export const GST_RATE = CHARGE_GST ? GST_PERCENT / 100 : 0;
 
 export function defaultSelection(service, item = 0) {
   return {

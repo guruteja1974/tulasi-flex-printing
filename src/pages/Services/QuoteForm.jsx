@@ -18,6 +18,7 @@ import {
   quoteOptions,
   sizeChoices,
 } from '../../data/quoteData.js';
+import { CHARGE_GST } from '../../data/rates.js';
 import { serviceByKey, services } from '../../data/services.js';
 
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
@@ -143,9 +144,8 @@ export default function QuoteForm({ selection, onChange }) {
                 {t('Price')}: <b>{price ?? t('To be discussed')}</b>
               </p>
               <small>
-                {price
-                  ? t('Before GST.')
-                  : t('Send your request and the shop will reply with the price.')}
+                {price && CHARGE_GST && t('Before GST.')}
+                {!price && t('Send your request and the shop will reply with the price.')}
                 {fileName && ` ${t('Please attach your design file in the WhatsApp chat.')}`}
               </small>
               {price && <ConfirmNote />}
