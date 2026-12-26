@@ -536,3 +536,14 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 @media(max-width:480px){.cart .ch h2{flex-wrap:wrap;gap:2px 8px}.cart .ch button{flex:none;padding:0}}
 /* Quote header: the wave stays below the words. */
 @media(min-width:801px){.pb.qh .w{padding-top:10px;padding-bottom:30px}.pb.qh .wave.l{height:26px}}
+/* Phones: the Business Flow heading reads as one line of words, and the quote form gets full-width fields. */
+@media(max-width:640px){.fh h2{display:block;text-align:center}.fh h2 em{margin-left:0}.fh h2::before,.fh h2::after{display:none}}
+@media(max-width:560px){.up{grid-template-columns:minmax(0,1fr)}.pd{grid-template-columns:minmax(0,1fr)}}
+/* Every choice in the quote forms fits its box. */
+@media(min-width:561px){.pd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pd .ask{grid-column:1/-1;padding:0}
+.flds .two{grid-template-columns:minmax(0,1fr)}
+.flds select{padding-left:6px;padding-right:0}
+@media(min-width:1001px) and (max-width:1200px){.subsel select,.pd select{font-size:14px;padding-left:6px;padding-right:0}}
+/* Material and finishing names wrap between words, not inside them. */
+@media(min-width:1121px){:not(.big)>.opts .sw{flex-wrap:wrap;justify-content:center}:not(.big)>.opts .sw>div{flex:1 1 88px;max-width:calc(50% - 4px)}}
