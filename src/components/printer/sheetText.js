@@ -1,12 +1,17 @@
 import { sheetPoint } from './sheet.js';
 
+const FONT_LIMIT_MS = 2000;
 const FONT_FAMILY = 'Poppins, system-ui, sans-serif';
 
 export const sheetWords = (sheet) => sheet.text.map(([words]) => words).join(' ');
 
 // Prints the words onto the sheet picture, centred between the sheet's slanted edges.
 export async function printSheetText(context, sheet) {
-  await document.fonts.load('800 30px Poppins', sheetWords(sheet)).catch(() => {});
+  // A slow font must not hold up the printer: after a while the words use the font that is there.
+  await Promise.race([
+    document.fonts.load('800 30px Poppins', sheetWords(sheet)).catch(() => {}),
+    new Promise((resolve) => setTimeout(resolve, FONT_LIMIT_MS)),
+  ]);
 
   const [, slotY] = sheetPoint(sheet, 0.5, 0);
   const centreAt = (y) => {

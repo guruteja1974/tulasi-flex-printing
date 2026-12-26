@@ -8,7 +8,7 @@ const PAUSE_MS = 700;
 const PATH_SAMPLES = 2048;
 const FRAME_MS = 30;
 const RETRY_MS = 1000;
-const MAX_TRIES = 5;
+const PREPARE_LIMIT_MS = 6000;
 
 const smooth = (t) => t * t * (3 - 2 * t);
 
@@ -19,17 +19,16 @@ function printedLength(time, steps) {
   return Math.min(1, (done + smooth(Math.min(1, (feeds - done) * 1.6))) / steps);
 }
 
-// A loaded picture. decode() can fail on a busy phone even though the picture itself is fine.
-async function loadImage(url) {
-  const image = new Image();
-  const loaded = new Promise((resolve, reject) => {
-    image.onload = resolve;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Only waits for the picture to load. decode() is not used: on a busy phone it may never answer.
+function loadImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
     image.onerror = () => reject(new Error(`Could not load ${url}`));
+    image.src = url;
   });
-  image.src = url;
-  await loaded;
-  await image.decode().catch(() => {});
-  return image;
 }
 
 // Draws the region of a picture at `scale`. `full` is the picture's size in sheet coordinates; the
@@ -78,7 +77,11 @@ const prepared = new Map();
 function preparedSheet(sheet, scale, headerUrl, emptyUrl) {
   const key = `${headerUrl} ${scale}`;
   if (!prepared.has(key)) {
-    const work = prepare(sheet, scale, headerUrl, emptyUrl);
+    // An attempt that stalls must not be kept, or the printer would stay still until a page refresh.
+    const work = Promise.race([
+      prepare(sheet, scale, headerUrl, emptyUrl),
+      wait(PREPARE_LIMIT_MS).then(() => { throw new Error('Preparing the sheet took too long'); }),
+    ]);
     prepared.set(key, work);
     work.catch(() => prepared.delete(key));
   }
@@ -96,7 +99,6 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
     let frame = 0;
     let retry = 0;
     let stopped = false;
-    let observer;
 
     const start = async () => {
       const { printed, empty, us, vs, covered, path } = await preparedSheet(sheet, scale, headerUrl, emptyUrl);
@@ -146,7 +148,17 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
       let previous = 0;
       let drawn = '';
       let drawnAt = 0;
+      const isOnScreen = () => {
+        const { top, bottom } = canvas.getBoundingClientRect();
+        return bottom > 0 && top < window.innerHeight;
+      };
       const tick = (now) => {
+        frame = requestAnimationFrame(tick);
+        // Off screen the print waits, and carries on when it is scrolled back into view.
+        if (!isOnScreen()) {
+          previous = 0;
+          return;
+        }
         elapsed += previous ? Math.min(now - previous, 100) : 0;
         previous = now;
         const time = elapsed % (PRINT_MS + hold + FADE_MS + PAUSE_MS);
@@ -158,37 +170,26 @@ export function usePrintingSheet(canvasRef, sheet, headerUrl, emptyUrl) {
           drawn = state;
           drawnAt = now;
         }
-        frame = requestAnimationFrame(tick);
       };
 
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       draw(reduceMotion ? 1 : 0, 1);
       canvas.style.visibility = 'visible';
-      if (reduceMotion) return;
-
-      // Only animate while the banner is on screen.
-      observer = new IntersectionObserver((entries) => {
-        cancelAnimationFrame(frame);
-        previous = 0;
-        // Several changes can arrive together, for example after scrolling; the last one is current.
-        if (entries.at(-1).isIntersecting) frame = requestAnimationFrame(tick);
-      });
-      observer.observe(canvas);
+      if (!reduceMotion) frame = requestAnimationFrame(tick);
     };
 
     // The still picture stays in place until the animation can start.
-    const tryStart = (triesLeft) => {
+    const tryStart = () => {
       start().catch(() => {
-        if (!stopped && triesLeft > 1) retry = setTimeout(() => tryStart(triesLeft - 1), RETRY_MS);
+        if (!stopped) retry = setTimeout(tryStart, RETRY_MS);
       });
     };
-    tryStart(MAX_TRIES);
+    tryStart();
 
     return () => {
       stopped = true;
       clearTimeout(retry);
       cancelAnimationFrame(frame);
-      observer?.disconnect();
     };
   }, [canvasRef, sheet, headerUrl, emptyUrl]);
 }
