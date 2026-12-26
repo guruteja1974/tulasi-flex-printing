@@ -1,11 +1,10 @@
 import { GST_RATE, cartTotal, formatRupees, hasRate, itemName, itemPrice, piecePrice, quoteOptions, sizeText } from './quoteData.js';
-import { CHARGE_GST, DESIGN_MINIMUM, GST_PERCENT } from './rates.js';
+import { CHARGE_GST, GST_PERCENT } from './rates.js';
 import { serviceDetails } from './serviceDetails.js';
 import { serviceByKey } from './services.js';
 
 export const NOTES_LIMIT = 300;
 export const CONFIRM_NOTE = 'Please confirm the final quotation with the shop once.';
-export const designNote = (t) => t('Design charges extra (min {price})', { price: formatRupees(DESIGN_MINIMUM) });
 
 // One line, and without half an emoji, which cannot be put in a link.
 const clean = (text) =>
@@ -44,7 +43,6 @@ function totalParts(items, t, withGst) {
       .join(', '),
     extra: [
       ...(priced.length < items.length ? [t('The price of the other items is to be discussed.')] : []),
-      designNote(t),
       t(CONFIRM_NOTE),
     ],
   };

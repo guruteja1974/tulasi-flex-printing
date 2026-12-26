@@ -3,7 +3,7 @@
 // `service` (and `item`, its sub-service number) is preselected on the quote page; the flex card
 // opens its category page.
 export const portfolioItems = [
-  { title: 'Banners & Hoardings', image: 'pf-banners', alt: 'Grand Opening Sale hoarding', filters: ['banners', 'hoardings'], service: 'flex' },
+  { title: 'Banners & Hoardings', image: 'work-flex-1', alt: 'Grand Opening Sale hoarding', filters: ['banners', 'hoardings'], service: 'flex' },
   { title: 'Sign Boards & Fabrication', image: 'pf-signs', alt: 'Lit sign board above a shop window', filters: ['signs'], service: 'signs' },
   { title: 'Wedding & Invitation Printing', image: 'pf-wedding', alt: 'Floral wedding invitation card', filters: ['wedding'], service: 'wedding' },
   { title: 'Brochures & Catalogs', image: 'pf-brochures', alt: 'Company profile brochures', filters: ['brochures'], service: 'digital', item: 1 },

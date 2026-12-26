@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { CartIcon, DocumentIcon, EditIcon } from '../../components/common/Icons.jsx';
 import CustomSizeFields from '../../components/common/CustomSizeFields.jsx';
 import NotesField from '../../components/common/NotesField.jsx';
-import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
 import ConfirmNote from '../../components/quote/ConfirmNote.jsx';
+import PreviewSlides from './PreviewSlides.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -18,6 +18,7 @@ import {
   quoteOptions,
   sizeChoices,
 } from '../../data/quoteData.js';
+import { serviceDetails } from '../../data/serviceDetails.js';
 import { serviceByKey, services } from '../../data/services.js';
 
 function OptionSelect({ id, label, options, value, onChange }) {
@@ -30,6 +31,15 @@ function OptionSelect({ id, label, options, value, onChange }) {
       </select>
     </div>
   );
+}
+
+// Three pictures: the chosen sub-service, the service itself, and the next sub-services.
+function slidesFor(service, item, main) {
+  const { photos } = serviceDetails[service.key];
+  const following = photos.map((_, index) => (item + index) % photos.length);
+  const all = following.map((index) => [photos[index], service.items[index]]);
+  all.splice(1, 0, [main, service.title]);
+  return all.filter(([name], index) => all.findIndex(([other]) => other === name) === index).slice(0, 3);
 }
 
 export default function CustomizePanel({ onReview }) {
@@ -48,6 +58,7 @@ export default function CustomizePanel({ onReview }) {
   const current = serviceByKey[selection.service];
   const rated = hasRate(selection);
   const { materials, finishes, preview } = quoteOptions[selection.service];
+  const slides = slidesFor(current, selection.item ?? 0, preview ?? current.image);
 
   return (
     <>
@@ -77,10 +88,11 @@ export default function CustomizePanel({ onReview }) {
             />
           </div>
         </div>
-        <div className="prev">
-          <Photo name={preview ?? current.image} />
-          <div className="dots"><i /><i /><i /></div>
-        </div>
+        <PreviewSlides
+          key={`${selection.service}-${selection.item}`}
+          names={slides.map(([name]) => name)}
+          labels={slides.map(([, label]) => label)}
+        />
       </div>
       <div className="lbl" style={{ marginTop: 20 }}><EditIcon width="22" height="22" />2. {t('Print Details')}</div>
       <div className="pd" style={{ marginTop: 0 }}>

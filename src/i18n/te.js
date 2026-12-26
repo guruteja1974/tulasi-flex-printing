@@ -527,7 +527,6 @@ export default {
   'Final price may vary based on design, size and quantity.': 'డిజైన్, సైజు, సంఖ్యను బట్టి తుది ధర మారవచ్చు.',
   'Delivery / Installation available (if required).': 'డెలివరీ / ఇన్‌స్టాలేషన్ అందుబాటులో ఉంది (అవసరమైతే).',
   'Before GST.': 'GST కాకుండా.',
-  'Design charges extra (min {price})': 'డిజైన్ చార్జీలు అదనం (కనీసం {price})',
   'Please confirm the final quotation with the shop once.': 'మీరు కొటేషన్ ఒకసారి షాపు వారితో కనుక్కోండి.',
   'Send Quote on WhatsApp': 'వాట్సాప్‌లో కొటేషన్ పంపండి',
   'Quotation attached': 'కొటేషన్ జత చేశాను',

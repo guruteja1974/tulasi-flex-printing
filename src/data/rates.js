@@ -78,6 +78,7 @@ export const SQ_FT_RATES = {
 export const CAR_POSTER_RATE = 120;
 
 // Designing is charged extra, at least this much for each design.
+// Kept for the shop's own use: it is not shown on the site.
 export const DESIGN_MINIMUM = 250;
 
 const column = { flex: 0, star: 1 };

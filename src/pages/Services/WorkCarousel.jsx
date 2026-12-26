@@ -22,7 +22,9 @@ export default function WorkCarousel({ work }) {
     <div className="caro">
       <button type="button" className="prev-w" aria-label={t('Previous')} onClick={() => move(-1)}><ChevronIcon /></button>
       <div className="track" ref={track} tabIndex="0" role="group" aria-label={t('Our Recent Work')}>
-        {work.map(([image, alt]) => <Photo key={image} name={image} alt={t(alt)} />)}
+        {work.map(([image, caption]) => (
+          <figure key={image}><Photo name={image} /><figcaption>{t(caption)}</figcaption></figure>
+        ))}
       </div>
       <button type="button" aria-label={t('Next')} onClick={() => move(1)}><ChevronIcon /></button>
     </div>
