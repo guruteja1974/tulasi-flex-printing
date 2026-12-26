@@ -12,6 +12,7 @@ import PageBanner from '../../components/common/PageBanner.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
 import { pressSheet } from '../../components/printer/sheet.js';
+import LotusLights from './LotusLights.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { images } from '../../data/images.js';
 import {
@@ -49,9 +50,10 @@ export default function About() {
         title={rich('About *Us*')}
         subtitle={rich('A Trusted Name in Printing & Advertising\nfor Over 30 Years')}
         image="about-header"
-        glow="about-glow"
         className="abt"
-      />
+      >
+        <LotusLights />
+      </PageBanner>
       <div className="w">
         <div className="story">
           <Photo name="story" alt="Wide-format printer printing a landscape" />

@@ -518,10 +518,17 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .pb.abt .w{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
 .pb.abt .v3{height:212px;border-radius:14px}
 .pb.abt .v3 img{object-fit:cover;object-position:35% 50%}
-.pb.abt .over{mix-blend-mode:screen;animation:flowerglow 2.6s ease-in-out infinite alternate}
-@keyframes flowerglow{from{opacity:.45}to{opacity:1}}
+/* Covers the picture exactly: same height, and the same 35% crop as its object-position. */
+.lotus{position:absolute;top:0;left:35%;height:100%;aspect-ratio:891/193;transform:translateX(-35%);pointer-events:none}
+.lotus svg{position:absolute;left:22.447%;top:10.363%;width:15.713%;height:77.72%;overflow:visible;will-change:opacity}
+.lotus .off{opacity:.5;animation:petaloff 3.6s ease-in-out infinite}
+.lotus .lit{opacity:0;animation:petallit 3.6s ease-in-out infinite}
+.lotus .far{filter:blur(6px);opacity:.75}
+.lotus .near{filter:blur(2px)}
+@keyframes petallit{0%,24%,100%{opacity:0}6%,15%{opacity:1}}
+@keyframes petaloff{0%,24%,100%{opacity:.5}6%,15%{opacity:0}}
 @media(max-width:800px){.pb.abt .w{grid-template-columns:minmax(0,1fr)}.pb.abt .v3{height:auto;aspect-ratio:2.75;margin:0 calc(-1*max(16px,3vw));border-radius:0}}
-@media(prefers-reduced-motion:reduce){.wc .over,.pb.abt .over{animation:none}}
+@media(prefers-reduced-motion:reduce){.wc .over{animation:none}.lotus .off{animation:none;opacity:0}.lotus .lit{animation:none;opacity:.6}}
 .pb.abt .wave.l{height:34px}
 @media(max-width:800px){.pb.abt .w{gap:14px}.pb.abt .wave.l{display:none}}
 .wc .press{display:grid;place-items:center}

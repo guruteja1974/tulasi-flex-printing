@@ -1,8 +1,7 @@
 import Photo from './Photo.jsx';
 
-// `glow` names a see-through picture of the same size, laid over the banner picture as pulsing light.
-
-export default function PageBanner({ title, subtitle, image, glow, breadcrumb, className }) {
+// `children` are laid over the banner picture.
+export default function PageBanner({ title, subtitle, image, breadcrumb, className, children }) {
   return (
     <section className={className ? `pb ${className}` : 'pb'}>
       <svg className="wave l" viewBox="0 0 600 300" preserveAspectRatio="none">
@@ -25,7 +24,7 @@ export default function PageBanner({ title, subtitle, image, glow, breadcrumb, c
           <div className="uline" />
           <p>{subtitle}</p>
         </div>
-        <Photo name={image} overlay={glow} />
+        <Photo name={image}>{children}</Photo>
       </div>
     </section>
   );
