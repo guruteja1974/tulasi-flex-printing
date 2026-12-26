@@ -1,6 +1,7 @@
 import { StarIcon } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
+import ConfirmNote from '../../components/quote/ConfirmNote.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import {
@@ -13,7 +14,6 @@ import {
   quoteOptions,
   sizeText,
 } from '../../data/quoteData.js';
-import { CONFIRM_NOTE, designNote } from '../../data/quoteMessage.js';
 import { serviceByKey } from '../../data/services.js';
 
 function CartItem({ item, onQuantityChange, onRemove }) {
@@ -71,9 +71,9 @@ export function PriceNote() {
   const { t } = useLanguage();
   const hasUnpriced = useOrder().cart.some((item) => !hasRate(item));
   return (
-    <p className="smp">
-      {designNote(t)}. {t(CONFIRM_NOTE)}
-      {hasUnpriced && ` ${t('Items marked “To be discussed” are not in the total.')}`}
-    </p>
+    <>
+      <ConfirmNote />
+      {hasUnpriced && <p className="smp">{t('Items marked “To be discussed” are not in the total.')}</p>}
+    </>
   );
 }

@@ -5,6 +5,7 @@ import { CartIcon } from '../../components/common/Icons.jsx';
 import CustomSizeFields from '../../components/common/CustomSizeFields.jsx';
 import NotesField from '../../components/common/NotesField.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
+import ConfirmNote from '../../components/quote/ConfirmNote.jsx';
 import SendQuote from '../../components/quote/SendQuote.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
@@ -17,7 +18,6 @@ import {
   quoteOptions,
   sizeChoices,
 } from '../../data/quoteData.js';
-import { CONFIRM_NOTE, designNote } from '../../data/quoteMessage.js';
 import { serviceByKey, services } from '../../data/services.js';
 
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
@@ -144,10 +144,11 @@ export default function QuoteForm({ selection, onChange }) {
               </p>
               <small>
                 {price
-                  ? `${t('Before GST.')} ${designNote(t)}. ${t(CONFIRM_NOTE)}`
+                  ? t('Before GST.')
                   : t('Send your request and the shop will reply with the price.')}
                 {fileName && ` ${t('Please attach your design file in the WhatsApp chat.')}`}
               </small>
+              {price && <ConfirmNote />}
               <SendQuote items={[{ ...selection, fileName, notes }]} className="btn gl wa" />
               <button
                 type="button"

@@ -624,8 +624,13 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .sendhint{flex-basis:100%;margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 .sendhint:empty{display:none}
 .sendhint a{color:var(--pu);text-decoration:underline}
-.btn.next~.smp{margin-top:10px}
 /* About: the shop front melts into the purple banner on every side, behind the orange wave. */
 .pb.abt .v3{border-radius:0;-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-composite:intersect}
 .pb.abt .wave:not(.l){z-index:2;pointer-events:none}
 @media(max-width:800px){.pb.abt .v3{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 24%,#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 24%,#000 78%,transparent);mask-composite:intersect}}
+/* The note beside every price: confirm it with the shop. */
+.confirm{display:flex;align-items:flex-start;gap:10px;margin:12px 0;padding:11px 14px;border:1.5px solid #ffb300;border-radius:12px;background:linear-gradient(100deg,#fff6da,#ffe8cc);color:#5a2a00;text-align:left}
+.confirm svg{flex:none;margin-top:1px}
+.confirm b{display:block;font-size:16px;line-height:1.45}
+.confirm span{display:block;margin-top:2px;font-size:14px;line-height:1.45}
+.cart .confirm{margin-left:16px;margin-right:16px}

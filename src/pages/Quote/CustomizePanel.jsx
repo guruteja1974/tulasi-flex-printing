@@ -5,6 +5,7 @@ import NotesField from '../../components/common/NotesField.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
+import ConfirmNote from '../../components/quote/ConfirmNote.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -17,7 +18,6 @@ import {
   quoteOptions,
   sizeChoices,
 } from '../../data/quoteData.js';
-import { CONFIRM_NOTE, designNote } from '../../data/quoteMessage.js';
 import { serviceByKey, services } from '../../data/services.js';
 
 function OptionSelect({ id, label, options, value, onChange }) {
@@ -186,7 +186,7 @@ export default function CustomizePanel({ onReview }) {
       {cart.length > 0 && (
         <button type="button" className="btn bk next" onClick={onReview}>{t('Continue to Review')}</button>
       )}
-      {rated && <p className="smp">{designNote(t)}. {t(CONFIRM_NOTE)}</p>}
+      {rated && <ConfirmNote />}
     </>
   );
 }

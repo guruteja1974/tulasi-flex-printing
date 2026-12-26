@@ -11,7 +11,7 @@ export default {
   'About Us': 'మా గురించి',
   Services: 'సేవలు',
   'Business Flow': 'పని విధానం',
-  'Get Quote': 'కోట్ పొందండి',
+  'Get Quote': 'కొటేషన్ పొందండి',
   'Complete Printing Solutions Under One Roof': 'అన్ని ప్రింటింగ్ సేవలు ఒకే చోట',
   'View All Services': 'అన్ని సేవలు చూడండి',
 
@@ -121,7 +121,7 @@ export default {
   'Wide Material\nOptions': 'ఎన్నో రకాల\nమెటీరియల్స్',
   'Design &\nFabrication Support': 'డిజైన్ &\nఫ్యాబ్రికేషన్ సహాయం',
   'On-Time\nDelivery': 'సమయానికి\nడెలివరీ',
-  'Get a Quote Now': 'ఇప్పుడే కోట్ పొందండి',
+  'Get a Quote Now': 'ఇప్పుడే కొటేషన్ పొందండి',
   'Chat on WhatsApp': 'వాట్సాప్‌లో మాట్లాడండి',
 
   // Category pages
@@ -335,7 +335,7 @@ export default {
   'Bag 14 × 16 in': 'బ్యాగ్ 14 × 16 in',
 
   // Quote form on the category pages
-  'Get a Quote – {name}': 'కోట్ పొందండి – {name}',
+  'Get a Quote – {name}': 'కొటేషన్ పొందండి – {name}',
   'Select Service': 'సేవ ఎంచుకోండి',
   'Sub Service': 'ఉప సేవ',
   'Size (Width × Height)': 'సైజు (వెడల్పు × ఎత్తు)',
@@ -345,7 +345,7 @@ export default {
   'Upload Your Design': 'మీ డిజైన్ అప్‌లోడ్ చేయండి',
   'JPG, PNG, PDF, CDR, AI (Max 50 MB)': 'JPG, PNG, PDF, CDR, AI (గరిష్ఠం 50 MB)',
   'The file is larger than 50 MB': 'ఫైల్ 50 MB కంటే పెద్దది',
-  'Get Instant Quote': 'వెంటనే కోట్ పొందండి',
+  'Get Instant Quote': 'వెంటనే కొటేషన్ పొందండి',
   Price: 'ధర',
   'On request': 'అడిగి తెలుసుకోండి',
   'Before GST. The shop will confirm the final price.': 'GST అదనం. తుది ధర షాపు వారు చెబుతారు.',
@@ -356,8 +356,8 @@ export default {
   'Added to cart': 'కార్ట్‌లో చేర్చబడింది',
 
   // Quote page
-  'Get Quote / *Add to Cart*': 'కోట్ పొందండి / *కార్ట్‌లో చేర్చండి*',
-  'Select a Printing Service, Customize Your Requirement\nand Get an Instant Quote': 'ప్రింటింగ్ సేవ ఎంచుకోండి, మీ అవసరాలు చెప్పండి,\nవెంటనే కోట్ పొందండి',
+  'Get Quote / *Add to Cart*': 'కొటేషన్ పొందండి / *కార్ట్‌లో చేర్చండి*',
+  'Select a Printing Service, Customize Your Requirement\nand Get an Instant Quote': 'ప్రింటింగ్ సేవ ఎంచుకోండి, మీ అవసరాలు చెప్పండి,\nవెంటనే కొటేషన్ పొందండి',
   'Customize Your Print': 'మీ ప్రింట్ వివరాలు',
   Customize: 'ఎంపిక',
   Review: 'పరిశీలన',
@@ -387,7 +387,7 @@ export default {
   'Items Total': 'మొత్తం',
   'Total Amount': 'చెల్లించాల్సిన మొత్తం',
   'Proceed to Checkout': 'చెకౌట్‌కు వెళ్లండి',
-  'Request a Custom Quote': 'ప్రత్యేక కోట్ అడగండి',
+  'Request a Custom Quote': 'ప్రత్యేక కొటేషన్ అడగండి',
   'Add an item first': 'ముందుగా ఒక వస్తువు చేర్చండి',
   'Order steps': 'ఆర్డర్ దశలు',
   'Continue to Review': 'పరిశీలనకు వెళ్లండి',
@@ -464,8 +464,8 @@ export default {
   'Custom\nDesign Support': 'కస్టమ్\nడిజైన్ సహాయం',
   'End-to-End\nService': 'మొదటి నుండి\nచివరి వరకు సేవ',
   'Have a *Printing Project?*': '*ప్రింటింగ్ పని* ఉందా?',
-  'Get expert guidance and a quick quote today!': 'నిపుణుల సలహా, త్వరిత కోట్ ఈరోజే పొందండి!',
-  'Get a Quote': 'కోట్ పొందండి',
+  'Get expert guidance and a quick quote today!': 'నిపుణుల సలహా, త్వరిత కొటేషన్ ఈరోజే పొందండి!',
+  'Get a Quote': 'కొటేషన్ పొందండి',
   'WhatsApp Us': 'వాట్సాప్ చేయండి',
 
   // Portfolio and pictures
@@ -530,7 +530,7 @@ export default {
   'Before GST.': 'GST కాకుండా.',
   'Design charges extra (min {price})': 'డిజైన్ చార్జీలు అదనం (కనీసం {price})',
   'Please confirm the final quotation with the shop once.': 'మీరు కొటేషన్ ఒకసారి షాపు వారితో కనుక్కోండి.',
-  'Send Quote on WhatsApp': 'వాట్సాప్‌లో కోట్ పంపండి',
+  'Send Quote on WhatsApp': 'వాట్సాప్‌లో కొటేషన్ పంపండి',
   'In WhatsApp, choose the shop’s chat: {phone}.': 'వాట్సాప్‌లో షాపు చాట్ ఎంచుకోండి: {phone}.',
   'Not in your list? Open the shop’s chat': 'మీ జాబితాలో లేదా? షాపు చాట్ తెరవండి',
   'The quotation picture is downloaded (Tulasi-Quotation.jpg). Please attach it in the WhatsApp chat.': 'కొటేషన్ చిత్రం డౌన్‌లోడ్ అయింది (Tulasi-Quotation.jpg). దాన్ని వాట్సాప్ చాట్‌లో జత చేయండి.',
