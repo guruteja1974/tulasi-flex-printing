@@ -20,7 +20,7 @@ import {
 
 const work = [
   ['wwd-digital', 'Digital Printing', 'High-Resolution\n& Vibrant Prints', '#f1e8fb'],
-  ['wwd-flex', 'Flex Printing', 'Big & Bold\nDisplays', '#fff3e3'],
+  ['wwd-flex', 'Flex Printing', 'Big & Bold\nDisplays', '#fff3e3', 'wwd-flex-ad2'],
   ['wwd-adv', 'Advertising Solutions', 'Banners, Hoardings\n& Branding', '#e6f2fd'],
   ['wwd-sign', 'Sign Boards & Fabrication', 'Design, Fabrication\n& Installation', '#e6f6ea'],
   ['wwd-wedding', 'Wedding & Commercial Printing', 'Invitations, Cards,\nBrochures & More', '#fde8ef'],
@@ -34,6 +34,8 @@ export default function About() {
         title={rich('About *Us*')}
         subtitle={rich('A Trusted Name in Printing & Advertising\nfor Over 30 Years')}
         image="about-header"
+        glow="about-glow"
+        className="abt"
       />
       <div className="w">
         <div className="story">
@@ -62,9 +64,9 @@ export default function About() {
             <h2>{rich('What *We Do*')}</h2>
             <div className="uline" />
             <div className="wcards">
-              {work.map(([image, title, text, background]) => (
+              {work.map(([image, title, text, background, secondAd]) => (
                 <div className="wc" key={image} style={{ background, color: '#1d1230' }}>
-                  <Photo name={image} />
+                  <Photo name={image} overlay={secondAd} />
                   <b>{t(title)}</b>
                   <span style={{ color: '#4d4560' }}>{rich(text)}</span>
                 </div>

@@ -511,3 +511,16 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 :lang(te) .pban p{line-height:1.35}
 :lang(te) .svc .vd{width:auto;min-width:72%;max-width:100%;padding:0 16px}
 @media(min-width:801px){:lang(te) .pban.serv p{font-size:1.12vw}}
+/* About Us: larger shop-front picture with a glowing flower, and a hoarding whose advertisement changes. */
+.v3 .over{position:absolute;inset:0}
+.wc .over{opacity:0;animation:nextad 8s ease-in-out infinite}
+@keyframes nextad{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+.pb.abt .w{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+.pb.abt .v3{height:212px;border-radius:14px}
+.pb.abt .v3 img{object-fit:cover;object-position:35% 50%}
+.pb.abt .over{mix-blend-mode:screen;animation:flowerglow 2.6s ease-in-out infinite alternate}
+@keyframes flowerglow{from{opacity:.45}to{opacity:1}}
+@media(max-width:800px){.pb.abt .w{grid-template-columns:minmax(0,1fr)}.pb.abt .v3{height:auto;aspect-ratio:2.75;margin:0 calc(-1*max(16px,3vw));border-radius:0}}
+@media(prefers-reduced-motion:reduce){.wc .over,.pb.abt .over{animation:none}}
+.pb.abt .wave.l{height:34px}
+@media(max-width:800px){.pb.abt .w{gap:14px}.pb.abt .wave.l{display:none}}
