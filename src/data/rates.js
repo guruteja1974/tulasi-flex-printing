@@ -66,7 +66,7 @@ export const SIZE_RATES = {
 // Price of one square foot, for sizes that are not in the list above and for the other materials.
 // null means there is no rate, and the price is shown as "To be discussed".
 export const SQ_FT_RATES = {
-  flex: null, // Normal Flex: not in the association's list. Put a number here to price other sizes too.
+  flex: 15,
   star: 40,
   vinyl: 50,
   backlit: 70,
