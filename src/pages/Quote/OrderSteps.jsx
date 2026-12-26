@@ -1,9 +1,9 @@
-import { CartIcon, WhatsAppIcon } from '../../components/common/Icons.jsx';
+import { CartIcon } from '../../components/common/Icons.jsx';
+import SendQuote from '../../components/quote/SendQuote.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
-import { itemName, orderText, priceOf, sizeText } from '../../data/quoteData.js';
-import { whatsAppLink } from '../../data/siteData.js';
+import { itemName, priceOf, sizeText } from '../../data/quoteData.js';
 import { CartItems, PriceNote, PriceSummary } from './CartParts.jsx';
 import { copyOrder } from './copyOrder.js';
 
@@ -52,7 +52,7 @@ export function CheckoutStep({ onStep }) {
         {cart.map((item, index) => (
           <li key={index}>
             <span><b>{t(itemName(item))}</b><small>{sizeText(item, t)} · {t('Quantity')}: {item.quantity}</small></span>
-            <b>{priceOf(item) ?? t('On request')}</b>
+            <b>{priceOf(item) ?? t('To be discussed')}</b>
           </li>
         ))}
       </ol>
@@ -63,13 +63,11 @@ export function CheckoutStep({ onStep }) {
         <button
           type="button"
           className="btn bk"
-          onClick={async () => showToast(t((await copyOrder(cart)) ? 'Order copied' : 'Copy is blocked here'))}
+          onClick={async () => showToast(t((await copyOrder(cart, t)) ? 'Order copied' : 'Copy is blocked here'))}
         >
           {t('Copy order')}
         </button>
-        <a className="btn send" href={whatsAppLink(orderText(cart))} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon aria-hidden="true" />{t('Send on WhatsApp')}
-        </a>
+        <SendQuote items={cart} withGst className="btn send" />
       </div>
     </div>
   );

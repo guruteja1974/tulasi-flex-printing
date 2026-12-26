@@ -32,12 +32,12 @@ Then open the address Vite prints, normally <http://localhost:5173/>.
 ## Placeholders to replace before launch
 
 - Emails: `src/data/siteData.js` (the phone and WhatsApp number there is real)
-- Prices, sizes and materials: `src/data/quoteData.js`
 
-The Get Quote page says the prices are samples (`PriceNote` in
-`src/pages/Quote/CartParts.jsx`). Remove that line once they
-are real. The site has no backend: the cart is kept in the visitor's browser,
-and no order, file or payment is sent anywhere.
+## Prices
+
+All rates are in one file, `src/data/rates.js`. The choices in the forms are in
+`src/data/quoteData.js`. The site has no backend: the cart is kept in
+the visitor's browser, and no order, file or payment is sent anywhere.
 
 ## Code layout
 

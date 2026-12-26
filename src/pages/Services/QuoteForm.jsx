@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { UploadIcon } from '../../components/common/DetailIcons.jsx';
 import { CartIcon } from '../../components/common/Icons.jsx';
 import CustomSizeFields from '../../components/common/CustomSizeFields.jsx';
+import NotesField from '../../components/common/NotesField.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
-import WhatsAppButton from '../../components/common/WhatsAppButton.jsx';
+import SendQuote from '../../components/quote/SendQuote.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -12,12 +13,12 @@ import {
   defaultSelection,
   isCustomSize,
   isSizeMissing,
-  itemText,
   priceOf,
   quoteOptions,
+  sizeChoices,
 } from '../../data/quoteData.js';
+import { CONFIRM_NOTE, designNote } from '../../data/quoteMessage.js';
 import { serviceByKey, services } from '../../data/services.js';
-import { whatsAppLink } from '../../data/siteData.js';
 
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
 
@@ -42,11 +43,12 @@ export default function QuoteForm({ selection, onChange }) {
   const showToast = useToast();
   const navigate = useNavigate();
   const [fileName, setFileName] = useState('');
+  const [notes, setNotes] = useState('');
   const [quotedFor, setQuotedFor] = useState(null);
   // Set after asking for a quote without the custom size, so that empty boxes are pointed out.
   const [incomplete, setIncomplete] = useState(false);
   const service = serviceByKey[selection.service];
-  const { sizes, materials, finishes } = quoteOptions[selection.service];
+  const { materials, finishes } = quoteOptions[selection.service];
   // The quote disappears as soon as anything in the form changes.
   const quoted = quotedFor === selection;
   const price = priceOf(selection);
@@ -65,12 +67,6 @@ export default function QuoteForm({ selection, onChange }) {
     }
     setFileName(file.name);
   };
-
-  const message = [
-    'Quote request for Tulasi Flex Printing & Arts',
-    itemText(selection),
-    ...(fileName ? [`Design file: ${fileName} (I will attach it here)`] : []),
-  ].join('\n');
 
   return (
     <form
@@ -105,7 +101,7 @@ export default function QuoteForm({ selection, onChange }) {
           onChange={(item) => chooseService(selection.service, Number(item))}
         />
         <div className="two">
-          <Field id="qf-size" label="Size (Width × Height)" required options={names(sizes)} value={selection.size} onChange={(size) => { setIncomplete(false); update('size')(size); }} />
+          <Field id="qf-size" label="Size (Width × Height)" required options={sizeChoices(selection.service)} value={selection.size} onChange={(size) => { setIncomplete(false); update('size')(size); }} />
           <div>
             <label htmlFor="qf-quantity">{t('Quantity')}<i aria-hidden="true"> *</i></label>
             <QuantityField id="qf-quantity" live value={selection.quantity} onChange={update('quantity')} />
@@ -138,25 +134,26 @@ export default function QuoteForm({ selection, onChange }) {
             onChange={(event) => chooseFile(event.target.files[0])}
           />
         </label>
+        <NotesField id="qf-notes" value={notes} onChange={setNotes} />
         <button type="submit" className="btn o"><CartIcon aria-hidden="true" />{t('Get Instant Quote')}</button>
         <div className="res" role="status">
           {quoted && (
             <>
               <p>
-                {price ? t('Sample price') : t('Price')}: <b>{price ?? t('On request')}</b>
+                {t('Price')}: <b>{price ?? t('To be discussed')}</b>
               </p>
               <small>
                 {price
-                  ? t('Before GST. The shop will confirm the final price.')
+                  ? `${t('Before GST.')} ${designNote(t)}. ${t(CONFIRM_NOTE)}`
                   : t('Send your request and the shop will reply with the price.')}
                 {fileName && ` ${t('Please attach your design file in the WhatsApp chat.')}`}
               </small>
-              <WhatsAppButton className="gl" label="Send on WhatsApp" href={whatsAppLink(message)} />
+              <SendQuote items={[{ ...selection, fileName, notes }]} className="btn gl wa" />
               <button
                 type="button"
                 className="btn pl"
                 onClick={() => {
-                  addItem(selection);
+                  addItem({ ...selection, fileName, notes });
                   showToast(t('Added to cart'));
                   navigate('/quote');
                 }}

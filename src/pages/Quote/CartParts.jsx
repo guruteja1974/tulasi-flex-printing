@@ -13,6 +13,7 @@ import {
   quoteOptions,
   sizeText,
 } from '../../data/quoteData.js';
+import { CONFIRM_NOTE, designNote } from '../../data/quoteMessage.js';
 import { serviceByKey } from '../../data/services.js';
 
 function CartItem({ item, onQuantityChange, onRemove }) {
@@ -30,7 +31,7 @@ function CartItem({ item, onQuantityChange, onRemove }) {
         </small>
       </div>
       <QuantityField aria-label={t('Quantity')} value={item.quantity} onChange={onQuantityChange} />
-      <span className={hasRate(item) ? 'pr' : 'pr ask'}>{priceOf(item) ?? t('On request')}</span>
+      <span className={hasRate(item) ? 'pr' : 'pr ask'}>{priceOf(item) ?? t('To be discussed')}</span>
       <button type="button" className="x" aria-label={t('Remove')} onClick={onRemove}>✕</button>
     </div>
   );
@@ -71,8 +72,8 @@ export function PriceNote() {
   const hasUnpriced = useOrder().cart.some((item) => !hasRate(item));
   return (
     <p className="smp">
-      {t('Sample prices for the design preview. The shop will set the real rates.')}
-      {hasUnpriced && ` ${t('Items marked “On request” are not in the total.')}`}
+      {designNote(t)}. {t(CONFIRM_NOTE)}
+      {hasUnpriced && ` ${t('Items marked “To be discussed” are not in the total.')}`}
     </p>
   );
 }

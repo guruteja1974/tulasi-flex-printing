@@ -48,8 +48,9 @@ export function OrderProvider({ children }) {
       setOrder((current) => ({ ...current, selection: { ...current.selection, ...changes } })),
     addItem: (item) =>
       setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(item)] })),
-    addToCart: () =>
-      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem(current.selection)] })),
+    // `extra` is the design file's name and the notes.
+    addToCart: (extra) =>
+      setOrder((current) => ({ ...current, cart: [...current.cart, toCartItem({ ...current.selection, ...extra })] })),
     setItemQuantity: (index, quantity) =>
       setOrder((current) => ({
         ...current,

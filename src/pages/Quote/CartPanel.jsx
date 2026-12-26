@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { CartIcon, DocumentIcon } from '../../components/common/Icons.jsx';
+import SendQuote from '../../components/quote/SendQuote.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
-import { orderText } from '../../data/quoteData.js';
-import { whatsAppLink } from '../../data/siteData.js';
 import { CartItems, PriceNote, PriceSummary } from './CartParts.jsx';
 import { copyOrder } from './copyOrder.js';
 
@@ -20,8 +19,12 @@ export default function CartPanel({ onCheckout }) {
   };
 
   const requestCustomQuote = async () => {
+    if (!cart.length) {
+      showToast(t('Add an item first'));
+      return;
+    }
     setMessage(
-      (await copyOrder(cart))
+      (await copyOrder(cart, t))
         ? 'Your request is copied. You can also send it to the shop now.'
         : 'Send your request to the shop on WhatsApp.',
     );
@@ -47,19 +50,11 @@ export default function CartPanel({ onCheckout }) {
           <DocumentIcon />{t('Request a Custom Quote')}
         </button>
       </div>
-      <div className={message ? 'msg show' : 'msg'} role="status">
-        {message && (
+      <div className={message && cart.length ? 'msg show' : 'msg'} role="status">
+        {message && cart.length > 0 && (
           <>
             {t(message)}<br />
-            <a
-              className="ol"
-              style={{ marginTop: 8, marginRight: 8 }}
-              href={whatsAppLink(orderText(cart))}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('Send on WhatsApp')}
-            </a>
+            <SendQuote items={cart} withGst className="btn send" />
           </>
         )}
       </div>

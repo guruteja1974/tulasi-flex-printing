@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CartIcon, DocumentIcon, EditIcon } from '../../components/common/Icons.jsx';
 import CustomSizeFields from '../../components/common/CustomSizeFields.jsx';
+import NotesField from '../../components/common/NotesField.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
@@ -14,7 +15,9 @@ import {
   isSizeMissing,
   priceOf,
   quoteOptions,
+  sizeChoices,
 } from '../../data/quoteData.js';
+import { CONFIRM_NOTE, designNote } from '../../data/quoteMessage.js';
 import { serviceByKey, services } from '../../data/services.js';
 
 function OptionSelect({ id, label, options, value, onChange }) {
@@ -23,7 +26,7 @@ function OptionSelect({ id, label, options, value, onChange }) {
     <div>
       <label htmlFor={id}>{label}</label>
       <select id={id} value={value} onChange={(event) => onChange(Number(event.target.value))}>
-        {options.map(([name], index) => <option key={name} value={index}>{t(name)}</option>)}
+        {options.map(([name, position], index) => <option key={name} value={position ?? index}>{t(name)}</option>)}
       </select>
     </div>
   );
@@ -34,6 +37,7 @@ export default function CustomizePanel({ onReview }) {
   const { cart, selection, selectService, updateSelection, addToCart } = useOrder();
   const showToast = useToast();
   const [fileName, setFileName] = useState('');
+  const [notes, setNotes] = useState('');
   const [showSizeErrors, setShowSizeErrors] = useState(false);
   const sizeMissing = isSizeMissing(selection);
   const waitsForSize = sizeMissing && isPricedByArea(selection);
@@ -43,7 +47,7 @@ export default function CustomizePanel({ onReview }) {
   };
   const current = serviceByKey[selection.service];
   const rated = hasRate(selection);
-  const { sizes, materials, finishes, preview } = quoteOptions[selection.service];
+  const { materials, finishes, preview } = quoteOptions[selection.service];
 
   return (
     <>
@@ -83,7 +87,7 @@ export default function CustomizePanel({ onReview }) {
         <OptionSelect
           id="quote-size"
           label={t('Size (W × H)')}
-          options={sizes}
+          options={sizeChoices(selection.service).map(([index, name]) => [name, index])}
           value={selection.size}
           onChange={(size) => {
             setShowSizeErrors(false);
@@ -101,7 +105,7 @@ export default function CustomizePanel({ onReview }) {
         <OptionSelect
           id="quote-material"
           label={t('Material')}
-          options={materials}
+          options={materials.map(([name]) => [name])}
           value={selection.material}
           onChange={(material) => updateSelection({ material })}
         />
@@ -119,7 +123,7 @@ export default function CustomizePanel({ onReview }) {
         <OptionSelect
           id="quote-finish"
           label={t('Finishing (Optional)')}
-          options={finishes}
+          options={finishes.map(([name]) => [name])}
           value={selection.finish}
           onChange={(finish) => updateSelection({ finish })}
         />
@@ -160,6 +164,7 @@ export default function CustomizePanel({ onReview }) {
           <span>ⓘ {t('Max file size:')} <b>50 MB</b></span>
         </div>
       </div>
+      <NotesField id="quote-notes" value={notes} onChange={setNotes} />
       <button
         type="button"
         className="btn o add"
@@ -171,15 +176,17 @@ export default function CustomizePanel({ onReview }) {
             return;
           }
           setShowSizeErrors(false);
-          addToCart();
+          addToCart({ fileName, notes });
+          setNotes('');
           showToast(t('Added to cart'));
         }}
       >
-        <CartIcon />{t('Add to Cart')} · <span>{priceOf(selection) ?? (waitsForSize ? '₹ –' : t('On request'))}</span>
+        <CartIcon />{t('Add to Cart')} · <span>{priceOf(selection) ?? (waitsForSize ? '₹ –' : t('To be discussed'))}</span>
       </button>
       {cart.length > 0 && (
         <button type="button" className="btn bk next" onClick={onReview}>{t('Continue to Review')}</button>
       )}
+      {rated && <p className="smp">{designNote(t)}. {t(CONFIRM_NOTE)}</p>}
     </>
   );
 }
