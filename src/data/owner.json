@@ -1,10 +1,12 @@
 {
-  "revision": 3,
+  "revision": 4,
   "contact": {
     "phone": "+91 90145 53365",
     "email": "tulasiflexprinting@gmail.com"
   },
-  "pictures": {},
+  "pictures": {
+    "fn-frame": "fn-frame-bfac91da.webp"
+  },
   "products": {},
   "lists": {
     "flex/Flex & Banner Types": {
