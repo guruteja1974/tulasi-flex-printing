@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "contact": {
     "phone": "+91 90145 53365",
     "email": "tulasiflexprinting@gmail.com"
@@ -11,6 +11,12 @@
       "added": [],
       "removed": [
         "Normal Flex Banners"
+      ]
+    },
+    "flex/Banners for Every Occasion": {
+      "added": [],
+      "removed": [
+        "Birthday Banners"
       ]
     }
   }
