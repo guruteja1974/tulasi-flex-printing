@@ -13,9 +13,9 @@ const OWN_ITEM = [
 // The square box that shows what a product is: a sample picture and a short text.
 export default function ProductBox({ service, name, onClose }) {
   const { t } = useLanguage();
-  const { session, edit, isOwn } = useOwner();
+  const { session, edit, isOwn, saved } = useOwner();
   const slot = `product:${service}/${name[0]}`;
-  const photo = productPhoto(service, name[0]);
+  const photo = slot in saved.photos ? saved.photos[slot] : productPhoto(service, name[0]);
   const box = useRef();
   const titleId = useId();
   const [sample, setSample] = useState(null);

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import { originals } from '../data/images.js';
+import { owner } from '../data/owner.js';
 import AddItem from './AddItem.jsx';
 import ContactEditor from './ContactEditor.jsx';
 import DeleteItem from './DeleteItem.jsx';
@@ -12,6 +14,30 @@ import './owner.css';
 
 const CHECK_MS = 10000;
 const GIVE_UP_MS = 10 * 60 * 1000;
+const RELOADED_KEY = 'tulasi-owner-reloaded';
+
+// Browsers keep a page for ten minutes. When the site already has newer changes, the page is loaded
+// again, once for each version.
+async function refreshOldPage() {
+  const live = await liveRevision();
+  if (live <= owner.revision || Number(sessionStorage.getItem(RELOADED_KEY)) >= live) return;
+  sessionStorage.setItem(RELOADED_KEY, live);
+  location.reload();
+}
+
+// Puts just saved photos in their places on the page.
+function showSaved(photos) {
+  for (const element of document.querySelectorAll('img[data-slot^="picture:"]')) {
+    const { slot } = element.dataset;
+    if (!(slot in photos)) continue;
+    const { href } = new URL(photos[slot] ?? originals[slot.slice(slot.indexOf(':') + 1)], location);
+    if (element.src === href) continue;
+    element.src = href;
+    // Lights that were drawn for the picture of the design.
+    const lights = element.parentElement.querySelector(':scope > img.over');
+    if (lights) lights.style.display = 'none';
+  }
+}
 
 // Finds everything that can be changed on the page, with the place of its button.
 function findSpots() {
@@ -34,13 +60,14 @@ function findSpots() {
 // already part of a button or a link.
 function EditButtons() {
   const { t } = useLanguage();
-  const { edit, isOwn } = useOwner();
+  const { edit, isOwn, saved } = useOwner();
   const [spots, setSpots] = useState([]);
 
   useEffect(() => {
     let frame = 0;
     let last = '';
     const follow = () => {
+      showSaved(saved.photos);
       const next = findSpots();
       const key = next.map(({ slot, narrow, x, y }) => `${slot} ${narrow} ${Math.round(x)} ${Math.round(y)}`).join('|');
       if (key !== last) {
@@ -51,7 +78,7 @@ function EditButtons() {
     };
     follow();
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [saved]);
 
   return (
     <div className="owner-spots">
@@ -82,13 +109,17 @@ function EditButtons() {
 
 export default function OwnerTools() {
   const { t } = useLanguage();
-  const { end, editing, edit, markOwn, setLists } = useOwner();
+  const { end, editing, edit, saved: changes, addSaved } = useOwner();
   const showToast = useToast();
   const [contactOpen, setContactOpen] = useState(false);
   // The newest saved change that visitors do not have yet.
-  const [waitingFor, setWaitingFor] = useState(null);
-  const [state, setState] = useState(null);
-  const since = useRef(0);
+  const [waitingFor, setWaitingFor] = useState(changes.revision || null);
+  const [state, setState] = useState(changes.revision ? 'waiting' : null);
+  const since = useRef(Date.now());
+
+  useEffect(() => {
+    refreshOldPage().catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!waitingFor) return undefined;
@@ -113,8 +144,7 @@ export default function OwnerTools() {
   };
 
   const editSaved = (answer) => {
-    if (editing.slot) markOwn(editing.slot, !editing.remove);
-    else setLists(answer.lists);
+    addSaved(answer, editing.slot);
     saved(answer);
   };
   const EditDialog = editing?.slot
@@ -127,7 +157,7 @@ export default function OwnerTools() {
       <div className="owner-bar" role="region" aria-label={t(['Owner tools', 'యజమాని సాధనాలు'])}>
         {state && (
           <p role="status">
-            {state === 'waiting' && t(['Saved. Customers will see it in about 1 to 3 minutes.', 'సేవ్ అయింది. 1 నుండి 3 నిమిషాల్లో కస్టమర్లకు కనిపిస్తుంది.'])}
+            {state === 'waiting' && t(['Saved. You see it now; customers will see it in a few minutes.', 'సేవ్ అయింది. మీకు ఇప్పుడే కనిపిస్తుంది; కస్టమర్లకు కొన్ని నిమిషాల్లో కనిపిస్తుంది.'])}
             {state === 'live' && <>{t(['Your change is live.', 'మీ మార్పు వెబ్‌సైట్‌లో వచ్చింది.'])} <button type="button" onClick={() => location.reload()}>{t(['Show it', 'చూడండి'])}</button></>}
             {state === 'late' && t(['Saved, but the site is taking longer than usual. Please look again later.', 'సేవ్ అయింది, కానీ వెబ్‌సైట్‌కు ఎక్కువ సమయం పడుతోంది. తర్వాత చూడండి.'])}
           </p>

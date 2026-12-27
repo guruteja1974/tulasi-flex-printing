@@ -3,6 +3,19 @@ import { isOwnSlot, owner } from '../data/owner.js';
 import { OWNER_SERVICE } from '../data/ownerService.js';
 
 const STORAGE_KEY = 'tulasi-owner';
+const SAVED_KEY = 'tulasi-owner-saved';
+const NOTHING_SAVED = { revision: 0, photos: {}, lists: null };
+
+// What the owner saved that this copy of the site does not have yet. Publishing takes a few minutes,
+// and browsers keep a page for ten, so the owner is shown their own changes from here meanwhile.
+function savedChanges() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SAVED_KEY));
+    return saved?.revision > owner.revision ? saved : NOTHING_SAVED;
+  } catch {
+    return NOTHING_SAVED;
+  }
+}
 
 // Loaded only after a login. Hiding the buttons is a convenience: the owner service itself refuses
 // every change that comes without a valid session.
@@ -24,10 +37,16 @@ export function OwnerProvider({ children }) {
   // The open editor. A picture: { slot, src }, with `remove` when it is to be deleted. A product list:
   // { service, title }, with `item` when that item is to be deleted.
   const [editing, setEditing] = useState(null);
-  // Slots saved since the page was opened: true with a new photo, false with the original again.
-  const [changed, setChanged] = useState({});
-  // The owner's changes to the product lists, with those saved since the page was opened.
-  const [lists, setLists] = useState(owner.lists);
+  // `photos` has the address of each new photo by slot, or null for the original picture again.
+  const [saved, setSaved] = useState(savedChanges);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+    } catch {
+      // The changes are still shown until the page is closed.
+    }
+  }, [saved]);
 
   const start = useCallback((next) => {
     try {
@@ -60,11 +79,15 @@ export function OwnerProvider({ children }) {
     end,
     editing,
     edit: setEditing,
-    lists,
-    setLists,
-    isOwn: (slot) => changed[slot] ?? isOwnSlot(slot),
-    markOwn: (slot, own) => setChanged((before) => ({ ...before, [slot]: own })),
-  }), [session, start, end, editing, changed, lists]);
+    saved,
+    lists: saved.lists ?? owner.lists,
+    isOwn: (slot) => (slot in saved.photos ? Boolean(saved.photos[slot]) : isOwnSlot(slot)),
+    addSaved: ({ revision, lists, photo }, slot) => setSaved((before) => ({
+      revision,
+      lists,
+      photos: slot ? { ...before.photos, [slot]: photo } : before.photos,
+    })),
+  }), [session, start, end, editing, saved]);
 
   return (
     <OwnerContext value={value}>

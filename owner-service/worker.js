@@ -236,7 +236,13 @@ async function commit(env, change, blob) {
   const made = await github(env, 'git/commits', { message: change.message, tree: newTree.sha, parents: [parent] });
   // Without `force`, GitHub refuses when somebody else saved in between.
   await github(env, `git/refs/heads/${env.BRANCH}`, { sha: made.sha }, 'PATCH');
-  return { revision: content.revision, contact: content.contact, lists: content.lists ?? {} };
+  return {
+    revision: content.revision,
+    contact: content.contact,
+    lists: content.lists ?? {},
+    // Where the owner can already see the new photo, before the site has been published again.
+    photo: blob && `https://raw.githubusercontent.com/${env.REPOSITORY}/${made.sha}/${PICTURES}${blob.file}`,
+  };
 }
 
 async function save(request, env) {
