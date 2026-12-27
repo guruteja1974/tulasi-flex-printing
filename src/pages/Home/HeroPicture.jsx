@@ -1,7 +1,7 @@
+import PrinterPicture from '../../components/printer/PrinterPicture.jsx';
 import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
 import { homeSheet } from '../../components/printer/sheet.js';
 import { sheetWords } from '../../components/printer/sheetText.js';
-import { images } from '../../data/images.js';
 
 // Ink tubes from each bottle cap to the machine, in picture pixels.
 const tubes = [
@@ -42,7 +42,7 @@ export default function HeroPicture() {
     <div className="live">
       <div className="view board">
         <div className="strip" style={cutOut(boardOutline)}>
-          <img src={images['home-hero']} alt="" />
+          <PrinterPicture name="home-hero" />
           {lamps.map(([x, y, boardX, boardY], index) => (
             <span
               key={x}
@@ -59,8 +59,8 @@ export default function HeroPicture() {
       <div className="view machine">
         <div className="strip">
           <div style={cutOut(machineOutline)}>
-            <img
-              src={images['home-hero']}
+            <PrinterPicture
+              name="home-hero"
               alt={`Wide-format printer printing a flex that reads "${sheetWords(homeSheet)}", with ink bottles, rolls and a Tulasi billboard`}
             />
             <PrintingSheet sheet={homeSheet} picture="home-hero" empty="home-hero-empty" />

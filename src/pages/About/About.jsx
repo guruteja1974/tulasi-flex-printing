@@ -10,11 +10,11 @@ import {
 } from '../../components/common/Icons.jsx';
 import PageBanner from '../../components/common/PageBanner.jsx';
 import Photo from '../../components/common/Photo.jsx';
+import PrinterPicture from '../../components/printer/PrinterPicture.jsx';
 import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
 import { pressSheet, stickerSheet } from '../../components/printer/sheet.js';
 import LotusLights from './LotusLights.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { images } from '../../data/images.js';
 import {
   EMAIL_INFO,
   EMAIL_ORDERS,
@@ -35,7 +35,7 @@ function PrintingPress() {
   return (
     <div className="v3 press">
       <div>
-        <img src={images['wwd-digital']} alt="" />
+        <PrinterPicture name="wwd-digital" />
         <PrintingSheet sheet={pressSheet} picture="wwd-digital" empty="wwd-digital-empty" />
       </div>
     </div>
@@ -48,7 +48,7 @@ function StickerMachine() {
   return (
     <div className="v3">
       <div>
-        <img src={images.story} alt={t('Tulasi sticker printing machine')} />
+        <PrinterPicture name="story" alt={t('Tulasi sticker printing machine')} />
         <PrintingSheet sheet={stickerSheet} picture="story" empty="story-empty" />
       </div>
     </div>

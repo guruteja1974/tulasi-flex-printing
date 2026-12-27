@@ -1,4 +1,4 @@
-import { images } from '../../data/images.js';
+import PrinterPicture from './PrinterPicture.jsx';
 import PrintingSheet from './PrintingSheet.jsx';
 import { sheetWords } from './sheetText.js';
 
@@ -15,8 +15,8 @@ export default function PrinterBanner({ name, sheet, title, subtitle }) {
         <p>{subtitle}</p>
       </div>
       <div className="art" style={{ aspectRatio: `${image.width}/${image.height}` }}>
-        <img
-          src={images[`${name}-header`]}
+        <PrinterPicture
+          name={`${name}-header`}
           alt={`Wide-format printer printing a flex that reads "${sheetWords(sheet)}", with ink bottles and rolls`}
         />
         <PrintingSheet sheet={sheet} picture={`${name}-header`} empty={`${name}-printer-empty`} />

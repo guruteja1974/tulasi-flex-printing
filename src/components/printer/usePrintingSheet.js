@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { loadPicture } from './loadPicture.js';
 import { buildSheetMap, sheetPoint } from './sheet.js';
 import { printSheetText } from './sheetText.js';
 
@@ -21,20 +22,10 @@ function printedLength(time, steps) {
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Only waits for the picture to load. decode() is not used: on a busy phone it may never answer.
-function loadImage(url) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Could not load ${url}`));
-    image.src = url;
-  });
-}
-
 // Draws the region of a picture at `scale`. `full` is the picture's size in sheet coordinates; the
 // file itself may be larger, to stay sharp.
 async function regionPixels(url, { x, y, width, height }, full, scale, addPrint) {
-  const image = await loadImage(url);
+  const image = await loadPicture(url);
   const canvas = document.createElement('canvas');
   canvas.width = width * scale;
   canvas.height = height * scale;
