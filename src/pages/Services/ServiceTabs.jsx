@@ -88,6 +88,17 @@ function SubServices({ service, details, chosen, onChoose }) {
   );
 }
 
+function ProductList({ title, items }) {
+  const { t } = useLanguage();
+  return (
+    <section>
+      <h2>{t(title)}</h2>
+      <div className="uline" />
+      <ul className="plist">{items.map((item) => <li key={item[0]}>{t(item)}</li>)}</ul>
+    </section>
+  );
+}
+
 function Swatches({ items }) {
   const { t } = useLanguage();
   return (
@@ -196,6 +207,7 @@ export default function ServiceTabs({ service, details, chosen, onChoose }) {
       <>
         <About service={service} details={details} />
         <SubServices service={service} details={details} chosen={chosen} onChoose={onChoose} />
+        {details.products?.map((list) => <ProductList key={list.title[0]} {...list} />)}
         <Options details={details} />
         <Work details={details} />
         <ProcessStrip />

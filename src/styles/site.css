@@ -450,6 +450,10 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .track .v3{aspect-ratio:1.5;border-radius:10px}
 .track figcaption{margin-top:7px;padding-bottom:5px;font:600 15px/1.4 var(--font);color:#3d0a5e;text-align:center}
 :lang(te) .track figcaption{line-height:1.7}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 10px}
+.plist li{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #ece3f4;border-radius:9px;background:var(--card);color:#2d0a52;font:600 14px/1.35 var(--font)}
+.plist li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--or)}
+@media(max-width:760px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.plist li{padding:8px 9px;font-size:13.5px}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .gal figure{margin:0;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px -3px rgba(60,0,110,.28)}
 .gal .v3{aspect-ratio:1.6}

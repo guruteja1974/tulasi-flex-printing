@@ -8,7 +8,10 @@
 //   materials, finishes: [picture, label]
 //   banner: the picture beside the page title, when it is not the hoarding
 //   work: [picture, description]
+//   products: titled lists of everything offered, shown under the sub-services
 //   faqs: [question, answer]
+import { weddingProducts } from './weddingProducts.js';
+
 const pictures = (key, count, photos = {}) =>
   Array.from({ length: count }, (_, i) => photos[i + 1] ?? `sub-${key}-${i + 1}`);
 
@@ -86,6 +89,7 @@ export const serviceDetails = {
       'మీ పెళ్లి, నిశ్చితార్థం, పుట్టినరోజును గుర్తుండిపోయేలా చేసే ఆహ్వాన పత్రికలు, స్వాగత బోర్డులు, స్టేజ్ బ్యాక్‌డ్రాప్‌లు, సెల్ఫీ ఫ్రేమ్‌లు. మీ పేర్లు, ఫోటోలు, రంగులతో తెలుగు లేదా ఇంగ్లీష్‌లో అన్నీ ఒకే తీరులో డిజైన్ చేస్తాము.',
     ],
     photos: pictures('wedding', 7, { 1: 'pf-wedding' }),
+    products: weddingProducts,
     materials: [['mt-card', 'Premium Card'], ['mt-textured', 'Textured Card'], ['mt-star', 'Star Flex'], ['mt-fabric', 'Fabric']],
     sizes: ['A5', 'A6', 'Square 6 × 6 in', '6 ft × 4 ft', '10 ft × 8 ft', '20 ft × 10 ft'],
     finishes: [['fn-foil', 'Gold Foil'], ['fn-matte', 'Matte Finish'], ['fn-laser', 'Laser Cutting']],
