@@ -1,5 +1,6 @@
 import { EMAIL, EMAIL_LINK, PHONE, PHONE_LINK } from '../../data/siteData.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import OwnerLoginButton from '../../owner/OwnerLoginButton.jsx';
 import { MailIcon, PhoneIcon, PinIcon } from '../common/Icons.jsx';
 
 export default function TopBar() {
@@ -16,6 +17,7 @@ export default function TopBar() {
           <i style={{ background: 'linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)' }}>◎</i>
           <i style={{ background: '#e53935' }}>▶</i>
         </span>
+        <OwnerLoginButton />
       </div>
     </div>
   );
