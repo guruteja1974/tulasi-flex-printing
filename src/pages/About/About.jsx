@@ -14,6 +14,7 @@ import PrinterPicture from '../../components/printer/PrinterPicture.jsx';
 import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
 import { pressSheet, stickerSheet } from '../../components/printer/sheet.js';
 import LotusLights from './LotusLights.jsx';
+import ShopMap from './ShopMap.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { isReplaced } from '../../data/owner.js';
 import {
@@ -116,6 +117,7 @@ export default function About() {
           </div>
         </div>
       </div>
+      <ShopMap />
       <section className="foot">
         <div className="w">
           <div>

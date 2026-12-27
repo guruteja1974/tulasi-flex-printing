@@ -18,3 +18,8 @@ export const whatsAppLink = (message) =>
 // The shop's email address.
 export const EMAIL = owner.contact.email;
 export const EMAIL_LINK = `mailto:${EMAIL}`;
+
+// The exact place of the shop: latitude,longitude.
+const PLACE = '16.8942323,80.097924';
+export const mapLink = (language) => `https://www.google.com/maps?q=${PLACE}&z=17&hl=${language}&output=embed`;
+export const DIRECTIONS_LINK = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE)}`;
