@@ -10,6 +10,7 @@ import {
 import { LayersIcon, PrinterLineIcon, StarIcon, TruckIcon } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { serviceProducts } from '../../data/serviceProducts.js';
 import { FaqList } from './FaqList.jsx';
 import WorkCarousel from './WorkCarousel.jsx';
 
@@ -207,7 +208,7 @@ export default function ServiceTabs({ service, details, chosen, onChoose }) {
       <>
         <About service={service} details={details} />
         <SubServices service={service} details={details} chosen={chosen} onChoose={onChoose} />
-        {details.products?.map((list) => <ProductList key={list.title[0]} {...list} />)}
+        {serviceProducts[service.key].map((list) => <ProductList key={list.title[0]} {...list} />)}
         <Options details={details} />
         <Work details={details} />
         <ProcessStrip />
