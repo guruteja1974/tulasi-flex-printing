@@ -1,5 +1,7 @@
 import { CartIcon } from '../../components/common/Icons.jsx';
+import CustomerFields from '../../components/quote/CustomerFields.jsx';
 import SendQuote from '../../components/quote/SendQuote.jsx';
+import { useCustomerCheck } from '../../components/quote/useCustomerCheck.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -41,7 +43,8 @@ export function ReviewStep({ onStep }) {
 
 export function CheckoutStep({ onStep }) {
   const { t } = useLanguage();
-  const { cart } = useOrder();
+  const { cart, customer } = useOrder();
+  const checkCustomer = useCustomerCheck();
   const showToast = useToast();
   if (!cart.length) return <EmptyStep onStep={onStep} />;
   return (
@@ -58,12 +61,15 @@ export function CheckoutStep({ onStep }) {
       </ol>
       <PriceSummary />
       <PriceNote />
+      <CustomerFields id="checkout" />
       <div className="nx">
         <button type="button" className="btn bk" onClick={() => onStep(2)}>{t('Back to Review')}</button>
         <button
           type="button"
           className="btn bk"
-          onClick={async () => showToast(t((await copyOrder(cart, t)) ? 'Order copied' : 'Copy is blocked here'))}
+          onClick={async () => {
+            if (checkCustomer()) showToast(t((await copyOrder(cart, customer, t)) ? 'Order copied' : 'Copy is blocked here'));
+          }}
         >
           {t('Copy order')}
         </button>

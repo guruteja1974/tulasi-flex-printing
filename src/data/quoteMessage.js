@@ -1,3 +1,4 @@
+import { customerName, customerPhone } from './customer.js';
 import { GST_RATE, cartTotal, formatRupees, hasRate, itemName, itemPrice, piecePrice, quoteOptions, sizeText } from './quoteData.js';
 import { CHARGE_GST, GST_PERCENT } from './rates.js';
 import { serviceDetails } from './serviceDetails.js';
@@ -50,12 +51,18 @@ function totalParts(items, t, withGst) {
 
 // The quotation in the language of the page, for both the message and the picture.
 // `withGst` gives the total with GST, as the cart shows it.
-export function quoteParts(items, t, { withGst = false } = {}) {
+// `customer` has the customer's name and phone as typed.
+export function quoteParts(items, t, { customer, withGst = false }) {
   const several = items.length > 1;
   return {
     title: t('Quotation Request'),
     greeting: `${t('Hi Sir/Madam')} 👋,`,
     intro: t('I would like a quotation for the printing work below.'),
+    customerTitle: t('Customer'),
+    customer: [
+      ['👤', t('Name'), clean(customerName(customer.name))],
+      ['📞', t('Phone'), customerPhone(customer.phone) ?? ''],
+    ],
     detailsTitle: t('Quotation Details'),
     items: items.map((item) => {
       const price = hasRate(item)
@@ -91,6 +98,7 @@ export function quoteMessage(items, t, options) {
   return [
     `*TULASI FLEX PRINTING & ARTS*\n*${parts.title}*`,
     `${parts.greeting}\n${parts.intro}`,
+    [`*${parts.customerTitle}*`, ...parts.customer.map(([emoji, label, value]) => `${emoji} ${label}: ${value}`)].join('\n'),
     `*${parts.detailsTitle}*\n${lists.join('\n\n')}`,
     [`💰 *${parts.totalLabel}: ${amount}*${details && ` (${details})`}`, ...extra.map((line) => `_${line}_`)].join('\n'),
     [`*${parts.notesTitle}*`, ...parts.notes.map((line) => `✅ ${line}`)].join('\n'),

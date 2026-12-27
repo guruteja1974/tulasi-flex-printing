@@ -633,6 +633,16 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .notes textarea:focus{outline:0;border-color:var(--orb);box-shadow:0 0 0 3px rgba(255,122,0,.4)}
 .box .notes{margin-top:18px}
 .box .notes label{display:block;margin-bottom:6px;font-size:15px;font-weight:500}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.flds .who{grid-template-columns:minmax(0,1fr);gap:10px;margin:0}
+.who label{display:block;margin-bottom:5px;font-size:15px;font-weight:500}
+.who label i{color:#d81b34;font-style:normal}
+.who input{display:block;width:100%;min-height:44px;padding:8px 12px;border:2px solid #7d45a8;border-radius:10px;background:#fff;color:var(--ink);font:500 16px/1.4 var(--font)}
+.who input:hover{border-color:#4b0f73}
+.who input:focus{outline:0;border-color:var(--orb);box-shadow:0 0 0 3px rgba(255,122,0,.4)}
+.who input[aria-invalid=true]{border-color:#c62828}
+.who p{margin-top:4px;color:#b3141d;font-size:14px;font-weight:600}
+@media(max-width:560px){.who{grid-template-columns:minmax(0,1fr)}}
 .sendhint{flex-basis:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid var(--gr);border-radius:12px;background:#e9f9ef;color:#0b4a25;font-size:15px;line-height:1.5;text-align:left}
 .sendhint:empty{display:none}
 .sendhint b{display:block;font-size:16px}

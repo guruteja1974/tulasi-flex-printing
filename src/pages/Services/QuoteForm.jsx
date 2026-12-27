@@ -6,7 +6,9 @@ import CustomSizeFields from '../../components/common/CustomSizeFields.jsx';
 import NotesField from '../../components/common/NotesField.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ConfirmNote from '../../components/quote/ConfirmNote.jsx';
+import CustomerFields from '../../components/quote/CustomerFields.jsx';
 import SendQuote from '../../components/quote/SendQuote.jsx';
+import { useCustomerCheck } from '../../components/quote/useCustomerCheck.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -42,6 +44,7 @@ export default function QuoteForm({ selection, onChange }) {
   const { t } = useLanguage();
   const { addItem } = useOrder();
   const showToast = useToast();
+  const checkCustomer = useCustomerCheck();
   const navigate = useNavigate();
   const [fileName, setFileName] = useState('');
   const [notes, setNotes] = useState('');
@@ -80,6 +83,7 @@ export default function QuoteForm({ selection, onChange }) {
           document.getElementById('qf-width').focus();
           return;
         }
+        if (!checkCustomer()) return;
         setQuotedFor(selection);
       }}
     >
@@ -136,6 +140,7 @@ export default function QuoteForm({ selection, onChange }) {
           />
         </label>
         <NotesField id="qf-notes" value={notes} onChange={setNotes} />
+        <CustomerFields id="qf" />
         <button type="submit" className="btn o"><CartIcon aria-hidden="true" />{t('Get Instant Quote')}</button>
         <div className="res" role="status">
           {quoted && (

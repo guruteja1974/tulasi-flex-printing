@@ -5,6 +5,8 @@ import NotesField from '../../components/common/NotesField.jsx';
 import QuantityField from '../../components/common/QuantityField.jsx';
 import ServiceIcon from '../../components/common/ServiceIcon.jsx';
 import ConfirmNote from '../../components/quote/ConfirmNote.jsx';
+import CustomerFields from '../../components/quote/CustomerFields.jsx';
+import { useCustomerCheck } from '../../components/quote/useCustomerCheck.js';
 import PreviewSlides from './PreviewSlides.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
@@ -46,6 +48,7 @@ export default function CustomizePanel({ onReview }) {
   const { t } = useLanguage();
   const { cart, selection, selectService, updateSelection, addToCart } = useOrder();
   const showToast = useToast();
+  const checkCustomer = useCustomerCheck();
   const [fileName, setFileName] = useState('');
   const [notes, setNotes] = useState('');
   const [showSizeErrors, setShowSizeErrors] = useState(false);
@@ -177,6 +180,8 @@ export default function CustomizePanel({ onReview }) {
         </div>
       </div>
       <NotesField id="quote-notes" value={notes} onChange={setNotes} />
+      <div className="lbl" style={{ marginTop: 20 }}><EditIcon width="22" height="22" />4. {t('Your Details')}</div>
+      <CustomerFields id="quote" />
       <button
         type="button"
         className="btn o add"
@@ -188,6 +193,7 @@ export default function CustomizePanel({ onReview }) {
             return;
           }
           setShowSizeErrors(false);
+          if (!checkCustomer()) return;
           addToCart({ fileName, notes });
           setNotes('');
           showToast(t('Added to cart'));

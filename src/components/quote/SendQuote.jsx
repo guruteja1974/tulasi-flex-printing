@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useOrder } from '../../context/OrderContext.jsx';
 import { quoteMessage, quoteParts } from '../../data/quoteMessage.js';
 import { PHONE, whatsAppLink } from '../../data/siteData.js';
 import { WhatsAppIcon } from '../common/Icons.jsx';
 import { quoteCard } from './quoteCard.js';
+import { useCustomerCheck } from './useCustomerCheck.js';
 
 const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isMac = /Macintosh/.test(navigator.userAgent);
@@ -46,14 +48,16 @@ function openChat(link) {
 export default function SendQuote({ items, withGst = false, className }) {
   const { t } = useLanguage();
   const [hint, setHint] = useState(null);
-  const message = quoteMessage(items, t, { withGst });
+  const { customer } = useOrder();
+  const checkCustomer = useCustomerCheck();
+  const message = quoteMessage(items, t, { customer, withGst });
   const chat = whatsAppLink(t('Quotation attached'));
   // Made before the button is pressed: browsers only allow sharing and copying right after a press.
   const card = useRef({});
 
   const makeCard = () => {
     const entry = { message };
-    entry.promise = quoteCard(quoteParts(items, t, { withGst })).then((files) => { entry.files = files; return files; });
+    entry.promise = quoteCard(quoteParts(items, t, { customer, withGst })).then((files) => { entry.files = files; return files; });
     entry.promise.catch(() => {});
     card.current = entry;
     return entry;
@@ -69,6 +73,7 @@ export default function SendQuote({ items, withGst = false, className }) {
 
   // Waits only when the picture is not ready yet, so that the press still counts.
   const withCard = async (action) => {
+    if (!checkCustomer()) return;
     const entry = card.current.message === message ? card.current : makeCard();
     let files = entry.files;
     try {

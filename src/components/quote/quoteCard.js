@@ -109,6 +109,20 @@ function draw(context, parts, pictures, height) {
 
   y = write(parts.greeting, PAD, y + 126, 32, { weight: 700 });
   y = write(parts.intro, PAD, y, 28, { colour: MUTE }) + 20;
+  y = write(parts.customerTitle, PAD, y, 36, { weight: 700, colour: PURPLE }) + 6;
+  const customerTop = y;
+  // Drawn twice: the first time only measures how tall the band behind the words is.
+  for (const measured of [true, false]) {
+    if (!measured) panel(context, PAD, customerTop, WIDTH - 2 * PAD, y - customerTop, 12, '#fff3d6');
+    y = customerTop + 12;
+    for (const [emoji, label, value] of parts.customer) {
+      write(emoji, PAD + 16, y, 29, { width: 60 });
+      write(label, PAD + 68, y, 29, { weight: 700, colour: PURPLE, width: 200 });
+      y = write(value, PAD + 284, y, 31, { weight: 700, width: WIDTH - 2 * PAD - 304 }) + 4;
+    }
+    y += 10;
+  }
+  y += 22;
   y = write(parts.detailsTitle, PAD, y, 36, { weight: 700, colour: PURPLE }) + 6;
 
   parts.items.forEach(({ rows }, index) => {

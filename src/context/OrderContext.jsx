@@ -10,6 +10,7 @@ const initialOrder = {
     { service: 'wedding', item: 0, size: 0, material: 0, finish: 0, quantity: 100 },
   ],
   selection: { service: 'flex', item: 0, size: 2, material: 0, finish: 0, quantity: 1 },
+  customer: { name: '', phone: '' },
 };
 
 function loadOrder() {
@@ -19,6 +20,7 @@ function loadOrder() {
       return {
         cart: saved.cart.filter(isValidItem),
         selection: isValidItem(saved.selection) ? saved.selection : initialOrder.selection,
+        customer: { name: String(saved.customer?.name ?? ''), phone: String(saved.customer?.phone ?? '') },
       };
     }
   } catch {
@@ -31,6 +33,8 @@ const OrderContext = createContext(null);
 
 export function OrderProvider({ children }) {
   const [order, setOrder] = useState(loadOrder);
+  // Set after trying to go on without the name or phone number, so that they are pointed out.
+  const [customerErrors, setCustomerErrors] = useState(false);
 
   useEffect(() => {
     try {
@@ -42,6 +46,10 @@ export function OrderProvider({ children }) {
 
   const value = {
     ...order,
+    customerErrors,
+    showCustomerErrors: () => setCustomerErrors(true),
+    updateCustomer: (changes) =>
+      setOrder((current) => ({ ...current, customer: { ...current.customer, ...changes } })),
     selectService: (service, item) =>
       setOrder((current) => ({ ...current, selection: defaultSelection(service, item) })),
     updateSelection: (changes) =>

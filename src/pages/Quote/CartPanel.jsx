@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CartIcon, DocumentIcon } from '../../components/common/Icons.jsx';
 import SendQuote from '../../components/quote/SendQuote.jsx';
+import { useCustomerCheck } from '../../components/quote/useCustomerCheck.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useOrder } from '../../context/OrderContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -9,7 +10,8 @@ import { copyOrder } from './copyOrder.js';
 
 export default function CartPanel({ onCheckout }) {
   const { t } = useLanguage();
-  const { cart, clearCart } = useOrder();
+  const { cart, clearCart, customer } = useOrder();
+  const checkCustomer = useCustomerCheck();
   const showToast = useToast();
   const [message, setMessage] = useState(null);
 
@@ -23,8 +25,9 @@ export default function CartPanel({ onCheckout }) {
       showToast(t('Add an item first'));
       return;
     }
+    if (!checkCustomer()) return;
     setMessage(
-      (await copyOrder(cart, t))
+      (await copyOrder(cart, customer, t))
         ? 'Your request is copied. You can also send it to the shop now.'
         : 'Send your request to the shop on WhatsApp.',
     );
