@@ -451,9 +451,12 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .track figcaption{margin-top:7px;padding-bottom:5px;font:600 15px/1.4 var(--font);color:#3d0a5e;text-align:center}
 :lang(te) .track figcaption{line-height:1.7}
 .plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 10px}
-.plist li{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #ece3f4;border-radius:9px;background:var(--card);color:#2d0a52;font:600 14px/1.35 var(--font)}
-.plist li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--or)}
-@media(max-width:760px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.plist li{padding:8px 9px;font-size:13.5px}}
+.plist li{display:flex}
+.plist button{flex:1;display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #ece3f4;border-radius:9px;background:var(--card);color:#2d0a52;font:600 14px/1.35 var(--font);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.plist button:hover,.plist button:focus-visible{border-color:var(--pu);background:var(--soft)}
+.plist button::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;border:solid var(--or);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.plist button::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--or)}
+@media(max-width:760px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.plist button{min-height:44px;padding:8px 9px;font-size:13.5px}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .gal figure{margin:0;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px -3px rgba(60,0,110,.28)}
 .gal .v3{aspect-ratio:1.6}
@@ -657,3 +660,21 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .thumbs button.on{border-color:var(--or);opacity:1}
 .thumbs img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.slides img{transition:none}}
+/* The square box with the details of a product. */
+html:has(.pbox[open]){overflow:hidden}
+.pbox{width:min(540px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:18px;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 70px -10px rgba(20,0,40,.6)}
+.pbox::backdrop{background:rgba(24,4,44,.66)}
+.pbox>div{position:relative;display:flex;flex-direction:column;aspect-ratio:1}
+.pbox .pic{flex:none;aspect-ratio:1.5;display:grid;place-items:center;background:var(--soft);color:var(--mute)}
+.pbox .pic svg{display:block;width:100%;height:100%}
+.pbox .txt{flex:1;display:flex;flex-direction:column;gap:5px;padding:13px 18px 14px}
+.pbox h3{font:700 20px/1.3 var(--font);color:var(--pu)}
+.pbox p{font-size:15px;line-height:1.5}
+.pbox small{margin-top:auto;font-size:12.5px;line-height:1.4;color:var(--mute)}
+:lang(te) .pbox p{line-height:1.6}
+.pbox .x{position:absolute;top:10px;right:10px;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:var(--pu);box-shadow:0 3px 12px rgba(20,0,40,.4);cursor:pointer}
+.pbox .x svg{width:20px;height:20px}
+.pbox .x:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+@media(max-width:480px){.pbox h3{font-size:18px}.pbox p{font-size:14.5px}.pbox .txt{padding:11px 14px 12px}}
+@media(max-height:520px) and (orientation:landscape){.pbox{width:min(720px,100vw - 24px)}.pbox>div{aspect-ratio:auto;flex-direction:row}.pbox .pic{width:52%;aspect-ratio:auto}}
+@media(prefers-reduced-motion:no-preference){.pbox[open]{animation:pbox .2s ease-out}@keyframes pbox{from{opacity:0;transform:scale(.94)}}}

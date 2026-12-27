@@ -539,4 +539,10 @@ export default {
   'The quotation picture is downloaded (Tulasi-Quotation.jpg). Please attach it in the WhatsApp chat.': 'కొటేషన్ చిత్రం డౌన్‌లోడ్ అయింది (Tulasi-Quotation.jpg). దాన్ని వాట్సాప్ చాట్‌లో జత చేయండి.',
   'Backlit Board': 'బ్యాక్‌లిట్ బోర్డ్',
   'Car Poster (one print)': 'కార్ పోస్టర్ (ఒక ప్రింట్)',
+
+  // Product details box
+  Close: 'మూసివేయండి',
+  'Loading…': 'లోడ్ అవుతోంది…',
+  'The details did not load. Please check your internet and refresh the page.': 'వివరాలు లోడ్ కాలేదు. ఇంటర్నెట్ చూసుకుని పేజీని రిఫ్రెష్ చేయండి.',
+  'Sample picture only. We make yours with your own design, words and colors.': 'ఇది నమూనా చిత్రం మాత్రమే. మీ డిజైన్, మాటలు, రంగులతో మీది తయారుచేస్తాం.',
 };

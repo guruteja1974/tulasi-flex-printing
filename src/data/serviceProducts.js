@@ -1,4 +1,5 @@
-// The product lists on each service's page, keyed by service. They are for reading only: no prices, no ordering.
+// The product lists on each service's page, keyed by service. Tapping one opens its details:
+// the picture and text are in src/components/products/samples, under the same English name. No prices, no ordering.
 // Titles and items are [English, Telugu] pairs. Add or remove a line here to change a page.
 export const serviceProducts = {
   flex: [

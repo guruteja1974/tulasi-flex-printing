@@ -9,6 +9,7 @@ import {
 } from '../../components/common/DetailIcons.jsx';
 import { LayersIcon, PrinterLineIcon, StarIcon, TruckIcon } from '../../components/common/Icons.jsx';
 import Photo from '../../components/common/Photo.jsx';
+import ProductList from '../../components/products/ProductList.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { serviceProducts } from '../../data/serviceProducts.js';
 import { FaqList } from './FaqList.jsx';
@@ -85,17 +86,6 @@ function SubServices({ service, details, chosen, onChoose }) {
           </button>
         ))}
       </div>
-    </section>
-  );
-}
-
-function ProductList({ title, items }) {
-  const { t } = useLanguage();
-  return (
-    <section>
-      <h2>{t(title)}</h2>
-      <div className="uline" />
-      <ul className="plist">{items.map((item) => <li key={item[0]}>{t(item)}</li>)}</ul>
     </section>
   );
 }
@@ -208,7 +198,7 @@ export default function ServiceTabs({ service, details, chosen, onChoose }) {
       <>
         <About service={service} details={details} />
         <SubServices service={service} details={details} chosen={chosen} onChoose={onChoose} />
-        {serviceProducts[service.key].map((list) => <ProductList key={list.title[0]} {...list} />)}
+        {serviceProducts[service.key].map((list) => <ProductList key={list.title[0]} service={service.key} {...list} />)}
         <Options details={details} />
         <Work details={details} />
         <ProcessStrip />
