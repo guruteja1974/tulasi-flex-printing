@@ -29,10 +29,6 @@ Then open the address Vite prints, normally <http://localhost:5173/>.
 | `/portfolio` | Portfolio, with category filters and the animated printer banner |
 | `/business-flow` | Business Flow: the six steps, with the animated printer banner |
 
-## Placeholders to replace before launch
-
-- Emails: `src/data/siteData.js` (the phone and WhatsApp number there is real)
-
 ## Prices
 
 All rates are in one file, `src/data/rates.js`. The choices in the forms are in

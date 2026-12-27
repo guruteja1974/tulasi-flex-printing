@@ -16,8 +16,8 @@ import { pressSheet, stickerSheet } from '../../components/printer/sheet.js';
 import LotusLights from './LotusLights.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import {
-  EMAIL_INFO,
-  EMAIL_ORDERS,
+  EMAIL,
+  EMAIL_LINK,
   PHONE,
   PHONE_LINK,
 } from '../../data/siteData.js';
@@ -127,7 +127,7 @@ export default function About() {
           </div>
           <div>
             <MailIcon />
-            <span><b>{t('Email Us')}</b>{EMAIL_INFO}<br />{EMAIL_ORDERS}</span>
+            <span><b>{t('Email Us')}</b><a href={EMAIL_LINK}>{EMAIL}</a></span>
           </div>
           <Link className="btn" to="/quote"><SendIcon />{t('Send Inquiry')}</Link>
         </div>

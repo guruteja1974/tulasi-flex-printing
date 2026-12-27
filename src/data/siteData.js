@@ -12,6 +12,6 @@ export const whatsAppLink = (message) =>
       `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(message)}`
     : `https://wa.me/${phoneDigits}`;
 
-// PLACEHOLDERS: sample email addresses from the approved design.
-export const EMAIL_INFO = 'info@tulasiprints.com';
-export const EMAIL_ORDERS = 'orders@tulasiprints.com';
+// The shop's email address.
+export const EMAIL = 'tulasiflexprinting@gmail.com';
+export const EMAIL_LINK = `mailto:${EMAIL}`;
