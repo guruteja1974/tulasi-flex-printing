@@ -7,6 +7,8 @@ const MESSAGES = {
   'not-set-up': ['The login is not set up yet.', 'లాగిన్ ఇంకా సిద్ధం కాలేదు.'],
   'too-large': ['The photo is too large.', 'ఫోటో చాలా పెద్దది.'],
   'bad-picture': ['This file is not a photo that can be used.', 'ఈ ఫైల్ వాడదగిన ఫోటో కాదు.'],
+  exists: ['This service already has an item with this name.', 'ఈ పేరుతో ఇప్పటికే ఒక ఐటమ్ ఉంది.'],
+  'bad-item': ['Use English letters and numbers in the English name.', 'ఇంగ్లీష్ పేరులో ఇంగ్లీష్ అక్షరాలు, అంకెలు మాత్రమే వాడండి.'],
   'bad-phone': ['Enter a 10-digit mobile number.', '10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.'],
   'bad-email': ['Enter a correct email address.', 'సరైన ఈమెయిల్ ఇవ్వండి.'],
   'github-key': ['The GitHub key has expired or is wrong. Please make a new one.', 'GitHub కీ గడువు ముగిసింది లేదా తప్పు. కొత్తది తయారు చేయండి.'],

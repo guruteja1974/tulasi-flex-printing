@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { owner } from '../data/owner.js';
+import { useOwner } from './OwnerContext.jsx';
 import OwnerDialog from './OwnerDialog.jsx';
 import { preparePhoto, toBase64 } from './preparePhoto.js';
 import { ServiceError } from './service.js';
@@ -8,6 +8,7 @@ import { useSave } from './useSave.js';
 
 export default function PhotoEditor({ slot, src, onSaved, onClose }) {
   const { t } = useLanguage();
+  const { edit, isOwn } = useOwner();
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState(null);
   const { save, busy, error, setError } = useSave((answer) => {
@@ -15,7 +16,6 @@ export default function PhotoEditor({ slot, src, onSaved, onClose }) {
     onClose();
   });
   const [group, name] = [slot.slice(0, slot.indexOf(':')), slot.slice(slot.indexOf(':') + 1)];
-  const replaced = Boolean((group === 'picture' ? owner.pictures : owner.products)[name]);
 
   useEffect(() => () => URL.revokeObjectURL(preview), [preview]);
 
@@ -47,9 +47,9 @@ export default function PhotoEditor({ slot, src, onSaved, onClose }) {
       {group === 'picture' && <small>{t(['It changes in every place where this picture is used.', 'ఈ చిత్రం వాడిన ప్రతి చోటా మారుతుంది.'])}</small>}
       {error && <p className="bad" role="alert">{t(error)}</p>}
       <div className="do">
-        {replaced && !photo && (
-          <button type="button" disabled={busy} onClick={() => save(() => ({ slot, original: true }))}>
-            {t(['Put back the original', 'పాత చిత్రం తిరిగి పెట్టండి'])}
+        {isOwn(slot) && !photo && (
+          <button type="button" className="del" onClick={() => edit({ slot, remove: true })}>
+            {t(['Delete', 'తొలగించండి'])}
           </button>
         )}
         <button

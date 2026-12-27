@@ -8,6 +8,10 @@ saves each change to this repository as a commit. The normal deployment then pub
 - Every change needs a session, which the Worker signs and which ends after 4 hours. The Edit buttons
   in the site are only a convenience; the Worker refuses changes without a session.
 - Five wrong logins from one connection lock that connection for 15 minutes.
+- The owner's photos never replace the original pictures in `src/assets/images/supplied/`. Deleting a
+  photo makes the site use the original again.
+- `lists` in `src/data/owner.json` holds the items the owner added to or deleted from the product
+  lists of `src/data/serviceProducts.js`, which itself is not changed.
 - Changes are written to `src/data/owner.json` and `src/assets/images/owner/`, and nowhere else.
 
 ## Secrets

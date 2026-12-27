@@ -1,14 +1,20 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { productPhoto } from '../../data/images.js';
+import { images, productPhoto } from '../../data/images.js';
 import { useOwner } from '../../owner/OwnerContext.jsx';
 import loadSamples from './loadSamples.js';
 import { picture } from './pictures/draw.js';
 
+const OWN_ITEM = [
+  'Send us your size, quantity and design on WhatsApp, and we will make it for you.',
+  'సైజు, ఎన్ని కావాలో, డిజైన్ వాట్సాప్‌లో పంపండి. మేము తయారు చేసి ఇస్తాము.',
+];
+
 // The square box that shows what a product is: a sample picture and a short text.
 export default function ProductBox({ service, name, onClose }) {
   const { t } = useLanguage();
-  const { session, edit } = useOwner();
+  const { session, edit, isOwn } = useOwner();
+  const slot = `product:${service}/${name[0]}`;
   const photo = productPhoto(service, name[0]);
   const box = useRef();
   const titleId = useId();
@@ -24,6 +30,8 @@ export default function ProductBox({ service, name, onClose }) {
     loadSamples(service).then(
       (samples) => {
         if (!current) return;
+        // An item that the owner added has no sample of its own.
+        if (!Object.hasOwn(samples, name[0])) return setSample({ text: OWN_ITEM });
         const [draw, ...text] = samples[name[0]];
         setSample({ text, svg: { __html: picture(draw()) } });
       },
@@ -49,18 +57,20 @@ export default function ProductBox({ service, name, onClose }) {
           </svg>
         </button>
         {photo && <img className="pic" src={photo} alt={t(name)} />}
-        {!photo && (sample
+        {!photo && sample && !sample.svg && <img className="pic" src={images[`srv-${service}`]} alt="" />}
+        {!photo && !(sample && !sample.svg) && (sample
           ? <div className="pic" role="img" aria-label={t(name)} dangerouslySetInnerHTML={sample.svg} />
           : <div className="pic">{!failed && t('Loading…')}</div>)}
         {session && (
-          <button type="button" className="edit" onClick={() => edit({ slot: `product:${service}/${name[0]}`, src: photo ?? null })}>
-            ✎ {t(['Edit', 'మార్చండి'])}
-          </button>
+          <div className="edit">
+            <button type="button" onClick={() => edit({ slot, src: photo ?? null })}>✎ {t(['Edit', 'మార్చండి'])}</button>
+            {isOwn(slot) && <button type="button" className="del" onClick={() => edit({ slot, remove: true })}>✕ {t(['Delete', 'తొలగించండి'])}</button>}
+          </div>
         )}
         <div className="txt">
           <h3 id={titleId}>{t(name)}</h3>
           {sample && <p>{t(sample.text)}</p>}
-          {sample && !photo && <small>{t('Sample picture only. We make yours with your own design, words and colors.')}</small>}
+          {sample?.svg && !photo && <small>{t('Sample picture only. We make yours with your own design, words and colors.')}</small>}
           {failed && <p role="alert">{t('The details did not load. Please check your internet and refresh the page.')}</p>}
         </div>
       </div>

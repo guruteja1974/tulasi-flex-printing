@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import AddItem from './AddItem.jsx';
 import ContactEditor from './ContactEditor.jsx';
+import DeleteItem from './DeleteItem.jsx';
+import DeletePhoto from './DeletePhoto.jsx';
 import { useOwner } from './OwnerContext.jsx';
 import PhotoEditor from './PhotoEditor.jsx';
 import { liveRevision } from './service.js';
@@ -23,15 +26,15 @@ function findSpots() {
     const frame = element.closest('.track')?.getBoundingClientRect();
     if (frame && (x > frame.right + 4 || box.left < frame.left - 4)) return [];
     if (y < Math.max(0, header) || y > innerHeight || x < 0 || x > innerWidth + 8) return [];
-    return [{ element, slot: element.dataset.slot, row, x, y }];
+    return [{ element, slot: element.dataset.slot, row, narrow: box.width < 210, x, y }];
   });
 }
 
-// The Edit buttons lie over the page instead of inside it, because many pictures are already part of
-// a button or a link.
+// The Edit and Delete buttons lie over the page instead of inside it, because many pictures are
+// already part of a button or a link.
 function EditButtons() {
   const { t } = useLanguage();
-  const { edit } = useOwner();
+  const { edit, isOwn } = useOwner();
   const [spots, setSpots] = useState([]);
 
   useEffect(() => {
@@ -39,7 +42,7 @@ function EditButtons() {
     let last = '';
     const follow = () => {
       const next = findSpots();
-      const key = next.map(({ slot, x, y }) => `${slot} ${Math.round(x)} ${Math.round(y)}`).join('|');
+      const key = next.map(({ slot, narrow, x, y }) => `${slot} ${narrow} ${Math.round(x)} ${Math.round(y)}`).join('|');
       if (key !== last) {
         last = key;
         setSpots(next);
@@ -52,17 +55,26 @@ function EditButtons() {
 
   return (
     <div className="owner-spots">
-      {spots.map(({ element, slot, row, x, y }, index) => (
-        <button
-          type="button"
+      {spots.map(({ element, slot, row, narrow, x, y }, index) => (
+        <div
           key={`${slot} ${index}`}
-          className={row ? 'row' : undefined}
+          className={narrow ? 'narrow' : undefined}
           style={{ transform: `translate(${x}px,${y}px) translate(-100%,${row ? '-50%' : '0'})` }}
-          aria-label={row ? `${t(['Edit', 'మార్చండి'])}: ${element.textContent}` : undefined}
-          onClick={() => edit({ slot, src: element.currentSrc || null })}
         >
-          ✎{!row && ` ${t(['Edit', 'మార్చండి'])}`}
-        </button>
+          <button
+            type="button"
+            className={row ? 'row' : undefined}
+            aria-label={row ? `${t(['Edit', 'మార్చండి'])}: ${element.textContent}` : undefined}
+            onClick={() => edit({ slot, src: element.currentSrc || null })}
+          >
+            ✎{!row && ` ${t(['Edit', 'మార్చండి'])}`}
+          </button>
+          {!row && isOwn(slot) && (
+            <button type="button" className="del" onClick={() => edit({ slot, remove: true })}>
+              ✕ {t(['Delete', 'తొలగించండి'])}
+            </button>
+          )}
+        </div>
       ))}
     </div>
   );
@@ -70,7 +82,7 @@ function EditButtons() {
 
 export default function OwnerTools() {
   const { t } = useLanguage();
-  const { end, editing, edit } = useOwner();
+  const { end, editing, edit, markOwn, setLists } = useOwner();
   const showToast = useToast();
   const [contactOpen, setContactOpen] = useState(false);
   // The newest saved change that visitors do not have yet.
@@ -100,6 +112,15 @@ export default function OwnerTools() {
     showToast(t(['Saved', 'సేవ్ అయింది']));
   };
 
+  const editSaved = (answer) => {
+    if (editing.slot) markOwn(editing.slot, !editing.remove);
+    else setLists(answer.lists);
+    saved(answer);
+  };
+  const EditDialog = editing?.slot
+    ? (editing.remove ? DeletePhoto : PhotoEditor)
+    : (editing?.item ? DeleteItem : AddItem);
+
   return (
     <>
       <EditButtons />
@@ -116,7 +137,7 @@ export default function OwnerTools() {
           <button type="button" onClick={end}>{t(['Log out', 'లాగౌట్'])}</button>
         </div>
       </div>
-      {editing && <PhotoEditor key={editing.slot} {...editing} onSaved={saved} onClose={() => edit(null)} />}
+      {editing && <EditDialog key={editing.slot} {...editing} onSaved={editSaved} onClose={() => edit(null)} />}
       {contactOpen && <ContactEditor onSaved={saved} onClose={() => setContactOpen(false)} />}
     </>
   );

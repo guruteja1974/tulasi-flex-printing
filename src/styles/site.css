@@ -453,6 +453,9 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 10px}
 .plist li{display:flex}
 .plist button{flex:1;display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid #ece3f4;border-radius:9px;background:var(--card);color:#2d0a52;font:600 14px/1.35 var(--font);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.plist .rm{flex:none;justify-content:center;width:34px;margin-left:5px;padding:0;color:#b3141d}
+.plist .rm::before,.plist .rm::after{content:none}
+.padd{min-height:42px;margin-top:10px;padding:8px 18px;border:2px dashed var(--pu3);border-radius:999px;background:none;color:var(--pu);font:600 14px/1.2 var(--font);cursor:pointer}
 .plist button:hover,.plist button:focus-visible{border-color:var(--pu);background:var(--soft)}
 .plist button::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;border:solid var(--or);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .plist button::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--or)}
@@ -680,7 +683,9 @@ html:has(.pbox[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.pbox[open]{animation:pbox .2s ease-out}@keyframes pbox{from{opacity:0;transform:scale(.94)}}}
 /* A product photo of the owner, the owner's login button and login page. */
 .pbox img.pic{width:100%;object-fit:cover}
-.pbox .edit{position:absolute;top:14px;left:14px;min-height:36px;padding:4px 14px;border:2px solid #fff;border-radius:999px;background:var(--orb);color:#fff;font:600 14px/1.2 var(--font);box-shadow:0 3px 10px rgba(20,0,40,.45);cursor:pointer}
+.pbox .edit{position:absolute;top:14px;left:14px;display:flex;gap:6px}
+.pbox .edit .del{background:#b3141d}
+.pbox .edit button{min-height:36px;padding:4px 14px;border:2px solid #fff;border-radius:999px;background:var(--orb);color:#fff;font:600 14px/1.2 var(--font);box-shadow:0 3px 10px rgba(20,0,40,.45);cursor:pointer}
 .own-hero{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:18px}
 .olog{position:relative;flex:none;width:32px;height:32px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#8b3dff;color:#fff}
 .olog::after{content:"";position:absolute;inset:-8px}

@@ -1,4 +1,5 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { isOwnSlot, owner } from '../data/owner.js';
 import { OWNER_SERVICE } from '../data/ownerService.js';
 
 const STORAGE_KEY = 'tulasi-owner';
@@ -20,8 +21,13 @@ const OwnerContext = createContext(null);
 
 export function OwnerProvider({ children }) {
   const [session, setSession] = useState(savedSession);
-  // The picture whose editor is open: { slot, src }.
+  // The open editor. A picture: { slot, src }, with `remove` when it is to be deleted. A product list:
+  // { service, title }, with `item` when that item is to be deleted.
   const [editing, setEditing] = useState(null);
+  // Slots saved since the page was opened: true with a new photo, false with the original again.
+  const [changed, setChanged] = useState({});
+  // The owner's changes to the product lists, with those saved since the page was opened.
+  const [lists, setLists] = useState(owner.lists);
 
   const start = useCallback((next) => {
     try {
@@ -48,7 +54,17 @@ export function OwnerProvider({ children }) {
     return () => clearTimeout(timer);
   }, [session, end]);
 
-  const value = useMemo(() => ({ session, start, end, editing, edit: setEditing }), [session, start, end, editing]);
+  const value = useMemo(() => ({
+    session,
+    start,
+    end,
+    editing,
+    edit: setEditing,
+    lists,
+    setLists,
+    isOwn: (slot) => changed[slot] ?? isOwnSlot(slot),
+    markOwn: (slot, own) => setChanged((before) => ({ ...before, [slot]: own })),
+  }), [session, start, end, editing, changed, lists]);
 
   return (
     <OwnerContext value={value}>

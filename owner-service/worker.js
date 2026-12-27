@@ -139,6 +139,51 @@ function readContact(contact) {
   return { phone: `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`, email };
 }
 
+const ITEM = /^[A-Za-z0-9][A-Za-z0-9 &()'’.,/+-]{0,59}$/;
+
+// "<service>/<English title>" names a product list. Items are [English, Telugu] pairs, and an item is
+// known by its English name.
+function readListChange({ list, add, remove }) {
+  if (typeof list !== 'string' || !/^[a-z]{2,20}\/[A-Za-z0-9][A-Za-z0-9 &()'’.,/+-]{0,79}$/.test(list)) throw new Refusal(400, 'bad-request');
+  if (add === undefined) {
+    if (typeof remove !== 'string' || !ITEM.test(remove)) throw new Refusal(400, 'bad-request');
+    return { list, remove };
+  }
+  if (!Array.isArray(add) || add.length !== 2 || add.some((name) => typeof name !== 'string')) throw new Refusal(400, 'bad-request');
+  const [english, telugu] = add.map((name) => name.trim());
+  if (!ITEM.test(english) || !telugu || telugu.length > 80 || /\p{Cc}/u.test(telugu)) throw new Refusal(400, 'bad-item');
+  return { list, add: [english, telugu] };
+}
+
+// Changes `content` and returns the photo file that is no longer needed, if any.
+function changeList(content, { list, add, remove }) {
+  content.lists ??= {};
+  const service = list.slice(0, list.indexOf('/') + 1);
+  const { added = [], removed = [] } = content.lists[list] ?? {};
+  const next = { added, removed };
+  let photo = null;
+  if (add) {
+    const same = (name) => name.toLowerCase() === add[0].toLowerCase();
+    if (removed.some(same)) next.removed = removed.filter((name) => !same(name));
+    else {
+      const others = Object.entries(content.lists).filter(([key]) => key.startsWith(service));
+      if (others.some(([, other]) => other.added.some(([name]) => same(name)))) throw new Refusal(409, 'exists');
+      if (added.length >= 100) throw new Refusal(400, 'bad-request');
+      next.added = [...added, add];
+    }
+  } else if (added.some(([name]) => name === remove)) {
+    next.added = added.filter(([name]) => name !== remove);
+    const key = service + remove;
+    if (Object.hasOwn(content.products, key)) {
+      photo = content.products[key];
+      delete content.products[key];
+    }
+  } else if (!removed.includes(remove)) next.removed = [...removed, remove];
+  if (next.added.length || next.removed.length) content.lists[list] = next;
+  else delete content.lists[list];
+  return photo;
+}
+
 async function github(env, path, body, method = body ? 'POST' : 'GET') {
   const response = await fetch(`${env.GITHUB_API ?? 'https://api.github.com'}/repos/${env.REPOSITORY}/${path}`, {
     method,
@@ -169,6 +214,9 @@ async function commit(env, change, blob) {
   ]);
   const content = JSON.parse(decodeText(file.content));
   const files = [];
+  const dropPhoto = (name) => {
+    if (name && /^[\w-]+\.(webp|jpg)$/.test(name)) files.push({ path: PICTURES + name, mode: '100644', type: 'blob', sha: null });
+  };
 
   if (change.slot) {
     const [group, name] = change.slot;
@@ -177,8 +225,9 @@ async function commit(env, change, blob) {
       content[group][name] = blob.file;
       files.push({ path: PICTURES + blob.file, mode: '100644', type: 'blob', sha: blob.sha });
     } else delete content[group][name];
-    if (old && /^[\w-]+\.(webp|jpg)$/.test(old)) files.push({ path: PICTURES + old, mode: '100644', type: 'blob', sha: null });
+    dropPhoto(old);
   }
+  if (change.list) dropPhoto(changeList(content, change.list));
   if (change.contact) content.contact = change.contact;
   content.revision += 1;
   files.push({ path: CONTENT, mode: '100644', type: 'blob', content: `${JSON.stringify(content, null, 2)}\n` });
@@ -187,7 +236,7 @@ async function commit(env, change, blob) {
   const made = await github(env, 'git/commits', { message: change.message, tree: newTree.sha, parents: [parent] });
   // Without `force`, GitHub refuses when somebody else saved in between.
   await github(env, `git/refs/heads/${env.BRANCH}`, { sha: made.sha }, 'PATCH');
-  return { revision: content.revision, contact: content.contact };
+  return { revision: content.revision, contact: content.contact, lists: content.lists ?? {} };
 }
 
 async function save(request, env) {
@@ -206,6 +255,9 @@ async function save(request, env) {
       blob = { sha, file: `${slug}-${crypto.randomUUID().slice(0, 8)}.${kind}` };
       change.message = `Owner: new picture for ${change.slot[1]}`;
     }
+  } else if (body.list !== undefined) {
+    change.list = readListChange(body);
+    change.message = change.list.add ? `Owner: add ${change.list.add[0]}` : `Owner: delete ${change.list.remove}`;
   } else if (body.contact && typeof body.contact === 'object') {
     change.contact = readContact(body.contact);
     change.message = 'Owner: new contact details';
