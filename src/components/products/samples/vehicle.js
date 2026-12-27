@@ -1,7 +1,7 @@
 import { C, G, GOLD, GREEN, INK, L, ORANGE, P, PINK, PURPLE, R, RED, T, TEAL, at, glow, lift, night, road, times } from '../pictures/draw.js';
 import { design } from '../pictures/designs.js';
 import { food, leaf, lotus, person, star, temple } from '../pictures/icons.js';
-import { PHONE } from '../../../data/siteData.js';
+import { PICTURE_PHONE } from '../../../data/siteData.js';
 import { auto, autoBack, bus, car, carBack, erick, scooter, tractor, truck, van } from '../pictures/vehicles.js';
 
 const wave = (y, c1, c2) => P(`M0 ${y}Q160 ${y - 60} 300 ${y - 10}T480 ${y - 40}V320H0z`, c1) + P(`M0 ${y + 24}Q160 ${y - 26} 300 ${y + 18}T480 ${y - 8}V320H0z`, c2);
@@ -25,7 +25,7 @@ export default {
   'School Bus Lettering': [() => bus(R(0, 152, 480, 7, '#222') + R(0, 214, 480, 7, '#222') + T('TULASI PUBLIC SCHOOL', 280, 186, 28, '#222', { room: 340 }) + T('SCHOOL BUS', 276, 84, 14, '#a3170f')),
     'The school’s name, route number, phone number and “School Bus” marking in clear letters on a yellow bus.',
     'పసుపు రంగు బస్సుపై పాఠశాల పేరు, రూట్ నంబర్, ఫోన్ నంబర్, “స్కూల్ బస్” గుర్తు స్పష్టమైన అక్షరాల్లో.'],
-  'Van Branding': [() => van(wave(230, TEAL, GOLD), { side: at(200, 158, 0.5, lotus()) + T('TULASI CATERERS', 318, 150, 25, PURPLE, { room: 210 }) + T('98765 43210', 318, 182, 19, RED) }),
+  'Van Branding': [() => van(wave(230, TEAL, GOLD), { side: at(200, 158, 0.5, lotus()) + T('TULASI CATERERS', 318, 150, 25, PURPLE, { room: 210 }) + T(PICTURE_PHONE, 318, 182, 19, RED) }),
     'Your name, services and phone number across the sides and back of a van. Used by caterers, clinics, tours and shops.',
     'వ్యాను పక్కలు, వెనుక మీ పేరు, సేవలు, ఫోన్ నంబర్. కేటరింగ్, క్లినిక్‌లు, టూర్లు, షాపులు వాడతాయి.'],
   'Delivery Vehicle Branding': [() => truck({ title: 'FRESH MILK', sub: 'DAILY AT YOUR DOOR', bg: '#1f5fd0', icon: leaf, wave: '#fff' }, { cab: '#fff' }),
@@ -59,7 +59,7 @@ export default {
   'Back Glass Stickers': [() => carBack(T('శ్రీ వెంకటేశ్వర', 240, 98, 24, '#fff', { room: 178 }) + T('GOD IS GREAT', 240, 132, 17, GOLD)),
     'Names, god pictures, quotes or your business details on the rear glass, read by everyone in the vehicle behind.',
     'వెనుక అద్దంపై పేర్లు, దేవుడి చిత్రాలు, సూక్తులు లేదా వ్యాపార వివరాలు. వెనుక వాహనంలో ఉన్నవారందరూ చదువుతారు.'],
-  'One-Way Vision Window Graphics': [() => carBack(`<clipPath id="pane"><path d="M122 152L152 80Q154 72 164 72H316Q326 72 328 80L358 152z"/></clipPath><g clip-path="url(#pane)">${design(142, 72, 196, 80, { title: 'TULASI TOURS', sub: '98765 43210' })}<rect x="118" y="70" width="244" height="84" fill="url(#holes)"/></g>`, { colour: '#fff' }),
+  'One-Way Vision Window Graphics': [() => carBack(`<clipPath id="pane"><path d="M122 152L152 80Q154 72 164 72H316Q326 72 328 80L358 152z"/></clipPath><g clip-path="url(#pane)">${design(142, 72, 196, 80, { title: 'TULASI TOURS', sub: PICTURE_PHONE })}<rect x="118" y="70" width="244" height="84" fill="url(#holes)"/></g>`, { colour: '#fff' }),
     'A film with tiny holes for vehicle glass. People outside see the design, while those inside can still see out.',
     'చిన్న రంధ్రాలు ఉన్న వాహన అద్దాల ఫిల్మ్. బయటి వారికి డిజైన్ కనిపిస్తుంది, లోపలి వారికి బయట కనిపిస్తుంది.'],
   'Auto Hood Banners': [() => auto({ hood: PURPLE, hoodArt: T('TULASI ACADEMY', 262, 90, 17, '#fff') + T('ADMISSIONS OPEN', 262, 106, 11, GOLD) }),
@@ -71,7 +71,7 @@ export default {
   'Side Stripe Stickers': [() => car(P('M30 204Q200 180 450 196V206Q200 192 30 216z', RED) + P('M30 222Q200 200 450 212V218Q200 208 30 230z', INK)),
     'Long stripes and flowing lines along the sides that give a plain vehicle a sporty new look.',
     'పక్కల వెంట పొడవైన గీతలు, వంపు లైన్లు. సాధారణ వాహనానికి స్పోర్టీ కొత్త రూపం ఇస్తాయి.'],
-  'Name & Phone Number Lettering': [() => van('', { side: T('K. RAMESH', 300, 138, 34, PURPLE) + T('PLUMBING WORKS', 300, 170, 22, INK) + T(PHONE.replace('+91 ', ''), 300, 206, 30, RED) }),
+  'Name & Phone Number Lettering': [() => van('', { side: T('K. RAMESH', 300, 138, 34, PURPLE) + T('PLUMBING WORKS', 300, 170, 22, INK) + T(PICTURE_PHONE, 300, 206, 30, RED) }),
     'Your name, work and phone number in clean cut letters, easy to read while the vehicle is moving.',
     'మీ పేరు, పని, ఫోన్ నంబర్ చక్కగా కత్తిరించిన అక్షరాల్లో. వాహనం కదులుతున్నప్పుడు కూడా సులభంగా చదవవచ్చు.'],
   'Logo Stickers for Vehicles': [() => van('', { colour: '#2f6fd0', side: lift(C(290, 164, 54, '#fff')) + at(290, 150, 0.62, lotus()) + T('TULASI', 290, 194, 17, PURPLE) }),

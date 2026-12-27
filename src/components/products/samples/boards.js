@@ -1,4 +1,5 @@
 import { BLUE, C, CREAM, E, G, GOLD, GREEN, INK, L, ORANGE, P, PINK, PURPLE, R, RED, T, TEAL, VIOLET, at, inset, lift, outdoors, room, shade, table, times, wallOf } from '../pictures/draw.js';
+import { PICTURE_PHONE } from '../../../data/siteData.js';
 import { couplePhoto, design, signature } from '../pictures/designs.js';
 import { cake, couple, crown, flower, food, heart, house, leaf, noParking, person, star, view } from '../pictures/icons.js';
 import { boardOf, easel, frame, letters, pole, print, sheet, slab, standing } from '../pictures/scenes.js';
@@ -18,7 +19,7 @@ export default {
   'Foam Board Prints': [() => table('#eadff2') + boardOf({ title: 'ART SHOW', sub: '12 – 15 JANUARY', bg: 'url(#sunset)', wave: VIOLET, icon: star }, { x: 60, y: 60, w: 250, h: 180, deep: 18, side: '#fdfcff', under: '#eae5f2' }) + edge(350, 130, 96, [[4, '#e9e4f1'], [34, '#fffdf8'], [4, '#e9e4f1']], 'Paper + foam'),
     'A soft foam centre with smooth paper on both sides. Very light, used for presentations, photo mounting and exhibitions.',
     'మధ్యలో మెత్తని ఫోమ్, రెండు వైపులా నునుపైన కాగితం. చాలా తేలిక; ప్రజెంటేషన్లు, ఫోటో మౌంటింగ్, ఎగ్జిబిషన్లకు వాడతారు.'],
-  'Flute Board (Sunpack) Prints': [() => outdoors() + pole(160, 200, 96, '#a8703a', 8) + pole(320, 200, 96, '#a8703a', 8) + lift(design(90, 46, 300, 160, { title: 'SITE FOR SALE', sub: 'CALL 98765 43210', bg: '#ffd23c', ink: '#a3170f', wave: RED, icon: house })) + lift(flutes(90, 206, 300, 14)),
+  'Flute Board (Sunpack) Prints': [() => outdoors() + pole(160, 200, 96, '#a8703a', 8) + pole(320, 200, 96, '#a8703a', 8) + lift(design(90, 46, 300, 160, { title: 'SITE FOR SALE', sub: `CALL ${PICTURE_PHONE}`, bg: '#ffd23c', ink: '#a3170f', wave: RED, icon: house })) + lift(flutes(90, 206, 300, 14)),
     'Hollow plastic sheet with ribs inside, also called sunpack. Water does not harm it, so it is used for low-cost outdoor boards.',
     'లోపల గాళ్లు ఉన్న ప్లాస్టిక్ షీట్; సన్‌ప్యాక్ అని కూడా అంటారు. నీటికి పాడవదు, తక్కువ ఖర్చు బయటి బోర్డులకు వాడతారు.'],
   'ACP Board Prints': [() => wallOf('#cdd3dd') + boardOf({ title: 'TULASI BANK', sub: 'CUSTOMER SERVICE', bg: '#14406e', wave: '#39b6d8' }, { x: 50, y: 70, w: 270, h: 170, deep: 8, side: '#9aa3b3', under: '#c9ced8' }) + edge(352, 130, 96, [[6, 'url(#silver)'], [18, '#26262e'], [6, 'url(#silver)']], 'Metal layers'),
@@ -88,7 +89,7 @@ export default {
   'No Parking Boards': [() => wallOf('#b98f74') + R(120, 210, 240, 110, '#5b6373') + times(9, (i) => R(130 + i * 25, 216, 6, 104, '#3b4252')) + lift(R(150, 26, 180, 220, '#fff', 8)) + at(240, 112, 1.35, noParking()) + T('NO PARKING', 240, 200, 25, RED) + T('IN FRONT OF GATE', 240, 226, 14, INK),
     'Keeps gates, shutters and entrances free of vehicles. Made on ACP, sunboard or metal, with your own message if you like.',
     'గేట్లు, షట్టర్లు, ప్రవేశాల ముందు వాహనాలు ఆపకుండా చూస్తుంది. ACP, సన్‌బోర్డ్ లేదా లోహంపై, కావాలంటే మీ సందేశంతో చేస్తాం.'],
-  'To-Let & For Sale Boards': [() => outdoors() + at(350, 180, 2.1, house(CREAM)) + pole(90, 160, 130, '#a8703a', 8) + pole(210, 160, 130, '#a8703a', 8) + lift(R(50, 50, 200, 130, RED, 5)) + R(58, 58, 184, 114, 'none', 3, 'stroke="#fff" stroke-width="2"') + T('TO-LET', 150, 94, 44, '#fff') + T('2 BHK • 98765 43210', 150, 142, 15, GOLD),
+  'To-Let & For Sale Boards': [() => outdoors() + at(350, 180, 2.1, house(CREAM)) + pole(90, 160, 130, '#a8703a', 8) + pole(210, 160, 130, '#a8703a', 8) + lift(R(50, 50, 200, 130, RED, 5)) + R(58, 58, 184, 114, 'none', 3, 'stroke="#fff" stroke-width="2"') + T('TO-LET', 150, 94, 44, '#fff') + T(`2 BHK • ${PICTURE_PHONE}`, 150, 142, 15, GOLD),
     'Simple, bold boards that announce a house, shop, plot or land for rent or sale, with your phone number.',
     'ఇల్లు, షాపు, స్థలం అద్దెకు లేదా అమ్మకానికి ఉందని ఫోన్ నంబర్‌తో తెలిపే స్పష్టమైన బోర్డులు.'],
   'Election Placards': [() => outdoors() + [[96, -7, TEAL, 'VOTE|FOR US'], [236, 1, ORANGE, 'YOUR VOTE|YOUR VOICE'], [372, 6, VIOLET, 'FOR OUR|VILLAGE']].map(([x, a, c, t]) => G(`translate(${x} 200) rotate(${a})`, R(-4, -20, 8, 140, '#a8703a', 3), lift(R(-60, -150, 120, 140, '#fff', 4)), R(-54, -144, 108, 128, c, 3), at(0, -108, 0.56, person('#fff')), T(t, 0, -46, 20, '#fff', { room: 98 }))).join(''),

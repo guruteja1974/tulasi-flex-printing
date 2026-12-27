@@ -1,4 +1,5 @@
 import { BLUE, C, G, GOLD, GREEN, INK, L, ORANGE, P, PINK, PURPLE, R, RED, T, TEAL, VIOLET, at, lift, room, shade, table, times } from '../pictures/draw.js';
+import { PICTURE_PHONE } from '../../../data/siteData.js';
 import { calendar, design, lines, signature } from '../pictures/designs.js';
 import { barcode, cake, cap, diya, flower, food, gift, house, leaf, lotus, music, percent, person, qr, star, view, woman } from '../pictures/icons.js';
 import { bagOf, book, boxOf, openBook, pad, paper, print, sheet } from '../pictures/scenes.js';
@@ -75,7 +76,7 @@ export default {
   'Menu Cards': [() => table('#4a2c1c') + sheet(170, 162, 190, 252, design(-95, -126, 190, 252, { title: 'MENU', sub: 'TULASI TIFFINS', icon: food, bg: '#7a1c12', ink: '#ffe08a' }), { turn: -5 }) + sheet(340, 162, 180, 246, T('BREAKFAST', 0, -98, 19, '#7a1c12') + [['Idli', 30], ['Masala Dosa', 60], ['Puri', 50], ['Upma', 40], ['Vada', 40], ['Coffee', 20]].map(([a, b], i) => T(a, -74, -64 + i * 28, 15, INK, { anchor: 'start' }) + T(`₹${b}`, 74, -64 + i * 28, 15, RED, { anchor: 'end' })).join(''), { turn: 4, fill: '#fff8e8' }),
     'Menus for hotels, bakeries and cafés, laminated so that they can be wiped clean, in single sheets or folded books.',
     'హోటళ్లు, బేకరీలు, కేఫ్‌ల కోసం మెనూలు. తుడుచుకునేలా లామినేట్ చేసి, ఒకే షీట్‌గా లేదా మడత పుస్తకంగా ఇస్తాం.'],
-  'Wall Calendars': [() => room('#ece6f4') + C(240, 20, 5, '#555') + sheet(240, 160, 210, 270, at(0, -72, 1.9, view()) + R(-105, -8, 210, 24, PURPLE) + T('TULASI STORES • 98765 43210', 0, 4, 12, '#fff') + G('translate(0 32)', calendar(190, months[0]))) + R(135, 22, 210, 9, 'url(#silver)', 2),
+  'Wall Calendars': [() => room('#ece6f4') + C(240, 20, 5, '#555') + sheet(240, 160, 210, 270, at(0, -72, 1.9, view()) + R(-105, -8, 210, 24, PURPLE) + T(`TULASI STORES • ${PICTURE_PHONE}`, 0, 4, 12, '#fff') + G('translate(0 32)', calendar(190, months[0]))) + R(135, 22, 210, 9, 'url(#silver)', 2),
     'Hangs in homes and shops for the whole year with your name on it, so customers see you every day. Telugu calendars too.',
     'మీ పేరుతో ఇళ్లు, షాపుల్లో సంవత్సరమంతా వేలాడే క్యాలెండర్; కస్టమర్లు ప్రతిరోజూ చూస్తారు. తెలుగు క్యాలెండర్లు కూడా చేస్తాం.'],
   'Table Calendars': [() => R(0, 0, 480, 320, '#e7eef3') + R(0, 220, 480, 100, 'url(#wood)') + shade(240, 270, 160) + lift(P('M396 72L420 262H380z', '#3b0a45'), R(92, 64, 304, 200, '#fff', 3)) + G('translate(176 164) scale(1.4)', view()) + G('translate(320 110) scale(.98)', calendar(130, months[1])) + times(14, (i) => R(108 + i * 20.5, 54, 5, 20, '#8a93a3', 2)),
