@@ -35,7 +35,7 @@ export default function PreviewSlides({ names, labels }) {
     >
       <div className="v3 slides">
         {names.map((name, index) => (
-          <img key={name} src={images[name]} alt={index === active ? t(labels[index]) : ''} className={index === active ? 'on' : ''} />
+          <img key={name} src={images[name]} data-slot={index === active ? `picture:${name}` : undefined} alt={index === active ? t(labels[index]) : ''} className={index === active ? 'on' : ''} />
         ))}
       </div>
       {several && (

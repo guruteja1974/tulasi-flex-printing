@@ -20,7 +20,7 @@ export default function ProductList({ service, title, items }) {
       <ul className="plist">
         {items.map((item) => (
           <li key={item[0]}>
-            <button type="button" aria-haspopup="dialog" onClick={() => setOpen(item)}>{t(item)}</button>
+            <button type="button" aria-haspopup="dialog" data-slot={`product:${service}/${item[0]}`} onClick={() => setOpen(item)}>{t(item)}</button>
           </li>
         ))}
       </ul>

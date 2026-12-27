@@ -2,6 +2,8 @@ import PrinterPicture from '../../components/printer/PrinterPicture.jsx';
 import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
 import { homeSheet } from '../../components/printer/sheet.js';
 import { sheetWords } from '../../components/printer/sheetText.js';
+import { images } from '../../data/images.js';
+import { isReplaced } from '../../data/owner.js';
 
 // Ink tubes from each bottle cap to the machine, in picture pixels.
 const tubes = [
@@ -38,6 +40,7 @@ const cutOut = (outline) => {
 // The picture (home-hero, three times the size of these coordinates) is one wide strip. Showing it as two overlapping views, the billboard behind and above
 // the printer, lets both be larger. Ink flows in, the sheet feeds out and the lamps blink.
 export default function HeroPicture() {
+  if (isReplaced('home-hero')) return <img className="own-hero" src={images['home-hero']} data-slot="picture:home-hero" alt="" />;
   return (
     <div className="live">
       <div className="view board">

@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import { images } from '../../data/images.js';
+import { isReplaced } from '../../data/owner.js';
 import { usePrintingSheet } from './usePrintingSheet.js';
 
 const percent = (value, total) => `${(value / total) * 100}%`;
 
 // Animated sheet laid over a printer picture. `picture` and `empty` are image names: the still
 // picture, and its sheet region without paper. The parent must be positioned and fit the picture.
-export default function PrintingSheet({ sheet, picture, empty }) {
+function MovingSheet({ sheet, picture, empty }) {
   const canvas = useRef();
   const { image, region } = sheet;
   usePrintingSheet(canvas, sheet, images[picture], images[empty]);
@@ -24,4 +25,9 @@ export default function PrintingSheet({ sheet, picture, empty }) {
       }}
     />
   );
+}
+
+// The paper is drawn for the design's own picture, not for one that the owner put in its place.
+export default function PrintingSheet(props) {
+  return isReplaced(props.picture) ? null : <MovingSheet {...props} />;
 }

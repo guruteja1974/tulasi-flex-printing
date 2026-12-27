@@ -15,6 +15,7 @@ import PrintingSheet from '../../components/printer/PrintingSheet.jsx';
 import { pressSheet, stickerSheet } from '../../components/printer/sheet.js';
 import LotusLights from './LotusLights.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { isReplaced } from '../../data/owner.js';
 import {
   EMAIL,
   EMAIL_LINK,
@@ -65,7 +66,7 @@ export default function About() {
         image="about-header"
         className="abt"
       >
-        <LotusLights />
+        {!isReplaced('about-header') && <LotusLights />}
       </PageBanner>
       <div className="w">
         <div className="story">

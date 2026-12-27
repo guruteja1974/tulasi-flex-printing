@@ -12,6 +12,7 @@ import WaveBand from '../../components/common/WaveBand.jsx';
 import WhatsAppButton from '../../components/common/WhatsAppButton.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { images } from '../../data/images.js';
+import { isReplaced } from '../../data/owner.js';
 import { servicePath, services } from '../../data/services.js';
 
 function ServiceCard({ service, number }) {
@@ -19,12 +20,12 @@ function ServiceCard({ service, number }) {
   return (
     <article className="svc">
       <div className="ph">
-        <img src={images[`srv-${service.key}`]} alt="" />
+        <img src={images[`srv-${service.key}`]} data-slot={`picture:srv-${service.key}`} alt="" />
         <span className="no">{String(number).padStart(2, '0')}</span>
       </div>
       <div className="hd">
         {service.key === 'digital'
-          ? <img className="machine" src={images['printer-machine']} width="320" height="134" alt="" />
+          ? <img className="machine" src={images['printer-machine']} data-slot="picture:printer-machine" width="320" height="134" alt="" />
           : <ServiceLineIcon service={service} />}
         <h2>{t(service.title)}</h2>
       </div>
@@ -58,9 +59,10 @@ export default function Services() {
           <div className="uline" />
           <p>{rich('Complete Printing, Designing, Fabrication & Installation \nSolutions Under One Roof')}</p>
         </div>
-        <div className="art">
+        <div className={isReplaced('srv-header') ? 'art own' : 'art'}>
           <img
             src={images['srv-header']}
+            data-slot="picture:srv-header"
             width="1536"
             height="147"
             alt="Wide-format printer with ink bottles and rolls beside a Tulasi Flex Printing & Arts hoarding"

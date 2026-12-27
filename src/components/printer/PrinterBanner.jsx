@@ -1,3 +1,4 @@
+import { isReplaced } from '../../data/owner.js';
 import PrinterPicture from './PrinterPicture.jsx';
 import PrintingSheet from './PrintingSheet.jsx';
 import { sheetWords } from './sheetText.js';
@@ -14,7 +15,7 @@ export default function PrinterBanner({ name, sheet, title, subtitle }) {
         <div className="uline" />
         <p>{subtitle}</p>
       </div>
-      <div className="art" style={{ aspectRatio: `${image.width}/${image.height}` }}>
+      <div className={isReplaced(`${name}-header`) ? 'art own' : 'art'} style={{ aspectRatio: `${image.width}/${image.height}` }}>
         <PrinterPicture
           name={`${name}-header`}
           alt={`Wide-format printer printing a flex that reads "${sheetWords(sheet)}", with ink bottles and rolls`}

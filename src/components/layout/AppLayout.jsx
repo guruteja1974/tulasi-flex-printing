@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { LanguageProvider } from '../../context/LanguageContext.jsx';
 import { OrderProvider } from '../../context/OrderContext.jsx';
 import { ToastProvider } from '../../context/ToastContext.jsx';
+import { OwnerProvider } from '../../owner/OwnerContext.jsx';
 import Header from './Header.jsx';
 import TopBar from './TopBar.jsx';
 
@@ -17,9 +18,11 @@ export default function AppLayout() {
     <LanguageProvider>
       <ToastProvider>
         <OrderProvider>
-          <TopBar />
-          <Header />
-          <main><Outlet /></main>
+          <OwnerProvider>
+            <TopBar />
+            <Header />
+            <main><Outlet /></main>
+          </OwnerProvider>
         </OrderProvider>
       </ToastProvider>
     </LanguageProvider>

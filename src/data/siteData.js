@@ -1,5 +1,8 @@
-// The shop's phone number, also used for WhatsApp.
-export const PHONE = '+91 90145 53365';
+import { owner } from './owner.js';
+
+// The phone number (also used for WhatsApp) and the email are in owner.json, which the owner can change
+// from the site.
+export const PHONE = owner.contact.phone;
 // The number as the sample pictures show it. Never put an invented number there: it may be someone's.
 export const PICTURE_PHONE = PHONE.replace('+91 ', '');
 const phoneDigits = PHONE.replace(/\D/g, '');
@@ -13,5 +16,5 @@ export const whatsAppLink = (message) =>
     : `https://wa.me/${phoneDigits}`;
 
 // The shop's email address.
-export const EMAIL = 'tulasiflexprinting@gmail.com';
+export const EMAIL = owner.contact.email;
 export const EMAIL_LINK = `mailto:${EMAIL}`;

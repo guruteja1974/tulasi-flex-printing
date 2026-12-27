@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo.jsx';
 import { CartIcon } from '../common/Icons.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import OwnerLoginButton from '../../owner/OwnerLoginButton.jsx';
 import LanguageToggle from './LanguageToggle.jsx';
 import MegaMenu from './MegaMenu.jsx';
 
@@ -97,6 +98,7 @@ export default function Header() {
         </nav>
         <Link className="gq hdr" to="/quote"><CartIcon />{t('Get Quote')}</Link>
         <LanguageToggle />
+        <OwnerLoginButton />
       </div>
     </header>
   );

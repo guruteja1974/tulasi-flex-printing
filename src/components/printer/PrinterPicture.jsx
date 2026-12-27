@@ -21,6 +21,7 @@ export default function PrinterPicture({ name, alt = '' }) {
     <img
       key={failed && arrived ? 'again' : 'first'}
       src={arrived ?? url}
+      data-slot={`picture:${name}`}
       alt={alt}
       onError={() => setFailed(true)}
     />

@@ -13,7 +13,11 @@ const routes = [
   'about',
   'portfolio',
   'business-flow',
+  'owner',
 ];
+
+// Tells the owner's page which of their changes visitors already get.
+copyFileSync(join(process.cwd(), 'src/data/owner.json'), join(outputDirectory, 'owner.json'));
 
 for (const route of routes) {
   const routeDirectory = join(outputDirectory, route);

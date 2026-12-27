@@ -15,6 +15,7 @@ import PrinterBanner from '../../components/printer/PrinterBanner.jsx';
 import { flowSheet } from '../../components/printer/sheet.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { images } from '../../data/images.js';
+import { isReplaced } from '../../data/owner.js';
 import { DesignSketch, VanWheels } from './StepAnimations.jsx';
 
 // Steps whose picture moves: [class, the parts laid over it].
@@ -51,10 +52,10 @@ export default function BusinessFlow() {
           {steps.map(([title, text, image, background], index) => (
             <li key={title} style={{ background }}>
               <span className="no">{t('Step')} 0{index + 1}</span>
-              <div className={moving[image] ? `pic ${moving[image][0]}` : 'pic'}>
+              <div className={moving[image] && !isReplaced(image) ? `pic ${moving[image][0]}` : 'pic'}>
                 <div>
-                  <img src={images[image]} alt="" width="216" height="129" />
-                  {moving[image]?.[1]}
+                  <img src={images[image]} data-slot={`picture:${image}`} alt="" width="216" height="129" />
+                  {!isReplaced(image) && moving[image]?.[1]}
                 </div>
               </div>
               <h3>{t(title)}</h3>

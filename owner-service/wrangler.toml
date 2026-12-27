@@ -1,0 +1,20 @@
+# The owner service: checks the owner's login and saves their changes to the site's GitHub project.
+# Secrets are never written here. They are set in the Cloudflare dashboard; see README.md.
+name = "tulasi-owner"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE_ORIGIN = "https://guruteja1974.github.io"
+REPOSITORY = "guruteja1974/tulasi-flex-printing"
+BRANCH = "main"
+
+[[durable_objects.bindings]]
+name = "ATTEMPTS"
+class_name = "Attempts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Attempts"]
