@@ -1,6 +1,7 @@
 import { C, G, GOLD, GREEN, INK, L, ORANGE, P, PINK, PURPLE, R, RED, T, TEAL, at, glow, lift, night, road, times } from '../pictures/draw.js';
 import { design } from '../pictures/designs.js';
 import { food, leaf, lotus, person, star, temple } from '../pictures/icons.js';
+import { PHONE } from '../../../data/siteData.js';
 import { auto, autoBack, bus, car, carBack, erick, scooter, tractor, truck, van } from '../pictures/vehicles.js';
 
 const wave = (y, c1, c2) => P(`M0 ${y}Q160 ${y - 60} 300 ${y - 10}T480 ${y - 40}V320H0z`, c1) + P(`M0 ${y + 24}Q160 ${y - 26} 300 ${y + 18}T480 ${y - 8}V320H0z`, c2);
@@ -70,7 +71,7 @@ export default {
   'Side Stripe Stickers': [() => car(P('M30 204Q200 180 450 196V206Q200 192 30 216z', RED) + P('M30 222Q200 200 450 212V218Q200 208 30 230z', INK)),
     'Long stripes and flowing lines along the sides that give a plain vehicle a sporty new look.',
     'పక్కల వెంట పొడవైన గీతలు, వంపు లైన్లు. సాధారణ వాహనానికి స్పోర్టీ కొత్త రూపం ఇస్తాయి.'],
-  'Name & Phone Number Lettering': [() => van('', { side: T('K. RAMESH', 300, 138, 34, PURPLE) + T('PLUMBING WORKS', 300, 170, 22, INK) + T('98765 43210', 300, 206, 30, RED) }),
+  'Name & Phone Number Lettering': [() => van('', { side: T('K. RAMESH', 300, 138, 34, PURPLE) + T('PLUMBING WORKS', 300, 170, 22, INK) + T(PHONE.replace('+91 ', ''), 300, 206, 30, RED) }),
     'Your name, work and phone number in clean cut letters, easy to read while the vehicle is moving.',
     'మీ పేరు, పని, ఫోన్ నంబర్ చక్కగా కత్తిరించిన అక్షరాల్లో. వాహనం కదులుతున్నప్పుడు కూడా సులభంగా చదవవచ్చు.'],
   'Logo Stickers for Vehicles': [() => van('', { colour: '#2f6fd0', side: lift(C(290, 164, 54, '#fff')) + at(290, 150, 0.62, lotus()) + T('TULASI', 290, 194, 17, PURPLE) }),
